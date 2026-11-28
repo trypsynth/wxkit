@@ -12,6 +12,8 @@ public class SingleInstanceTests {
 	private const int Running = 12;
 	private const int NotRunning = 13;
 	private const int Failed = 14;
+	// Long enough to read a hung copy's threads, while that hang is looked into.
+	internal static readonly TimeSpan CopyWait = TimeSpan.FromMinutes(2);
 
 	[Fact]
 	public Task TellsWhetherAnotherCopyIsRunning() => Gui.Run(async () => {
@@ -26,7 +28,7 @@ public class SingleInstanceTests {
 		} finally {
 			if (folder is not null) Directory.Delete(folder, true);
 		}
-	});
+	}, CopyWait);
 
 	[Fact]
 	public Task HandsAMessageToTheFirstCopy() => Gui.Run(async () => {
@@ -39,7 +41,7 @@ public class SingleInstanceTests {
 		(IReadOnlyList<string> message, bool onGuiThread) = await received.Task.WaitAsync(Gui.Timeout);
 		Assert.Equal(["one", "two three", "café", ""], message);
 		Assert.True(onGuiThread);
-	});
+	}, CopyWait);
 
 	[Fact]
 	public Task KeepsMessagesUntilThereIsAHandler() => Gui.Run(async () => {
@@ -56,7 +58,7 @@ public class SingleInstanceTests {
 		};
 		await both.Task.WaitAsync(Gui.Timeout);
 		Assert.Equal([["early"], []], messages);
-	});
+	}, CopyWait);
 
 	[Fact]
 	public Task LetsTheNextCopyBeFirstOnceDisposed() => Gui.Run(async () => {
@@ -65,7 +67,7 @@ public class SingleInstanceTests {
 		Assert.NotNull(first);
 		first.Dispose();
 		Assert.Equal(First, await RunAnotherCopy("claim", name));
-	});
+	}, CopyWait);
 
 	// As macOS's temporary folder is, which made the whole path longer than a socket's can be.
 	[Fact]
@@ -142,13 +144,39 @@ public class SingleInstanceTests {
 		try {
 			await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(6));
 		} catch (TimeoutException) {
+			string threads = await Task.Run(() => Threads(process.Id));
 			process.Kill(entireProcessTree: true);
 			string written = await output.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
 			string errorsWritten = await errors.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
-			throw new TimeoutException($"The other copy didn't exit.\nIts output: {written}\nIts errors, last part: {errorsWritten[Math.Max(0, errorsWritten.Length - 4000)..]}");
+			throw new TimeoutException($"The other copy didn't exit.\nIts output: {written}\nIts errors, last part: {errorsWritten[Math.Max(0, errorsWritten.Length - 1500)..]}\nIts threads:\n{threads}");
 		}
 		Assert.True(process.ExitCode != Failed, await errors);
 		return (process.ExitCode, await output);
+	}
+
+	// A hung process's threads: their names and what they wait in, and their stacks from gdb, which
+	// only root can attach with on Ubuntu.
+	private static string Threads(int id) {
+		if (!OperatingSystem.IsLinux()) return "(only read on Linux)";
+		System.Text.StringBuilder text = new();
+		foreach (string task in Directory.GetDirectories($"/proc/{id}/task")) {
+			try {
+				text.AppendLine($"{Path.GetFileName(task)} {File.ReadAllText(Path.Combine(task, "comm")).Trim()} in {File.ReadAllText(Path.Combine(task, "wchan")).Trim()}");
+			} catch (IOException) {
+			}
+		}
+		try {
+			ProcessStartInfo start = new("sudo", ["-n", "timeout", "-k", "5", "40", "gdb", "-nx", "-p", id.ToString(System.Globalization.CultureInfo.InvariantCulture), "-batch", "-ex", "thread apply all bt"]) { RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
+			using Process gdb = Process.Start(start)!;
+			gdb.StandardInput.Close();
+			Task<string> errors = gdb.StandardError.ReadToEndAsync();
+			text.Append(gdb.StandardOutput.ReadToEnd());
+			gdb.WaitForExit();
+			text.Append(errors.Result);
+		} catch (Exception error) {
+			text.AppendLine(error.Message);
+		}
+		return text.ToString();
 	}
 
 	private static string UniqueName() => $"wxkit-test-{Guid.NewGuid():N}";

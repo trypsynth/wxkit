@@ -35,10 +35,12 @@ internal static class Gui {
 
 	public static Task<T> Run<T>(Func<T> body) => Run(() => Task.FromResult(body()));
 
-	public static Task Run(Func<Task> body) => Run(async () => {
+	public static Task Run(Func<Task> body) => Run(body, Timeout);
+
+	public static Task Run(Func<Task> body, TimeSpan timeout) => Run(async () => {
 		await body();
 		return true;
-	});
+	}, timeout);
 
 	// The body runs on the GUI thread, and so do its continuations. An exception that escapes an
 	// event handler while it runs fails the test, since nothing else would see it, and so does a

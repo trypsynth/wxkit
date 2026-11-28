@@ -107,7 +107,7 @@ public class TranslationsTests {
 		Assert.SkipWhen(!new EmbeddedTranslationsLoader().GetAvailableTranslations("WxKit.Tests").Any() && Environment.GetEnvironmentVariable("CI") is null, "The catalogs are not compiled without GNU gettext's msgfmt.");
 		(int _, string output) = await SingleInstanceTests.RunAnotherProcess("translate", "de", "Hello from the test catalog");
 		Assert.Equal("Hallo aus dem Testkatalog", output);
-	});
+	}, SingleInstanceTests.CopyWait);
 
 	[Fact]
 	public void CountsForPluralRulesKeepTheirLastDigits() {
