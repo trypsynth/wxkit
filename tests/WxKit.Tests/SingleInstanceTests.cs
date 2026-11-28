@@ -15,6 +15,13 @@ public class SingleInstanceTests {
 	// Long enough to read a hung copy's threads, while that hang is looked into.
 	internal static readonly TimeSpan CopyWait = TimeSpan.FromMinutes(2);
 
+	// For looking into another copy that sometimes doesn't exit after Main returns.
+	[Fact]
+	public Task ExitsEveryTime() => Gui.Run(async () => {
+		string name = UniqueName();
+		for (int run = 0; run < 40; run++) Assert.Equal(NotRunning, await RunAnotherCopy("check", name, string.Empty));
+	}, TimeSpan.FromMinutes(5));
+
 	[Fact]
 	public Task TellsWhetherAnotherCopyIsRunning() => Gui.Run(async () => {
 		string name = UniqueName();
