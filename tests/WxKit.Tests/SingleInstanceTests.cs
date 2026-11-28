@@ -1,11 +1,12 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace WxKit.Tests;
 
 // The other copies are this test application run again, as a process of its own, since
 // wxWidgets counts a lock its own process holds as no other copy on Linux and macOS. Other tests
 // run it the same way, for what an application does before Application.Run.
-public class SingleInstanceTests {
+public partial class SingleInstanceTests {
 	internal const string AnotherCopy = "--wxkit-another-copy";
 	private const int Delivered = 10;
 	private const int First = 11;
@@ -14,6 +15,34 @@ public class SingleInstanceTests {
 	private const int Failed = 14;
 	// Long enough to read a hung copy's threads, while that hang is looked into.
 	internal static readonly TimeSpan CopyWait = TimeSpan.FromMinutes(2);
+
+	// For looking into the copies that aren't waited for: whether a web view, whose engine starts
+	// processes of its own, changes SIGCHLD's handler, which is how .NET learns a process exited.
+	[Fact]
+	public Task WaitsForAnotherCopyAfterAWebView() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsLinux() && WebView.IsAvailable, "This looks into Linux's web view.");
+		string name = UniqueName();
+		nint before = ChildSignalHandler();
+		Assert.Equal(NotRunning, await RunAnotherCopy("check", name, string.Empty));
+		WebView view = new(frame);
+		TaskCompletionSource loaded = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		view.Loaded += (_, _) => loaded.TrySetResult();
+		frame.Show();
+		view.NavigateToString("<html><body>Hello</body></html>");
+		await loaded.Task.WaitAsync(TimeSpan.FromSeconds(30));
+		nint after = ChildSignalHandler();
+		Console.Error.WriteLine($"SIGCHLD's handler was {before:X}, and is {after:X} after a web view");
+		Assert.Equal(NotRunning, await RunAnotherCopy("check", name, string.Empty));
+	}, TimeSpan.FromMinutes(2));
+
+	// The first field of a struct sigaction is its handler.
+	private static unsafe nint ChildSignalHandler() {
+		byte* action = stackalloc byte[256];
+		return GetSignalAction(17, null, action) == 0 ? *(nint*)action : -1;
+	}
+
+	[LibraryImport("libc", EntryPoint = "sigaction")]
+	private static unsafe partial int GetSignalAction(int signal, byte* action, byte* old);
 
 	// For looking into another copy that sometimes doesn't exit after Main returns.
 	[Fact]
@@ -151,8 +180,13 @@ public class SingleInstanceTests {
 		Console.Error.WriteLine($"Started another copy, {id}");
 		// Off the GUI thread, which may be what's stuck.
 		_ = Task.Run(async () => {
-			await Task.Delay(TimeSpan.FromSeconds(6));
-			if (File.Exists($"/proc/{id}/stat")) Console.Error.WriteLine($"Another copy, {id}, hasn't been waited for:\n{Threads(id, gdb: true)}\nThis process's threads:\n{Threads(Environment.ProcessId, gdb: false)}");
+			await Task.Delay(TimeSpan.FromSeconds(3));
+			try {
+				if (process.HasExited) return;
+			} catch (Exception) {
+				return;
+			}
+			Console.Error.WriteLine(File.Exists($"/proc/{id}/stat") ? $"Another copy, {id}, hasn't been waited for:\n{Threads(id, gdb: true)}\nThis process's threads:\n{Threads(Environment.ProcessId, gdb: false)}" : $"Another copy, {id}, is gone, though .NET hasn't seen it exit.");
 		});
 		Task<string> errors = process.StandardError.ReadToEndAsync();
 		Task<string> output = process.StandardOutput.ReadToEndAsync();
