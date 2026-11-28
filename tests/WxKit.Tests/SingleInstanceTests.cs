@@ -145,17 +145,24 @@ public class SingleInstanceTests {
 		if (Path.GetFileNameWithoutExtension(path) == "dotnet") start.ArgumentList.Add(typeof(SingleInstanceTests).Assembly.Location);
 		start.ArgumentList.Add(AnotherCopy);
 		foreach (string arg in args) start.ArgumentList.Add(arg);
+		Console.Error.WriteLine($"Starting another copy: {string.Join(' ', args)}");
 		using Process process = Process.Start(start)!;
+		int id = process.Id;
+		Console.Error.WriteLine($"Started another copy, {id}");
+		// Off the GUI thread, which may be what's stuck.
+		_ = Task.Run(async () => {
+			await Task.Delay(TimeSpan.FromSeconds(6));
+			if (File.Exists($"/proc/{id}/stat")) Console.Error.WriteLine($"Another copy, {id}, hasn't been waited for:\n{Threads(id, gdb: true)}\nThis process's threads:\n{Threads(Environment.ProcessId, gdb: false)}");
+		});
 		Task<string> errors = process.StandardError.ReadToEndAsync();
 		Task<string> output = process.StandardOutput.ReadToEndAsync();
 		try {
 			await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(6));
 		} catch (TimeoutException) {
-			string threads = await Task.Run(() => Threads(process.Id));
 			process.Kill(entireProcessTree: true);
 			string written = await output.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
 			string errorsWritten = await errors.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
-			throw new TimeoutException($"The other copy didn't exit.\nIts output: {written}\nIts errors, last part: {errorsWritten[Math.Max(0, errorsWritten.Length - 1500)..]}\nIts threads:\n{threads}");
+			throw new TimeoutException($"The other copy didn't exit.\nIts output: {written}\nIts errors, last part: {errorsWritten[Math.Max(0, errorsWritten.Length - 1500)..]}");
 		}
 		Assert.True(process.ExitCode != Failed, await errors);
 		return (process.ExitCode, await output);
@@ -163,22 +170,27 @@ public class SingleInstanceTests {
 
 	// A hung process's threads: their names and what they wait in, and their stacks from gdb, which
 	// only root can attach with on Ubuntu.
-	private static string Threads(int id) {
+	private static string Threads(int id, bool gdb) {
 		if (!OperatingSystem.IsLinux()) return "(only read on Linux)";
 		System.Text.StringBuilder text = new();
+		try {
+			text.AppendLine($"stat: {File.ReadAllText($"/proc/{id}/stat").Trim()}");
+		} catch (IOException) {
+		}
 		foreach (string task in Directory.GetDirectories($"/proc/{id}/task")) {
 			try {
 				text.AppendLine($"{Path.GetFileName(task)} {File.ReadAllText(Path.Combine(task, "comm")).Trim()} in {File.ReadAllText(Path.Combine(task, "wchan")).Trim()}");
 			} catch (IOException) {
 			}
 		}
+		if (!gdb) return text.ToString();
 		try {
 			ProcessStartInfo start = new("sudo", ["-n", "timeout", "-k", "5", "40", "gdb", "-nx", "-p", id.ToString(System.Globalization.CultureInfo.InvariantCulture), "-batch", "-ex", "thread apply all bt"]) { RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
-			using Process gdb = Process.Start(start)!;
-			gdb.StandardInput.Close();
-			Task<string> errors = gdb.StandardError.ReadToEndAsync();
-			text.Append(gdb.StandardOutput.ReadToEnd());
-			gdb.WaitForExit();
+			using Process debugger = Process.Start(start)!;
+			debugger.StandardInput.Close();
+			Task<string> errors = debugger.StandardError.ReadToEndAsync();
+			text.Append(debugger.StandardOutput.ReadToEnd());
+			debugger.WaitForExit();
 			text.Append(errors.Result);
 		} catch (Exception error) {
 			text.AppendLine(error.Message);
