@@ -130,6 +130,8 @@ public class SingleInstanceTests {
 	internal static async Task<(int ExitCode, string Output)> RunAnotherProcess(params string[] args) {
 		string path = Environment.ProcessPath!;
 		ProcessStartInfo start = new(path) { RedirectStandardError = true, RedirectStandardOutput = true, StandardOutputEncoding = System.Text.Encoding.UTF8 };
+		start.Environment["COREHOST_TRACE"] = "1";
+		start.Environment["COREHOST_TRACE_VERBOSITY"] = "3";
 		// Run as dotnet WxKit.Tests.dll, the other copy needs the assembly too.
 		if (Path.GetFileNameWithoutExtension(path) == "dotnet") start.ArgumentList.Add(typeof(SingleInstanceTests).Assembly.Location);
 		start.ArgumentList.Add(AnotherCopy);
@@ -138,32 +140,15 @@ public class SingleInstanceTests {
 		Task<string> errors = process.StandardError.ReadToEndAsync();
 		Task<string> output = process.StandardOutput.ReadToEndAsync();
 		try {
-			await process.WaitForExitAsync().WaitAsync(Gui.Timeout);
+			await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(6));
 		} catch (TimeoutException) {
-			string stacks = NativeStacks(process.Id);
 			process.Kill(entireProcessTree: true);
-			string written = await output.WaitAsync(Gui.Timeout).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
-			string errorsWritten = await errors.WaitAsync(Gui.Timeout).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
-			throw new TimeoutException($"The other copy didn't exit.\nIts output: {written}\nIts errors: {errorsWritten}\nIts threads:\n{stacks}");
+			string written = await output.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
+			string errorsWritten = await errors.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
+			throw new TimeoutException($"The other copy didn't exit.\nIts output: {written}\nIts errors, last part: {errorsWritten[Math.Max(0, errorsWritten.Length - 4000)..]}");
 		}
 		Assert.True(process.ExitCode != Failed, await errors);
 		return (process.ExitCode, await output);
-	}
-
-	// A hung process's threads, from gdb, which only root can attach with on Ubuntu.
-	private static string NativeStacks(int id) {
-		if (!OperatingSystem.IsLinux()) return "(only read on Linux)";
-		try {
-			ProcessStartInfo start = new("sudo", ["-n", "timeout", "-k", "5", "30", "gdb", "-nx", "-p", id.ToString(System.Globalization.CultureInfo.InvariantCulture), "-batch", "-ex", "thread apply all bt"]) { RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
-			using Process gdb = Process.Start(start)!;
-			gdb.StandardInput.Close();
-			Task<string> errors = gdb.StandardError.ReadToEndAsync();
-			string stacks = gdb.StandardOutput.ReadToEnd();
-			gdb.WaitForExit();
-			return stacks + errors.Result;
-		} catch (Exception error) {
-			return error.Message;
-		}
 	}
 
 	private static string UniqueName() => $"wxkit-test-{Guid.NewGuid():N}";
