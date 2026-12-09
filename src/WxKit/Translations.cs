@@ -254,12 +254,12 @@ public sealed unsafe class Translations : IDisposable {
 	/// The form of a string for a count, from the current translations, in the plural forms of their
 	/// language, or else the singular for 1 and the plural for anything else, as in English.
 	/// </summary>
-	public static string TranslatePlural(string singular, string plural, long n) => LookupPlural(singular, plural, n, null);
+	public static string TranslatePlural(string singular, string plural, long count) => LookupPlural(singular, plural, count, null);
 
 	/// <summary>The form of a string in a context for a count, as <see cref="TranslatePlural"/> and <see cref="TranslateInContext"/> find them.</summary>
-	public static string TranslatePluralInContext(string context, string singular, string plural, long n) {
+	public static string TranslatePluralInContext(string context, string singular, string plural, long count) {
 		ArgumentNullException.ThrowIfNull(context);
-		return LookupPlural(singular, plural, n, context);
+		return LookupPlural(singular, plural, count, context);
 	}
 
 	/// <summary>Deletes the translations, and when they are current, leaves none.</summary>

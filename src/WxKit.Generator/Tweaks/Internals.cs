@@ -105,7 +105,6 @@ internal static class Internals {
 		tweaks.Enum("wxTextValidatorStyle", "TextValidatorStyle", isFlags: true);
 		// Names that are C# keywords, which a call that names them would have to escape.
 		tweaks.Class("wxFont").ParameterName("SetSymbolicSizeRelativeTo", "base", "baseSize");
-		tweaks.Class("wxInfoBar").ParameterName("ShowCheckBox", "checked", "isChecked");
 		// What only wxWidgets calls, or a class overrides in C++.
 		tweaks.Class("wxWindow").Ignore("SetFocusFromKbd", "GetMinSizeFromKnownDirection", "AdjustForLayoutDirection", "UseBackgroundColour", "UseForegroundColour").IgnoreOverload("GetBorder", "flags", "long");
 		tweaks.Class("wxTopLevelWindow").Ignore("ShouldPreventAppExit", "GetTmpDefaultItem", "SetTmpDefaultItem");
@@ -181,7 +180,7 @@ internal static class Internals {
 		tweaks.Class("wxWindow").ParameterEnum("GetScrollbarSize", "orient", "Orientation").ParameterEnum("EnableTouchEvents", "eventsMask", "TouchEvents");
 		tweaks.ConstantEnum("TouchEvents", "wxTOUCH_", isFlags: true);
 		tweaks.Class("wxInfoBar").ParameterMilliseconds("GetEffectDuration", "return").ParameterMilliseconds("SetEffectDuration", "duration");
-		tweaks.Class("wxTreeListCtrl").ParameterEnum("AppendColumn", "flags", "wxDataViewColumnFlags").ParameterName("AppendColumn", "align", "alignment");
+		tweaks.Class("wxTreeListCtrl").ParameterEnum("AppendColumn", "flags", "wxDataViewColumnFlags");
 		tweaks.Class("wxRichMessageDialog").ParameterEnum("GetFooterIcon", "return", "MessageIcon").ParameterEnum("SetFooterIcon", "icon", "MessageIcon");
 		// A web view's count of matches is an int, as other counts are.
 		tweaks.Class("wxWebView").IntIndexes();
@@ -223,10 +222,22 @@ internal static class Internals {
 		// A status bar's field has one name, and a file's name is fileName.
 		foreach (string member in (string[])["AddFieldControl", "GetFieldRect", "GetStatusText", "SetStatusText"]) tweaks.Class("wxStatusBar").ParameterName(member, "i", "field");
 		foreach (string member in (string[])["GetStatusStyle", "GetStatusWidth"]) tweaks.Class("wxStatusBar").ParameterName(member, "n", "field");
+		// A frame's status text goes in a status bar's field too, and the number it makes is how many.
+		foreach (string member in (string[])["PushStatusText", "PopStatusText", "SetStatusText"]) tweaks.Class("wxFrame").ParameterName(member, "number", "field");
+		tweaks.Class("wxFrame").ParameterName("CreateStatusBar", "number", "fieldCount");
+		// Names said once more plainly than the rules can: what Select selects, the image an
+		// expanded container shows, the radio box's item, which its other members call an index,
+		// and where a file dialog's shortcut goes.
+		tweaks.Class("wxListView").ParameterName("Select", "on", "select");
+		foreach (string member in (string[])["AppendContainer", "InsertContainer", "PrependContainer"]) tweaks.Class("wxDataViewTreeCtrl").ParameterName(member, "expanded", "expandedIcon");
+		foreach (string member in (string[])["Show", "GetItemHelpText", "SetItemHelpText", "SetItemToolTip"]) tweaks.Class("wxRadioBox").ParameterName(member, "item", "index");
+		tweaks.Class("wxFileDialog").ParameterName("AddShortcut", "flags", "placement");
+		tweaks.EnumMember("FileDialogShortcut", "Default", 0, "Where the platform puts it, which is after the others", "0, which wxWidgets takes as wxFD_SHORTCUT_BOTTOM");
+		// The scroll bars are refreshed unless told not to, which is a positive refresh, written by hand in Window.cs.
+		tweaks.Class("wxScrolledWindow").Internal("SetScrollbars");
 		tweaks.Class("wxBitmap").ParameterName("SaveFile", "name", "fileName");
 		tweaks.Class("wxImage").ParameterName("SaveFile", "name", "fileName");
 		tweaks.Class("wxFont").ParameterName("Scaled", "x", "factor");
-		tweaks.Class("wxWindow").ParameterName("FromDIP", "d", "value").ParameterName("ToDIP", "d", "value").ParameterName("FromPhys", "d", "value").ParameterName("ToPhys", "d", "value");
 		// A bitmap combo box has one constructor, as a combo box does, and a number dialog's numbers are ints.
 		tweaks.Class("wxBitmapComboBox").OptionalItems();
 		tweaks.Class("wxNumberEntryDialog").IntIndexes();

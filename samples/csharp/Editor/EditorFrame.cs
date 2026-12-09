@@ -203,7 +203,7 @@ internal sealed class EditorFrame : Frame {
 	private async Task<bool> SaveAsync(bool saveAs) {
 		string? path = _path;
 		if (saveAs || path is null) {
-			using FileDialog dialog = new(this, "Save As", defaultFile: path is null ? "Untitled.txt" : Path.GetFileName(path), wildcard: Wildcard, style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
+			using FileDialog dialog = new(this, "Save As", defaultFileName: path is null ? "Untitled.txt" : Path.GetFileName(path), wildcard: Wildcard, style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
 			if (dialog.ShowModal() != StandardId.Ok) return false;
 			path = dialog.Path;
 		}

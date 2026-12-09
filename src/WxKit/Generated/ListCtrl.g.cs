@@ -260,7 +260,7 @@ public unsafe partial class ListCtrl : Control {
 	public void EnableAlternateRowColors(bool enable = true) => WxKitNative.ListCtrlEnableAlternateRowColours(Native, enable ? (byte)1 : (byte)0);
 
 	/// <summary>Enable or disable a beep if there is no match for the currently entered text when searching for the item from keyboard.</summary>
-	public void EnableBellOnNoMatch(bool on = true) => WxKitNative.ListCtrlEnableBellOnNoMatch(Native, on ? (byte)1 : (byte)0);
+	public void EnableBellOnNoMatch(bool enable = true) => WxKitNative.ListCtrlEnableBellOnNoMatch(Native, enable ? (byte)1 : (byte)0);
 
 	/// <summary>Finish editing the label.</summary>
 	public bool EndEditLabel(bool cancel) => WxKitNative.ListCtrlEndEditLabel(Native, cancel ? (byte)1 : (byte)0) != 0;
@@ -391,10 +391,10 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>Sets an item string field at a particular column.</summary>
-	public bool SetItem(int index, int column, string label, int imageId = -1) {
+	public bool SetItem(int index, int column, string label, int image = -1) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return WxKitNative.ListCtrlSetItemIntIntStringInt(Native, index, column, labelText, NativeString.Length(label), imageId) != 0;
+			return WxKitNative.ListCtrlSetItemIntIntStringInt(Native, index, column, labelText, NativeString.Length(label), image) != 0;
 		}
 	}
 

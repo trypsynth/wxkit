@@ -99,7 +99,7 @@ type EditorFrame() as this =
                 | _ ->
                     let name = path |> Option.map fileName |> Option.defaultValue "Untitled.txt"
                     let style = FileDialogStyle.Save ||| FileDialogStyle.OverwritePrompt
-                    use dialog = new FileDialog(this, "Save As", defaultFile = name, wildcard = Wildcard, style = style)
+                    use dialog = new FileDialog(this, "Save As", defaultFileName = name, wildcard = Wildcard, style = style)
                     if dialog.ShowModal() = StandardId.Ok then Some dialog.Path else None
             match target with
             | None -> return false

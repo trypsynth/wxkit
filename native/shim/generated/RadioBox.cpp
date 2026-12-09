@@ -27,8 +27,8 @@ WXK_FUNCTION(int32_t) wxk_RadioBox_GetItemFromPoint(wxk_Window* self, wxk_Point 
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxRadioBox*>(wxk::Unwrap(self))->GetItemFromPoint(wxk::FromPoint(point))); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_RadioBox_GetItemHelpText(wxk_Window* self, uint32_t item) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxRadioBox*>(wxk::Unwrap(self))->GetItemHelpText(item)); });
+WXK_FUNCTION(wxk_String*) wxk_RadioBox_GetItemHelpText(wxk_Window* self, uint32_t index) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxRadioBox*>(wxk::Unwrap(self))->GetItemHelpText(index)); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_RadioBox_IsItemEnabled(wxk_Window* self, uint32_t index) noexcept {
@@ -39,16 +39,16 @@ WXK_FUNCTION(uint8_t) wxk_RadioBox_IsItemShown(wxk_Window* self, uint32_t index)
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxRadioBox*>(wxk::Unwrap(self))->IsItemShown(index)) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void) wxk_RadioBox_SetItemHelpText(wxk_Window* self, uint32_t item, const char16_t* helpText, size_t helpTextLength) noexcept {
-	wxk::Guard([&] { static_cast<wxRadioBox*>(wxk::Unwrap(self))->SetItemHelpText(item, wxk::FromUtf16(helpText, helpTextLength)); });
+WXK_FUNCTION(void) wxk_RadioBox_SetItemHelpText(wxk_Window* self, uint32_t index, const char16_t* helpText, size_t helpTextLength) noexcept {
+	wxk::Guard([&] { static_cast<wxRadioBox*>(wxk::Unwrap(self))->SetItemHelpText(index, wxk::FromUtf16(helpText, helpTextLength)); });
 }
 
-WXK_FUNCTION(void) wxk_RadioBox_SetItemToolTip(wxk_Window* self, uint32_t item, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxRadioBox*>(wxk::Unwrap(self))->SetItemToolTip(item, wxk::FromUtf16(text, textLength)); });
+WXK_FUNCTION(void) wxk_RadioBox_SetItemToolTip(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) noexcept {
+	wxk::Guard([&] { static_cast<wxRadioBox*>(wxk::Unwrap(self))->SetItemToolTip(index, wxk::FromUtf16(text, textLength)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_RadioBox_Show(wxk_Window* self, uint32_t item, uint8_t show) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxRadioBox*>(wxk::Unwrap(self))->Show(item, show != 0)) ? 1 : 0; });
+WXK_FUNCTION(uint8_t) wxk_RadioBox_Show(wxk_Window* self, uint32_t index, uint8_t show) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxRadioBox*>(wxk::Unwrap(self))->Show(index, show != 0)) ? 1 : 0; });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_RadioBox_GetString(wxk_Window* self, uint32_t index) noexcept {

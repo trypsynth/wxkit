@@ -787,7 +787,7 @@ public unsafe partial class Window : EvtHandler {
 	public void RefreshRect(Rect rect, bool eraseBackground = true) => WxKitNative.WindowRefreshRect(Native, rect, eraseBackground ? (byte)1 : (byte)0);
 
 	/// <summary>Registers a system wide hotkey.</summary>
-	public bool RegisterHotKey(int hotkeyId, KeyModifiers modifiers, KeyCode key) => WxKitNative.WindowRegisterHotKey(Native, hotkeyId, (int)modifiers, (int)key) != 0;
+	public bool RegisterHotKey(int hotKeyId, KeyModifiers modifiers, KeyCode key) => WxKitNative.WindowRegisterHotKey(Native, hotKeyId, (int)modifiers, (int)key) != 0;
 
 	/// <summary>Releases mouse input captured with CaptureMouse().</summary>
 	public void ReleaseMouse() => WxKitNative.WindowReleaseMouse(Native);
@@ -892,7 +892,7 @@ public unsafe partial class Window : EvtHandler {
 	public bool TransferDataToWindow() => WxKitNative.WindowTransferDataToWindow(Native) != 0;
 
 	/// <summary>Unregisters a system wide hotkey.</summary>
-	public bool UnregisterHotKey(int hotkeyId) => WxKitNative.WindowUnregisterHotKey(Native, hotkeyId) != 0;
+	public bool UnregisterHotKey(int hotKeyId) => WxKitNative.WindowUnregisterHotKey(Native, hotKeyId) != 0;
 
 	/// <summary>Unreserve an ID or range of IDs that was reserved by NewControlId().</summary>
 	public static void UnreserveControlId(int id, int count = 1) {

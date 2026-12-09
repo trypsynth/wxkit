@@ -92,7 +92,7 @@ public class ControlTests {
 		using Bitmap second = new(16, 16);
 		notebook.SetImages([first, second]);
 		Assert.Equal(2, notebook.ImageCount);
-		Assert.True(notebook.AddPage(new Panel(notebook), "&First", imageId: 1));
+		Assert.True(notebook.AddPage(new Panel(notebook), "&First", image: 1));
 		Assert.Equal(1, notebook.GetPageImage(0));
 	});
 

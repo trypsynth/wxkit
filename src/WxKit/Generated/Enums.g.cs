@@ -603,6 +603,8 @@ public enum DuplexMode {
 
 /// <summary>Wraps wxFD_SHORTCUT_*.</summary>
 public enum FileDialogShortcut {
+	/// <summary>Where the platform puts it, which is after the others. Wraps 0, which wxWidgets takes as wxFD_SHORTCUT_BOTTOM.</summary>
+	Default = 0,
 	/// <summary>Wraps wxFD_SHORTCUT_TOP.</summary>
 	Top = 1,
 	/// <summary>Wraps wxFD_SHORTCUT_BOTTOM.</summary>

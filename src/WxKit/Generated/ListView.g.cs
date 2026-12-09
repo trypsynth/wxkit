@@ -33,7 +33,7 @@ public unsafe partial class ListView : ListCtrl {
 	public bool IsSelected(int index) => WxKitNative.ListViewIsSelected(Native, index) != 0;
 
 	/// <summary>Selects or unselects the given item.</summary>
-	public void Select(int index, bool on = true) => WxKitNative.ListViewSelect(Native, index, on ? (byte)1 : (byte)0);
+	public void Select(int index, bool select = true) => WxKitNative.ListViewSelect(Native, index, select ? (byte)1 : (byte)0);
 
 	/// <summary>Sets the column image for the specified column.</summary>
 	public void SetColumnImage(int column, int image) => WxKitNative.ListViewSetColumnImage(Native, column, image);

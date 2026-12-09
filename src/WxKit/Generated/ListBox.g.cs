@@ -179,10 +179,10 @@ public unsafe partial class ListBox : Control {
 		}
 	}
 
-	public bool SetStringSelection(string s, bool select) {
-		ArgumentNullException.ThrowIfNull(s);
-		fixed (char* sText = s) {
-			return WxKitNative.ListBoxSetStringSelectionStringBool(Native, sText, NativeString.Length(s), select ? (byte)1 : (byte)0) != 0;
+	public bool SetStringSelection(string text, bool select) {
+		ArgumentNullException.ThrowIfNull(text);
+		fixed (char* textText = text) {
+			return WxKitNative.ListBoxSetStringSelectionStringBool(Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0) != 0;
 		}
 	}
 

@@ -449,24 +449,24 @@ WXK_FUNCTION(void) wxk_Window_InitDialog(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->InitDialog(); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_Window_RegisterHotKey(wxk_Window* self, int32_t hotkeyId, int32_t modifiers, int32_t key) noexcept {
+WXK_FUNCTION(uint8_t) wxk_Window_RegisterHotKey(wxk_Window* self, int32_t hotKeyId, int32_t modifiers, int32_t key) noexcept {
 	#if wxUSE_HOTKEY
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->RegisterHotKey(static_cast<int>(hotkeyId), static_cast<int>(modifiers), static_cast<int>(key))) ? 1 : 0; });
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->RegisterHotKey(static_cast<int>(hotKeyId), static_cast<int>(modifiers), static_cast<int>(key))) ? 1 : 0; });
 	#else
 	(void)self;
-	(void)hotkeyId;
+	(void)hotKeyId;
 	(void)modifiers;
 	(void)key;
 	return 0;
 	#endif
 }
 
-WXK_FUNCTION(uint8_t) wxk_Window_UnregisterHotKey(wxk_Window* self, int32_t hotkeyId) noexcept {
+WXK_FUNCTION(uint8_t) wxk_Window_UnregisterHotKey(wxk_Window* self, int32_t hotKeyId) noexcept {
 	#if wxUSE_HOTKEY
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->UnregisterHotKey(static_cast<int>(hotkeyId))) ? 1 : 0; });
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->UnregisterHotKey(static_cast<int>(hotKeyId))) ? 1 : 0; });
 	#else
 	(void)self;
-	(void)hotkeyId;
+	(void)hotKeyId;
 	return 0;
 	#endif
 }
@@ -859,8 +859,8 @@ WXK_FUNCTION(uint8_t) wxk_Window_IsDoubleBuffered(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->IsDoubleBuffered()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void) wxk_Window_SetDoubleBuffered(wxk_Window* self, uint8_t on) noexcept {
-	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->SetDoubleBuffered(on != 0); });
+WXK_FUNCTION(void) wxk_Window_SetDoubleBuffered(wxk_Window* self, uint8_t enable) noexcept {
+	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->SetDoubleBuffered(enable != 0); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_Window_IsRetained(wxk_Window* self) noexcept {

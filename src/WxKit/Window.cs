@@ -105,3 +105,13 @@ public unsafe partial class Frame {
 		}
 	}
 }
+
+// A scrolled window's scroll bars, refreshed unless told not to, which wxWidgets says as noRefresh.
+public unsafe partial class ScrolledWindow {
+	/// <summary>
+	/// Sets up vertical and/or horizontal scrollbars: the pixels a unit scrolls, the units the
+	/// window scrolls through, and the position to scroll to, in units, refreshing the window unless
+	/// <paramref name="refresh"/> is false. Wraps SetScrollbars.
+	/// </summary>
+	public void SetScrollBars(int pixelsPerUnitX, int pixelsPerUnitY, int unitsX, int unitsY, int xPosition = 0, int yPosition = 0, bool refresh = true) => WxKitNative.ScrolledWindowSetScrollbars(Native, pixelsPerUnitX, pixelsPerUnitY, unitsX, unitsY, xPosition, yPosition, refresh ? (byte)0 : (byte)1);
+}

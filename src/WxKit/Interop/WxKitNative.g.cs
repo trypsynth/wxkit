@@ -420,7 +420,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_AddPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseAddPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int imageId);
+	public static partial byte BookCtrlBaseAddPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_DeleteAllPages")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -432,7 +432,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_InsertPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseInsertPage(WxkWindow* self, nuint index, WxkWindow* page, char* text, nuint textLength, byte select, int imageId);
+	public static partial byte BookCtrlBaseInsertPage(WxkWindow* self, nuint index, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_RemovePage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1656,7 +1656,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DC_FromDIP_Int")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int DCFromDIPInt(WxkObject* self, int d);
+	public static partial int DCFromDIPInt(WxkObject* self, int value);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DC_ToDIP_Size")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1668,7 +1668,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DC_ToDIP_Int")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int DCToDIPInt(WxkObject* self, int d);
+	public static partial int DCToDIPInt(WxkObject* self, int value);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DC_GetMapMode")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1892,7 +1892,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_SetAlignment")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewColumnSetAlignment(WxkDataViewColumn* self, int align);
+	public static partial void DataViewColumnSetAlignment(WxkDataViewColumn* self, int alignment);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_GetFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1960,99 +1960,99 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendBitmapColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendBitmapColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependBitmapColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependBitmapColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendDateColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendDateColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependDateColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependDateColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendIconTextColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendIconTextColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependIconTextColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependIconTextColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendProgressColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendProgressColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependProgressColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependProgressColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendTextColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendTextColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependTextColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependTextColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendToggleColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendToggleColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlAppendToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlAppendToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependToggleColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_PrependToggleColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlPrependToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewCtrlPrependToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, WxkObject* label, uint modelColumn, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_Collapse")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2300,19 +2300,19 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_AppendTextColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewListCtrlAppendTextColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewListCtrlAppendTextColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_AppendToggleColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewListCtrlAppendToggleColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewListCtrlAppendToggleColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_AppendProgressColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewListCtrlAppendProgressColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewListCtrlAppendProgressColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_AppendIconTextColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewListCtrlAppendIconTextColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int align, int flags);
+	public static partial WxkDataViewColumn* DataViewListCtrlAppendIconTextColumn(WxkWindow* self, char* label, nuint labelLength, int mode, int width, int alignment, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_AppendItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2412,7 +2412,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_AppendContainer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nint DataViewTreeCtrlAppendContainer(WxkWindow* self, nint parent, char* text, nuint textLength, int icon, int expanded, nint data);
+	public static partial nint DataViewTreeCtrlAppendContainer(WxkWindow* self, nint parent, char* text, nuint textLength, int icon, int expandedIcon, nint data);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_AppendItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2460,7 +2460,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_InsertContainer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nint DataViewTreeCtrlInsertContainer(WxkWindow* self, nint parent, nint previous, char* text, nuint textLength, int icon, int expanded, nint data);
+	public static partial nint DataViewTreeCtrlInsertContainer(WxkWindow* self, nint parent, nint previous, char* text, nuint textLength, int icon, int expandedIcon, nint data);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_InsertItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2472,7 +2472,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_PrependContainer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nint DataViewTreeCtrlPrependContainer(WxkWindow* self, nint parent, char* text, nuint textLength, int icon, int expanded, nint data);
+	public static partial nint DataViewTreeCtrlPrependContainer(WxkWindow* self, nint parent, char* text, nuint textLength, int icon, int expandedIcon, nint data);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_PrependItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2872,11 +2872,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_FileDialog_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* FileDialogNew(WxkWindow* parent, char* message, nuint messageLength, char* defaultDirectory, nuint defaultDirectoryLength, char* defaultFile, nuint defaultFileLength, char* wildcard, nuint wildcardLength, long style, Point position, Size size);
+	public static partial WxkWindow* FileDialogNew(WxkWindow* parent, char* message, nuint messageLength, char* defaultDirectory, nuint defaultDirectoryLength, char* defaultFileName, nuint defaultFileNameLength, char* wildcard, nuint wildcardLength, long style, Point position, Size size);
 
 	[LibraryImport(Library, EntryPoint = "wxk_FileDialog_AddShortcut")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte FileDialogAddShortcut(WxkWindow* self, char* directory, nuint directoryLength, int flags);
+	public static partial byte FileDialogAddShortcut(WxkWindow* self, char* directory, nuint directoryLength, int placement);
 
 	[LibraryImport(Library, EntryPoint = "wxk_FileDialog_GetCurrentlySelectedFilename")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -3384,7 +3384,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_CreateStatusBar")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* FrameCreateStatusBar(WxkWindow* self, int number, long style, int id, char* name, nuint nameLength);
+	public static partial WxkWindow* FrameCreateStatusBar(WxkWindow* self, int fieldCount, long style, int id, char* name, nuint nameLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_CreateToolBar")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -3400,7 +3400,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_SetStatusText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void FrameSetStatusText(WxkWindow* self, char* text, nuint textLength, int number);
+	public static partial void FrameSetStatusText(WxkWindow* self, char* text, nuint textLength, int field);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_SetStatusWidths")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -3408,11 +3408,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_PushStatusText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void FramePushStatusText(WxkWindow* self, char* text, nuint textLength, int number);
+	public static partial void FramePushStatusText(WxkWindow* self, char* text, nuint textLength, int field);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_PopStatusText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void FramePopStatusText(WxkWindow* self, int number);
+	public static partial void FramePopStatusText(WxkWindow* self, int field);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_GetStatusBar")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4224,7 +4224,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_SetStringSelection_StringBool")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListBoxSetStringSelectionStringBool(WxkWindow* self, char* s, nuint sLength, byte select);
+	public static partial byte ListBoxSetStringSelectionStringBool(WxkWindow* self, char* text, nuint textLength, byte select);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_IsSelected")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4348,7 +4348,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_SetStringSelection_String")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListBoxSetStringSelectionString(WxkWindow* self, char* s, nuint sLength);
+	public static partial byte ListBoxSetStringSelectionString(WxkWindow* self, char* text, nuint textLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4416,7 +4416,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_EnableBellOnNoMatch")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListCtrlEnableBellOnNoMatch(WxkWindow* self, byte on);
+	public static partial void ListCtrlEnableBellOnNoMatch(WxkWindow* self, byte enable);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_EndEditLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4548,7 +4548,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItem_IntIntStringInt")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemIntIntStringInt(WxkWindow* self, int index, int column, char* label, nuint labelLength, int imageId);
+	public static partial byte ListCtrlSetItemIntIntStringInt(WxkWindow* self, int index, int column, char* label, nuint labelLength, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemBackgroundColour")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4792,7 +4792,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListItem_SetAlign")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListItemSetAlign(WxkObject* self, int align);
+	public static partial void ListItemSetAlign(WxkObject* self, int alignment);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListItem_GetBackgroundColour")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4888,7 +4888,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListView_Select")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListViewSelect(WxkWindow* self, int index, byte on);
+	public static partial void ListViewSelect(WxkWindow* self, int index, byte select);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListView_SetColumnImage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6308,7 +6308,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_GetItemHelpText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* RadioBoxGetItemHelpText(WxkWindow* self, uint item);
+	public static partial WxkString* RadioBoxGetItemHelpText(WxkWindow* self, uint index);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_IsItemEnabled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6320,15 +6320,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_SetItemHelpText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void RadioBoxSetItemHelpText(WxkWindow* self, uint item, char* helpText, nuint helpTextLength);
+	public static partial void RadioBoxSetItemHelpText(WxkWindow* self, uint index, char* helpText, nuint helpTextLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_SetItemToolTip")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void RadioBoxSetItemToolTip(WxkWindow* self, uint item, char* text, nuint textLength);
+	public static partial void RadioBoxSetItemToolTip(WxkWindow* self, uint index, char* text, nuint textLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_Show")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte RadioBoxShow(WxkWindow* self, uint item, byte show);
+	public static partial byte RadioBoxShow(WxkWindow* self, uint index, byte show);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6456,7 +6456,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_ShowCheckBox")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void RichMessageDialogShowCheckBox(WxkWindow* self, char* checkBoxText, nuint checkBoxTextLength, byte @checked);
+	public static partial void RichMessageDialogShowCheckBox(WxkWindow* self, char* checkBoxText, nuint checkBoxTextLength, byte isChecked);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_SetOKCancelLabels")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6634,6 +6634,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ScrolledWindowNew(WxkWindow* parent, int id, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ScrolledWindow_SetScrollbars")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ScrolledWindowSetScrollbars(WxkWindow* self, int pixelsPerUnitX, int pixelsPerUnitY, int unitsX, int unitsY, int xPosition, int yPosition, byte noRefresh);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ScrolledWindow_CalcScrolledPosition")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Point ScrolledWindowCalcScrolledPosition(WxkWindow* self, Point point);
@@ -6673,10 +6677,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ScrolledWindow_SetScrollRate")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ScrolledWindowSetScrollRate(WxkWindow* self, int xStep, int yStep);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ScrolledWindow_SetScrollbars")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ScrolledWindowSetScrollbars(WxkWindow* self, int pixelsPerUnitX, int pixelsPerUnitY, int unitsX, int unitsY, int xPosition, int yPosition, byte noRefresh);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ScrolledWindow_GetScrollPageSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11532,7 +11532,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_EnableBellOnNoMatch")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void TreeCtrlEnableBellOnNoMatch(WxkWindow* self, byte on);
+	public static partial void TreeCtrlEnableBellOnNoMatch(WxkWindow* self, byte enable);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_EndEditLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12036,15 +12036,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_AddSubPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookAddSubPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int imageId);
+	public static partial byte TreebookAddSubPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_CollapseNode")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookCollapseNode(WxkWindow* self, nuint pageId);
+	public static partial byte TreebookCollapseNode(WxkWindow* self, nuint page);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_ExpandNode")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookExpandNode(WxkWindow* self, nuint pageId, byte expand);
+	public static partial byte TreebookExpandNode(WxkWindow* self, nuint page, byte expand);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_GetPageParent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12052,11 +12052,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_InsertSubPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookInsertSubPage(WxkWindow* self, nuint pagePosition, WxkWindow* page, char* text, nuint textLength, byte select, int imageId);
+	public static partial byte TreebookInsertSubPage(WxkWindow* self, nuint index, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_IsNodeExpanded")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookIsNodeExpanded(WxkWindow* self, nuint pageId);
+	public static partial byte TreebookIsNodeExpanded(WxkWindow* self, nuint page);
 
 	[LibraryImport(Library, EntryPoint = "wxk_UIActionSimulator_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12924,11 +12924,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_RegisterHotKey")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte WindowRegisterHotKey(WxkWindow* self, int hotkeyId, int modifiers, int key);
+	public static partial byte WindowRegisterHotKey(WxkWindow* self, int hotKeyId, int modifiers, int key);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_UnregisterHotKey")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte WindowUnregisterHotKey(WxkWindow* self, int hotkeyId);
+	public static partial byte WindowUnregisterHotKey(WxkWindow* self, int hotKeyId);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_UpdateWindowUI")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -13320,7 +13320,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_SetDoubleBuffered")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void WindowSetDoubleBuffered(WxkWindow* self, byte on);
+	public static partial void WindowSetDoubleBuffered(WxkWindow* self, byte enable);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_IsRetained")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

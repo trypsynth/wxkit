@@ -441,7 +441,7 @@ internal static class Naming {
 		{ "endPos", "endPosition" },
 		{ "minPos", "minPosition" },
 		{ "maxPos", "maxPosition" },
-		{ "pagePos", "pagePosition" },
+		{ "pagePos", "index" },
 		{ "tickPos", "tickPosition" },
 		{ "posStart", "startPosition" },
 		{ "keyWords", "keywords" },
@@ -457,6 +457,18 @@ internal static class Naming {
 		{ "col", "column" },
 		{ "bmp", "bitmap" },
 		{ "idx", "index" },
+		// One name for one thing across classes: an alignment, an image's index, a page, a
+		// hot key's id, a file's name, a value to convert, a string, whether to turn something on,
+		// and whether a box is checked, which as checked would be a keyword.
+		{ "align", "alignment" },
+		{ "imageId", "image" },
+		{ "pageId", "page" },
+		{ "hotkeyId", "hotKeyId" },
+		{ "defaultFile", "defaultFileName" },
+		{ "d", "value" },
+		{ "s", "text" },
+		{ "on", "enable" },
+		{ "checked", "isChecked" },
 	};
 
 	// What the common events are called, in the way .NET names events. An event the table leaves

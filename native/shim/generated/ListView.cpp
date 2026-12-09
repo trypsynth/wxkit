@@ -79,8 +79,8 @@ WXK_FUNCTION(uint8_t) wxk_ListView_IsSelected(wxk_Window* self, int32_t index) n
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListView*>(wxk::Unwrap(self))->IsSelected(static_cast<long>(index))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void) wxk_ListView_Select(wxk_Window* self, int32_t index, uint8_t on) noexcept {
-	wxk::Guard([&] { static_cast<wxListView*>(wxk::Unwrap(self))->Select(static_cast<long>(index), on != 0); });
+WXK_FUNCTION(void) wxk_ListView_Select(wxk_Window* self, int32_t index, uint8_t select) noexcept {
+	wxk::Guard([&] { static_cast<wxListView*>(wxk::Unwrap(self))->Select(static_cast<long>(index), select != 0); });
 }
 
 WXK_FUNCTION(void) wxk_ListView_SetColumnImage(wxk_Window* self, int32_t column, int32_t image) noexcept {

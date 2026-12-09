@@ -62,9 +62,9 @@ public unsafe partial class Frame : TopLevelWindow {
 	}
 
 	/// <summary>Creates a status bar at the bottom of the frame.</summary>
-	public StatusBar? CreateStatusBar(int number = 1, StatusBarStyle style = StatusBarStyle.Default, int id = StandardId.Any, string? name = null) {
+	public StatusBar? CreateStatusBar(int fieldCount = 1, StatusBarStyle style = StatusBarStyle.Default, int id = StandardId.Any, string? name = null) {
 		fixed (char* nameText = name) {
-			return ObjectRegistry.Wrap<StatusBar>(WxKitNative.FrameCreateStatusBar(Native, number, (long)style, id, nameText, name is null ? 0 : NativeString.Length(name)));
+			return ObjectRegistry.Wrap<StatusBar>(WxKitNative.FrameCreateStatusBar(Native, fieldCount, (long)style, id, nameText, name is null ? 0 : NativeString.Length(name)));
 		}
 	}
 
@@ -75,23 +75,23 @@ public unsafe partial class Frame : TopLevelWindow {
 		}
 	}
 
-	public void PopStatusText(int number = 0) => WxKitNative.FramePopStatusText(Native, number);
+	public void PopStatusText(int field = 0) => WxKitNative.FramePopStatusText(Native, field);
 
 	/// <summary>Simulate a menu command.</summary>
 	public bool ProcessCommand(int id) => WxKitNative.FrameProcessCommand(Native, id) != 0;
 
-	public void PushStatusText(string text, int number = 0) {
+	public void PushStatusText(string text, int field = 0) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			WxKitNative.FramePushStatusText(Native, textText, NativeString.Length(text), number);
+			WxKitNative.FramePushStatusText(Native, textText, NativeString.Length(text), field);
 		}
 	}
 
 	/// <summary>Sets the status bar text and updates the status bar display.</summary>
-	public void SetStatusText(string text, int number = 0) {
+	public void SetStatusText(string text, int field = 0) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			WxKitNative.FrameSetStatusText(Native, textText, NativeString.Length(text), number);
+			WxKitNative.FrameSetStatusText(Native, textText, NativeString.Length(text), field);
 		}
 	}
 

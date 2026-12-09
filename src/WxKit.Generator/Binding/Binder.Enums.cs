@@ -110,7 +110,10 @@ internal sealed partial class Binder {
 		}
 		if (names.Count == 0) throw new InvalidOperationException($"A tweak binds the constants named {group.Prefix}*, which the interface headers do not have.");
 		DoxygenEnum source = new($"{group.Prefix}*", [.. names.Select(static name => new DoxygenEnumValue(name, string.Empty))]);
-		List<BoundStyle> members = [.. EnumMembers(source.Name, source, memberPrefix: null).OrderBy(static member => member.Value)];
+		List<BoundStyle> members = [.. EnumMembers(source.Name, source, memberPrefix: null)];
+		// Members a group gains are keyed by its managed name, since it has no C++ one.
+		if (tweaks.AddedEnumMembers.TryGetValue(group.Name, out List<(string Name, long Value, string Description, string Wraps)>? added)) members.AddRange(added.Select(static member => new BoundStyle(member.Name, member.Wraps, member.Value, member.Description)));
+		members = [.. members.OrderBy(static member => member.Value)];
 		if (group.IsFlags && members.All(static member => member.Value != 0)) members.Insert(0, new BoundStyle("None", "0", 0, "None of the flags."));
 		_enums[group.Name] = new BoundEnum(group.Name, source.Name, members) { IsFlags = group.IsFlags, Guard = group.Guard };
 	}

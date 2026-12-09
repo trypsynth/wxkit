@@ -247,7 +247,7 @@ public unsafe partial class TreeCtrl : Control {
 	public TextCtrl? EditLabel(TreeItemId item) => ObjectRegistry.Wrap<TextCtrl>(WxKitNative.TreeCtrlEditLabel(Native, item.Value));
 
 	/// <summary>Enable or disable a beep if there is no match for the currently entered text when searching for the item from keyboard.</summary>
-	public void EnableBellOnNoMatch(bool on = true) => WxKitNative.TreeCtrlEnableBellOnNoMatch(Native, on ? (byte)1 : (byte)0);
+	public void EnableBellOnNoMatch(bool enable = true) => WxKitNative.TreeCtrlEnableBellOnNoMatch(Native, enable ? (byte)1 : (byte)0);
 
 	/// <summary>Ends label editing.</summary>
 	public void EndEditLabel(TreeItemId item, bool discardChanges = false) => WxKitNative.TreeCtrlEndEditLabel(Native, item.Value, discardChanges ? (byte)1 : (byte)0);
