@@ -38,6 +38,17 @@ public unsafe partial class InfoBar {
 	}
 }
 
+public unsafe partial class PrintData {
+	/// <summary>
+	/// The size of the paper, in millimeters, which setting gives a custom paper size. Wraps
+	/// GetPaperSize, which the interface headers leave out, and SetPaperSize.
+	/// </summary>
+	public Size PaperSize {
+		get => WxKitNative.PrintDataGetPaperSize(Native);
+		set => WxKitNative.PrintDataSetPaperSize(Native, value);
+	}
+}
+
 public unsafe partial class Image {
 	/// <summary>
 	/// The color that is see-through where the image has no alpha, or null when it has no such

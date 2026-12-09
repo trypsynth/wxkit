@@ -3845,13 +3845,13 @@ class WxKit.PrintData : NativeObject
     PrintMode PrintMode { get; set; }
     PrintOrientation Orientation { get; set; }
     PrintQuality Quality { get; set; }
+    Size PaperSize { get; set; }
     bool Collate { get; set; }
     bool IsColor { get; set; }
     bool IsOk { get; }
     int Copies { get; set; }
     string FileName { get; set; }
     string PrinterName { get; set; }
-    void SetPaperSize(Size size)
 class WxKit.PrintDialog : NativeObject
     PrintData? PrintData { get; }
     PrintDialog(Window parent, PrintData data)
