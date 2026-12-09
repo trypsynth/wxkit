@@ -49,6 +49,8 @@ internal static class Gui {
 
 	// For a test that waits for something slower than the GUI, such as a browser engine starting.
 	public static Task<T> Run<T>(Func<Task<T>> body, TimeSpan timeout) {
+		// For #25: which test runs, and SIGCHLD's handler as it starts, to find what changes it.
+		if (OperatingSystem.IsLinux()) Console.Error.WriteLine($"Test starts: {TestContext.Current.Test?.TestDisplayName}; SIGCHLD's handler is {SingleInstanceTests.ChildSignalHandler():X}");
 		TaskCompletionSource<T> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 		Application.Post(async () => {
 			TakeUnhandled();

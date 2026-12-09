@@ -36,13 +36,41 @@ public partial class SingleInstanceTests {
 	}, TimeSpan.FromMinutes(2));
 
 	// The first field of a struct sigaction is its handler.
-	private static unsafe nint ChildSignalHandler() {
+	internal static unsafe nint ChildSignalHandler() {
 		byte* action = stackalloc byte[256];
 		return GetSignalAction(17, null, action) == 0 ? *(nint*)action : -1;
 	}
 
 	[LibraryImport("libc", EntryPoint = "sigaction")]
 	private static unsafe partial int GetSignalAction(int signal, byte* action, byte* old);
+
+	// What the kernel says of a child, without reaping it: whether it still runs, has exited and
+	// waits to be reaped, or was already reaped, by .NET or by something else, such as GLib.
+	private static unsafe string ChildState(int id) {
+		if (!OperatingSystem.IsLinux()) return "(only read on Linux)";
+		const int ById = 1, Exited = 4, NoHang = 1, NoWait = 0x01000000, NoChild = 10;
+		// A siginfo_t is 128 bytes, and its si_pid is at 16 on 64-bit Linux.
+		byte* info = stackalloc byte[128];
+		new Span<byte>(info, 128).Clear();
+		if (WaitId(ById, id, info, Exited | NoHang | NoWait) != 0) {
+			int error = Marshal.GetLastPInvokeError();
+			return error == NoChild ? "already reaped (ECHILD)" : $"waitid failed, errno {error}";
+		}
+		return *(int*)(info + 16) == id ? $"exited, not yet reaped (status {*(int*)(info + 24)})" : "still running";
+	}
+
+	[LibraryImport("libc", EntryPoint = "waitid", SetLastError = true)]
+	private static unsafe partial int WaitId(int idType, int id, byte* info, int options);
+
+	private static string Exited(Process process) {
+		try {
+			return process.HasExited ? "true" : "false";
+		} catch (Exception error) {
+			return $"threw {error.GetType().Name}: {error.Message}";
+		}
+	}
+
+	private static string Diagnose(Process process, int id, string when) => $"Another copy, {id}, {when}: .NET's HasExited is {Exited(process)}; the kernel says {ChildState(id)}; SIGCHLD's handler is {ChildSignalHandler():X}";
 
 	// For looking into another copy that sometimes doesn't exit after Main returns.
 	[Fact]
@@ -178,21 +206,24 @@ public partial class SingleInstanceTests {
 		using Process process = Process.Start(start)!;
 		int id = process.Id;
 		Console.Error.WriteLine($"Started another copy, {id}");
-		// Off the GUI thread, which may be what's stuck.
+		bool waited = false;
+		// Off the GUI thread, which may be what's stuck. It says what it found whatever that is, so
+		// that a check that finds the copy exited, or never runs, still shows.
 		_ = Task.Run(async () => {
+			Console.Error.WriteLine($"Another copy, {id}: the check off the GUI thread runs");
 			await Task.Delay(TimeSpan.FromSeconds(3));
-			try {
-				if (process.HasExited) return;
-			} catch (Exception) {
-				return;
-			}
-			Console.Error.WriteLine(File.Exists($"/proc/{id}/stat") ? $"Another copy, {id}, hasn't been waited for:\n{Threads(id, gdb: true)}\nThis process's threads:\n{Threads(Environment.ProcessId, gdb: false)}" : $"Another copy, {id}, is gone, though .NET hasn't seen it exit.");
+			if (Volatile.Read(ref waited)) return;
+			Console.Error.WriteLine(Diagnose(process, id, "isn't waited for after 3 seconds"));
+			if (File.Exists($"/proc/{id}/stat")) Console.Error.WriteLine($"Its threads:\n{Threads(id, gdb: true)}\nThis process's threads:\n{Threads(Environment.ProcessId, gdb: false)}");
 		});
 		Task<string> errors = process.StandardError.ReadToEndAsync();
 		Task<string> output = process.StandardOutput.ReadToEndAsync();
 		try {
 			await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(6));
+			Volatile.Write(ref waited, true);
 		} catch (TimeoutException) {
+			Volatile.Write(ref waited, true);
+			Console.Error.WriteLine(Diagnose(process, id, "isn't waited for after 6 seconds"));
 			process.Kill(entireProcessTree: true);
 			string written = await output.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");
 			string errorsWritten = await errors.WaitAsync(TimeSpan.FromSeconds(1)).ContinueWith(static read => read.IsCompletedSuccessfully ? read.Result : "(unread)");

@@ -19,7 +19,9 @@ internal static class Program {
 			return copy;
 		}
 		int result = 1;
+		if (OperatingSystem.IsLinux()) Console.Error.WriteLine($"Before the GUI starts, SIGCHLD's handler is {SingleInstanceTests.ChildSignalHandler():X}");
 		int exitCode = Application.Run(() => {
+			if (OperatingSystem.IsLinux()) Console.Error.WriteLine($"Once the GUI starts, SIGCHLD's handler is {SingleInstanceTests.ChildSignalHandler():X}");
 			Gui.Start();
 			Thread runner = new(() => {
 				try {
