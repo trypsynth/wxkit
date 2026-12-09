@@ -120,7 +120,7 @@ internal static class Windows {
 			.ParameterName("SetScrollRate", "xstep", "xStep")
 			.ParameterName("SetScrollRate", "ystep", "yStep"));
 		// The standard ids, which give a button or menu item the platform's label and shortcut. The
-		// bounds of the ids wxWidgets assigns itself, and those of its own file controls, are its own.
-		tweaks.ConstantClass("wxStandardID", "StandardId", "wxID_AUTO_LOWEST", "wxID_AUTO_HIGHEST", "wxID_LOWEST", "wxID_HIGHEST", "wxID_FILEDLGG", "wxID_FILECTRL");
+		// bounds of the ids wxWidgets assigns itself, and of its MDI window menu's, and those of its own file controls, are its own.
+		tweaks.ConstantClass("wxStandardID", "StandardId", "wxID_AUTO_LOWEST", "wxID_AUTO_HIGHEST", "wxID_LOWEST", "wxID_HIGHEST", "wxID_FILEDLGG", "wxID_FILECTRL", "wxID_MDI_WINDOW_FIRST", "wxID_MDI_WINDOW_LAST");
 	}
 }

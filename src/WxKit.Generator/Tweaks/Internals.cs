@@ -131,6 +131,30 @@ internal static class Internals {
 		tweaks.ExcludeEnumMembers("wxFontEncoding", "wxFONTENCODING_MACMIN", "wxFONTENCODING_MACMAX");
 		tweaks.Class("wxWindow").IgnoreStyle("wxBORDER_DOUBLE");
 		tweaks.Class("wxMessageDialog").IgnoreStyle("wxICON_HAND", "wxICON_EXCLAMATION");
+		// More second names, which the generator fails on unless they are left out or allowed:
+		// wxBORDER_DOUBLE is wxBORDER_THEME, which replaced it; wxBITMAP_TYPE_RESOURCE is
+		// wxBITMAP_TYPE_BMP_RESOURCE; WXK_COMMAND is WXK_CONTROL, which is Command on a Mac;
+		// WXK_LAUNCH_APP1 and APP2 are WXK_LAUNCH_A and B, of the series to F; the cursor's width
+		// and height are its size, since cursors are square; wxICONIZE is wxMINIMIZE; wxSP_3DBORDER
+		// is wxSP_BORDER; and a text control's wxHSCROLL is wxTE_DONTWRAP, which says what it does there.
+		tweaks.ExcludeEnumMembers("wxBorder", "wxBORDER_DOUBLE");
+		tweaks.ExcludeEnumMembers("wxBitmapType", "wxBITMAP_TYPE_RESOURCE");
+		tweaks.ExcludeEnumMembers("wxKeyCode", "WXK_COMMAND", "WXK_LAUNCH_APP1", "WXK_LAUNCH_APP2");
+		tweaks.ExcludeEnumMembers("wxSystemMetric", "wxSYS_CURSOR_X", "wxSYS_CURSOR_Y");
+		foreach (string frame in (string[])["wxFrame", "wxMiniFrame"]) tweaks.Class(frame).IgnoreStyle("wxICONIZE");
+		tweaks.Class("wxSplitterWindow").IgnoreStyle("wxSP_3DBORDER");
+		tweaks.Class("wxTextCtrl").IgnoreStyle("wxHSCROLL");
+		// Second names that mean something of their own: the alignment that is both left and top,
+		// the control keys that are also Backspace, Tab, and Enter, the system colors' names for
+		// where Windows uses one color, the encodings' names beside their code pages, and the
+		// styles a class has by default.
+		tweaks.AllowEnumAlias("Alignment", "Left", "Top");
+		tweaks.AllowEnumAlias("KeyCode", "ControlH", "ControlI", "ControlM");
+		tweaks.AllowEnumAlias("SystemColor", "Background", "ThreeDFace", "FrameBackground", "ThreeDShadow", "ThreeDHighlight");
+		tweaks.AllowEnumAlias("FontEncoding", "ShiftJis", "Gb2312", "EucKr", "Big5", "Vietnamese", "Johab");
+		tweaks.AllowEnumAlias("FileDialogStyle", "Default");
+		tweaks.AllowEnumAlias("FileCtrlStyle", "Default");
+		tweaks.AllowEnumAlias("ToolBarStyle", "Default");
 		// Booleans a method gave, which are properties named as IsChecked is.
 		tweaks.Class("wxCheckBox").Property("IsThreeState", "Is3State").Property("IsThirdStateAllowedForUser", "Is3rdStateAllowedForUser");
 		tweaks.Class("wxListCtrl").Property("IsInReportView", "InReportView");

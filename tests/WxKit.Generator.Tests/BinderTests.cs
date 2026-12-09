@@ -43,7 +43,7 @@ public class BinderTests {
 			Class("wxEvent", "wxObject"),
 			Class("wxCommandEvent", "wxEvent", [Function("GetString", "wxString"), Function("GetMetric", "wxSysMetric")], events: [new DoxygenEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Process a wxEVT_BUTTON event.")]),
 		];
-		Dictionary<string, string> constants = new() { ["wxBU_LEFT"] = "0x0040", ["wxBU_TOP"] = "0x0080", ["wxBOTH"] = "0x000C", ["wxACC_STATE_SYSTEM_FOCUSED"] = "0x1000", ["wxACC_STATE_SYSTEM_BUSY"] = "0x0010", ["Other"] = "(-1) + 1", ["CursorSize"] = "(Other) + 1" };
+		Dictionary<string, string> constants = new() { ["wxBU_LEFT"] = "0x0040", ["wxBU_TOP"] = "0x0080", ["wxBOTH"] = "0x000C", ["wxACC_STATE_SYSTEM_FOCUSED"] = "0x1000", ["wxACC_STATE_SYSTEM_BUSY"] = "0x0010", ["Other"] = "(-1) + 1", ["CursorSize"] = "(Other) + 1", ["wxSAME_ONE"] = "1", ["wxSAME_UNO"] = "wxSAME_ONE", ["wxSAME_TWO"] = "2" };
 		// An enum class, whose values C++ names as wxSysMetric::Other.
 		Dictionary<string, DoxygenEnum> enums = new() { ["wxSysMetric"] = new DoxygenEnum("wxSysMetric", [new DoxygenEnumValue("Other", "Something else changed."), new DoxygenEnumValue("CursorSize", string.Empty)]) { Scope = "wxSysMetric" } };
 		return new DoxygenApi(classes.ToDictionary(static found => found.Name), constants, new Dictionary<string, string> { ["wxEVT_BUTTON"] = "wx/button.h" }, enums) {
@@ -269,5 +269,16 @@ public class BinderTests {
 		Assert.True(states.IsFlags);
 		Assert.Equal(["None", "Busy", "Focused"], states.Members.Select(static member => member.Name));
 		Assert.Equal(0x1000, states.Members[^1].Value);
+	}
+
+	// A second name for a value fails the generator, unless a tweak leaves one out or allows it.
+	[Fact]
+	public void RefusesAnEnumMemberThatIsASecondName() {
+		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.ConstantEnum("Same", "wxSAME_")));
+		BoundEnum allowed = Bind(static tweaks => {
+			tweaks.ConstantEnum("Same", "wxSAME_");
+			tweaks.AllowEnumAlias("Same", "Uno");
+		}).Enums.Single(static bound => bound.Name == "Same");
+		Assert.Equal(["One", "Uno", "Two"], allowed.Members.Select(static member => member.Name));
 	}
 }

@@ -504,7 +504,6 @@ enum WxKit.BitmapType : int
     PngResource = 16
     Pnm = 19
     PnmResource = 20
-    Resource = 2
     Tga = 29
     Tiff = 11
     TiffResource = 12
@@ -538,7 +537,6 @@ class WxKit.BookCtrlEvent : NotifyEvent
     int OldSelection { get; }
 enum WxKit.Border : int
     Default = 0
-    Double = 268435456
     None = 2097152
     Raised = 67108864
     Simple = 33554432
@@ -2369,7 +2367,6 @@ class WxKit.Frame : TopLevelWindow
     FloatOnParent = 8
     FullRepaintOnResize = 65536
     HorizontalScrollBar = 1073741824
-    Iconize = 16384
     Maximize = 8192
     MaximizeBox = 512
     Minimize = 16384
@@ -2751,7 +2748,6 @@ enum WxKit.KeyCode : int
     Cancel = 303
     Capital = 311
     Clear = 305
-    Command = 308
     Control = 308
     ControlA = 1
     ControlB = 2
@@ -2824,8 +2820,6 @@ enum WxKit.KeyCode : int
     Launch8 = 440
     Launch9 = 441
     LaunchA = 442
-    LaunchApp1 = 442
-    LaunchApp2 = 443
     LaunchB = 443
     LaunchC = 444
     LaunchD = 445
@@ -3392,7 +3386,6 @@ class WxKit.MiniFrame : Frame
     CloseBox = 4096
     FullRepaintOnResize = 65536
     HorizontalScrollBar = 1073741824
-    Iconize = 16384
     Maximize = 8192
     MaximizeBox = 512
     Minimize = 16384
@@ -4623,7 +4616,6 @@ class WxKit.SplitterWindow : Window
     PermitUnsplit = 64
     TabTraversal = 524288
     ThreeD = 768
-    ThreeDBorder = 512
     ThreeDSash = 256
     VerticalScrollBar = -2147483648
     WantsChars = 262144
@@ -4691,8 +4683,6 @@ static class WxKit.StandardId
     const int MaximizeFrame = 5204
     const int MdiWindowArrangeIcons = 5233
     const int MdiWindowCascade = 5230
-    const int MdiWindowFirst = 5230
-    const int MdiWindowLast = 5235
     const int MdiWindowNext = 5235
     const int MdiWindowPrevious = 5234
     const int MdiWindowTileHorizontal = 5231
@@ -8489,8 +8479,6 @@ enum WxKit.SystemMetric : int
     CaretOnMsec = 39
     CaretTimeoutMsec = 41
     CursorSize = 5
-    CursorX = 4
-    CursorY = 5
     DoubleClickMsec = 38
     DoubleClickX = 6
     DoubleClickY = 7
@@ -8649,7 +8637,6 @@ enum WxKit.TextCtrlHitTestResult : int
     ClipChildren = 4194304
     DontWrap = 1073741824
     FullRepaintOnResize = 65536
-    HorizontalScrollBar = 1073741824
     MultiLine = 32
     NoHideSelection = 8192
     NoVerticalScrollBar = 2

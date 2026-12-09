@@ -50,6 +50,17 @@ internal sealed class Tweaks {
 		members.Add((name, value, description, wraps));
 	}
 
+	/// <summary>
+	/// Enum members, as Enum.Member by their managed names, allowed to have another member's value,
+	/// since they are documented aliases that say something of their own, such as a system color's
+	/// name for where Windows uses it.
+	/// </summary>
+	public HashSet<string> EnumAliases { get; } = new(StringComparer.Ordinal);
+
+	public void AllowEnumAlias(string managedEnum, params string[] members) {
+		foreach (string member in members) EnumAliases.Add($"{managedEnum}.{member}");
+	}
+
 	/// <summary>Names of enum members the naming rules get wrong, by their constant, such as one that repeats its enum's name.</summary>
 	public Dictionary<string, string> EnumMemberNames { get; } = new(StringComparer.Ordinal);
 
