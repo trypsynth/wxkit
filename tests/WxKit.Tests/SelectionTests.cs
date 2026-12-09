@@ -5,8 +5,9 @@ public class SelectionTests {
 	[Fact]
 	public Task GivesBackAListBoxsSelections() => Gui.WithFrame(frame => {
 		ListBox list = new(frame, ["Milk", "Bread", "Eggs", "Tea"], style: ListBoxStyle.Multiple);
-		list.Select(1);
-		list.Select(3);
+		// Setting a list box's selection, where it selects more than one, adds to it.
+		list.Selection = 1;
+		list.Selection = 3;
 		Assert.Equal([1, 3], list.Selections);
 	});
 

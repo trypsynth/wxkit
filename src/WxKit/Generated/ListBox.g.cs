@@ -147,9 +147,6 @@ public unsafe partial class ListBox : Control {
 	/// <summary>Determines whether an item is selected.</summary>
 	public bool IsSelected(int index) => WxKitNative.ListBoxIsSelected(Native, index) != 0;
 
-	/// <summary>This is the same as SetSelection() and exists only because it is slightly more natural for controls which support multiple selection.</summary>
-	public void Select(int index) => WxKitNative.ListBoxSelect(Native, index);
-
 	/// <summary>Replaces the current control contents with the given items.</summary>
 	public void Set(IEnumerable<string> items) {
 		ArgumentNullException.ThrowIfNull(items);

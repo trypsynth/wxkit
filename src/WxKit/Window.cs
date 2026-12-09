@@ -47,6 +47,15 @@ public unsafe partial class Window {
 	internal WxkWindow* Native => (WxkWindow*)Handle;
 
 	/// <summary>
+	/// Where the window is and how big, relative to its parent, or to the screen for a top-level
+	/// window. Setting it moves and sizes the window. Wraps GetRect and SetSize.
+	/// </summary>
+	public Rect Rect {
+		get => WxKitNative.WindowGetRect(Native);
+		set => WxKitNative.WindowSetSizeRect(Native, value);
+	}
+
+	/// <summary>
 	/// Names the window for screen readers, in place of the name the platform gives it, such as
 	/// for a button that shows only an icon. Wraps SetAccessibleName, which wxWidgets only
 	/// implements on Windows, so on Linux and macOS WxKit sets the name through ATK and

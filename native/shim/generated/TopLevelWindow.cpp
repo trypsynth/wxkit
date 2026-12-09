@@ -42,10 +42,6 @@ WXK_FUNCTION(void) wxk_TopLevelWindow_Restore(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->Restore(); });
 }
 
-WXK_FUNCTION(void) wxk_TopLevelWindow_SetIcons(wxk_Window* self, const wxk_Object* icons) noexcept {
-	wxk::Guard([&] { static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->SetIcons(wxIconBundle(wxk::ValueOf<wxIcon>(icons))); });
-}
-
 WXK_FUNCTION(void) wxk_TopLevelWindow_SetRepresentedFilename(wxk_Window* self, const char16_t* fileName, size_t fileNameLength) noexcept {
 	wxk::Guard([&] { static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->SetRepresentedFilename(wxk::FromUtf16(fileName, fileNameLength)); });
 }

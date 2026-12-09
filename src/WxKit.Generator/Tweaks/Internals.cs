@@ -120,6 +120,18 @@ internal static class Internals {
 		tweaks.Class("wxDropFilesEvent").Ignore("GetNumberOfFiles");
 		tweaks.Class("wxListBox").Ignore("InsertItems");
 		tweaks.Class("wxRadioBox").Ignore("Select");
+		foreach (string items in (string[])["wxChoice", "wxComboBox", "wxControlWithItems", "wxListBox"]) tweaks.Class(items).Ignore("Select");
+		// A search control's descriptive text is its Hint, a list event's label its Text, a pen's or
+		// brush's IsNonTransparent the opposite of IsTransparent, a control's static GetLabelText its
+		// RemoveMnemonics, a top-level window's SetIcons its Icon, and a window's minimum and maximum
+		// width and height its MinSize and MaxSize, and HasExtraStyle its ExtraStyle's HasFlag.
+		tweaks.Class("wxSearchCtrl").Ignore("GetDescriptiveText", "SetDescriptiveText");
+		tweaks.Class("wxListEvent").Ignore("GetLabel");
+		tweaks.Class("wxPen").Ignore("IsNonTransparent");
+		tweaks.Class("wxBrush").Ignore("IsNonTransparent");
+		tweaks.Class("wxControl").IgnoreOverload("GetLabelText", "label", "const wxString &");
+		foreach (string topLevel in (string[])["wxTopLevelWindow", "wxDialog"]) tweaks.Class(topLevel).Ignore("SetIcons");
+		tweaks.Class("wxWindow").Ignore("GetMinWidth", "GetMaxWidth", "GetMinHeight", "GetMaxHeight", "HasExtraStyle");
 		tweaks.Class("wxStaticBox").Ignore("Enable");
 		tweaks.Class("wxStyledTextCtrl").Ignore("GetSelectedText");
 		// Second spellings, masks, and bounds among an enum's members.
@@ -302,6 +314,10 @@ internal static class Internals {
 		tweaks.Class("wxAnyButton").IgnoreOverload("SetBitmapMargins", "x", "wxCoord");
 		tweaks.Class("wxToolBar").IgnoreOverload("SetMargins", "x", "int");
 		tweaks.Class("wxControl").IgnoreOverload("GetSizeFromTextSize", "xlen", "int");
+		tweaks.Class("wxTopLevelWindow").IgnoreOverload("SetSizeHints", "minW", "int");
+		tweaks.Class("wxWindow").IgnoreOverload("SetSizeHints", "minW", "int").IgnoreOverload("SetClientSize", "rect", "const wxRect &")
+			// Setting Rect moves and sizes the window, as SetSize with a Rect did, in Window.cs.
+			.Internal("GetRect").InternalOverload("SetSize", "rect", "const wxRect &");
 		tweaks.Class("wxDC")
 			.IgnoreOverload("DeviceToLogicalRel", "x", "int")
 			.IgnoreOverload("LogicalToDeviceRel", "x", "int")

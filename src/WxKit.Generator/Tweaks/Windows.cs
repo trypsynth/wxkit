@@ -106,8 +106,12 @@ internal static class Windows {
 			.ParameterEnum("CreateToolBar", "style", "ToolBarStyle")
 			.ParameterEnum("CreateStatusBar", "style", "StatusBarStyle"));
 		tweaks.Class("wxPanel");
-		// wxMenuBar's Enable and IsEnabled take an item's id, so they would hide Window.IsEnabled.
-		tweaks.Class("wxMenuBar", menuBar => menuBar.Rename("IsEnabled", "IsItemEnabled").Rename("Enable", "EnableItem"));
+		// A menu bar's item is found by its id, as a menu's is, and changed through its MenuItem, so the
+		// members that change it by its id are left out. FindItem is written by hand, in Menus.cs, to
+		// give the item's object, which its menu keeps.
+		tweaks.Class("wxMenuBar", menuBar => menuBar
+			.Internal("FindItem")
+			.Ignore("IsChecked", "Check", "IsEnabled", "Enable", "GetLabel", "SetLabel", "GetHelpString", "SetHelpString"));
 		// A panel that scrolls its contents, such as a long page of settings.
 		tweaks.TemplateInstance("wxScrolled", "wxScrolledWindow", "wxPanel");
 		// OnDraw is for a derived class to override, and DoPrepareReadOnlyDC takes the wxReadOnlyDC

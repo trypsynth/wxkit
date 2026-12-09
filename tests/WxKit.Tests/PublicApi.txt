@@ -553,7 +553,6 @@ class WxKit.Brush : NativeObject
     BrushStyle Style { get; set; }
     Color? Color { get; set; }
     bool IsHatch { get; }
-    bool IsNonTransparent { get; }
     bool IsOk { get; }
     bool IsTransparent { get; }
     void SetStipple(Bitmap bitmap)
@@ -717,7 +716,6 @@ class WxKit.Choice : Control, IItemContainer
     string StringSelection { get; set; }
     void Clear()
     void Delete(int index)
-    void Select(int index)
     void Set(IEnumerable<string> items)
     void SetItemData(int index, object? data)
     void SetString(int index, string text)
@@ -933,7 +931,6 @@ class WxKit.ComboBox : Control, IItemContainer
     void Redo()
     void Remove(int from, int to)
     void Replace(int from, int to, string value)
-    void Select(int index)
     void SelectAll()
     void SelectNone()
     void Set(IEnumerable<string> items)
@@ -991,7 +988,6 @@ class WxKit.Control : Window
     event EventHandler<CommandEvent>? TextCut
     event EventHandler<CommandEvent>? TextPaste
     static string EscapeMnemonics(string text)
-    static string GetLabelText(string label)
     static string RemoveMnemonics(string text)
     string LabelText { get; set; }
 class WxKit.ControlWithItems : Control, IItemContainer
@@ -1012,7 +1008,6 @@ class WxKit.ControlWithItems : Control, IItemContainer
     string StringSelection { get; set; }
     void Clear()
     void Delete(int index)
-    void Select(int index)
     void Set(IEnumerable<string> items)
     void SetItemData(int index, object? data)
     void SetString(int index, string text)
@@ -2992,7 +2987,6 @@ class WxKit.ListBox : Control, IItemContainer
     void Delete(int index)
     void Deselect(int index)
     void EnsureVisible(int index)
-    void Select(int index)
     void Set(IEnumerable<string> items)
     void SetFirstItem(int index)
     void SetFirstItem(string text)
@@ -3175,7 +3169,6 @@ class WxKit.ListEvent : NotifyEvent
     int Image { get; }
     int Index { get; }
     long Data { get; }
-    string Label { get; }
     string Text { get; }
 enum WxKit.ListFindDirection : int
     Down = 1
@@ -3290,25 +3283,18 @@ class WxKit.MenuBar : Window
     Menu? Remove(int position)
     Menu? Replace(int position, Menu menu, string title)
     MenuBar(WindowStyle style = WindowStyle.None)
+    MenuItem? FindItem(int id)
     bool Append(Menu menu, string title)
     bool Insert(int position, Menu menu, string title)
     bool IsAttached { get; }
-    bool IsChecked(int id)
     bool IsEnabledTop(int position)
-    bool IsItemEnabled(int id)
     int FindMenu(string title)
     int FindMenuItem(string menuString, string itemString)
     int MenuCount { get; }
     static MenuBar? MacCommonMenuBar { get; set; }
-    string GetHelpString(int id)
-    string GetLabel(int id)
     string GetMenuLabel(int position)
     string GetMenuLabelText(int position)
-    void Check(int id, bool check)
-    void EnableItem(int id, bool enable)
     void EnableTop(int position, bool enable)
-    void SetHelpString(int id, string helpString)
-    void SetLabel(int id, string label)
     void SetMenuLabel(int position, string label)
 class WxKit.MenuEvent : Event
     Menu? Menu { get; }
@@ -3739,7 +3725,6 @@ class WxKit.Pen : NativeObject
     PenJoin Join { get; set; }
     PenQuality Quality { get; set; }
     PenStyle Style { get; set; }
-    bool IsNonTransparent { get; }
     bool IsOk { get; }
     bool IsTransparent { get; }
     int Width { get; set; }
@@ -4243,7 +4228,6 @@ class WxKit.SearchCtrl : Control
     int LastPosition { get; }
     int SelectionLength { get; set; }
     int SelectionStart { get; set; }
-    string DescriptiveText { get; set; }
     string GetRange(int from, int to)
     string Hint { get; set; }
     string SelectedText { get; }
@@ -8733,8 +8717,6 @@ class WxKit.ToolBar : Control
     ToolBarTool? InsertTool(int position, int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, MenuItemKind kind = MenuItemKind.Normal, string shortHelp = "", string longHelp = "")
     bool DeleteTool(int toolId)
     bool DeleteToolByPosition(int position)
-    bool GetToolEnabled(int toolId)
-    bool GetToolState(int toolId)
     bool Realize()
     bool SetDropdownMenu(int id, Menu menu)
     event EventHandler<CommandEvent>? ToolClicked
@@ -8745,15 +8727,9 @@ class WxKit.ToolBar : Control
     int ToolCount { get; }
     int ToolPacking { get; set; }
     int ToolSeparation { get; set; }
-    string GetToolLongHelp(int toolId)
-    string GetToolShortHelp(int toolId)
     void ClearTools()
-    void EnableTool(int toolId, bool enable)
     void SetToolDisabledBitmap(int id, Bitmap bitmap)
-    void SetToolLongHelp(int toolId, string helpString)
     void SetToolNormalBitmap(int id, Bitmap bitmap)
-    void SetToolShortHelp(int toolId, string helpString)
-    void ToggleTool(int toolId, bool toggle)
 [Flags] enum WxKit.ToolBarStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -8859,7 +8835,6 @@ class WxKit.TopLevelWindow : Window
     void Maximize(bool maximize = true)
     void RequestUserAttention(UserAttention flags = UserAttention.Info)
     void Restore()
-    void SetIcons(Icon icons)
     void SetRepresentedFileName(string fileName)
     void ShowWithoutActivating()
 [Flags] enum WxKit.TouchEvents : int
@@ -9326,7 +9301,7 @@ class WxKit.Window : EvtHandler
     Point ToPhysical(Point point)
     Rect ClientRect { get; }
     Rect InputMethodCursorRect { get; }
-    Rect Rect { get; }
+    Rect Rect { get; set; }
     Rect ScreenRect { get; }
     Rect UpdateClientRect { get; }
     Size BestSize { get; }
@@ -9373,7 +9348,6 @@ class WxKit.Window : EvtHandler
     bool Disable()
     bool EnableTouchEvents(TouchEvents eventsMask)
     bool HasCapture { get; }
-    bool HasExtraStyle(WindowExtraStyle extraFlag)
     bool HasFocus { get; }
     bool HasMultiplePages { get; }
     bool HasScrollBar(Orientation orientation)
@@ -9465,10 +9439,6 @@ class WxKit.Window : EvtHandler
     int GetScrollRange(Orientation orientation)
     int GetScrollThumb(Orientation orientation)
     int Id { get; set; }
-    int MaxHeight { get; }
-    int MaxWidth { get; }
-    int MinHeight { get; }
-    int MinWidth { get; }
     int ToDip(int value)
     int ToPhysical(int value)
     nint NativeHandle { get; }
@@ -9517,16 +9487,13 @@ class WxKit.Window : EvtHandler
     void SetAccessibleParts(IEnumerable<AccessiblePart> parts)
     void SetAccessibleRows(IEnumerable<AccessibleRow> rows, int rowCount)
     void SetCanFocus(bool canFocus)
-    void SetClientSize(Rect rect)
     void SetFocus()
     void SetOwnBackgroundColor(Color? color)
     void SetOwnFont(Font font)
     void SetOwnForegroundColor(Color? color)
     void SetScrollBar(Orientation orientation, int position, int thumbSize, int range, bool refresh = true)
     void SetScrollPosition(Orientation orientation, int position, bool refresh = true)
-    void SetSize(Rect rect)
-    void SetSizeHints(Size minSize, Size? maxSize = null, Size? incSize = null)
-    void SetSizeHints(int minWidth, int minHeight, int maxWidth = -1, int maxHeight = -1, int widthIncrement = -1, int heightIncrement = -1)
+    void SetSizeHints(Size minSize, Size? maxSize = null, Size? sizeIncrement = null)
     void Thaw()
     void Update()
     void UpdateInputMethodCursorRect(Rect rect)

@@ -28,17 +28,6 @@ public unsafe partial class SearchCtrl : Control {
 	/// <summary>Returns true if there is an undo facility available and the last operation can be undone.</summary>
 	public bool CanUndo => WxKitNative.SearchCtrlCanUndo(Native) != 0;
 
-	/// <summary>Return the text displayed when there is not yet any user input.</summary>
-	public string DescriptiveText {
-		get => NativeString.Take(WxKitNative.SearchCtrlGetDescriptiveText(Native));
-		set {
-			ArgumentNullException.ThrowIfNull(value);
-			fixed (char* valueText = value) {
-				WxKitNative.SearchCtrlSetDescriptiveText(Native, valueText, NativeString.Length(value));
-			}
-		}
-	}
-
 	/// <summary>Returns the current hint string.</summary>
 	public string Hint {
 		get => NativeString.Take(WxKitNative.SearchCtrlGetHint(Native));

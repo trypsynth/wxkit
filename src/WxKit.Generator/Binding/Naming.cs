@@ -413,6 +413,7 @@ internal static partial class Naming {
 		{ "maxH", "maxHeight" },
 		{ "incW", "widthIncrement" },
 		{ "incH", "heightIncrement" },
+		{ "incSize", "sizeIncrement" },
 		{ "len", "length" },
 		{ "lineNo", "lineNumber" },
 		{ "logicalFunc", "logicalFunction" },

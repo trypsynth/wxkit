@@ -185,7 +185,6 @@ WXK_FUNCTION(int32_t) wxk_Brush_GetStyle(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Brush_SetStyle(wxk_Object* self, int32_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Brush_IsHatch(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Brush_IsOk(wxk_Object* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Brush_IsNonTransparent(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Brush_IsTransparent(wxk_Object* self) WXK_NOEXCEPT;
 
 // wxButton
@@ -259,7 +258,6 @@ WXK_FUNCTION(int32_t) wxk_Choice_Insert_StringsUInt(wxk_Window* self, const wxk_
 WXK_FUNCTION(void) wxk_Choice_Set(wxk_Window* self, const wxk_StringArray* items) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Choice_Clear(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Choice_Delete(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Choice_Select(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_GetColumns(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Choice_SetColumns(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_GetCurrentSelection(wxk_Window* self) WXK_NOEXCEPT;
@@ -353,7 +351,6 @@ WXK_FUNCTION(int32_t) wxk_ComboBox_Insert_StringsUInt(wxk_Window* self, const wx
 WXK_FUNCTION(void) wxk_ComboBox_Set(wxk_Window* self, const wxk_StringArray* items) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ComboBox_Clear(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ComboBox_Delete(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ComboBox_Select(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_SetMargins_IntInt(wxk_Window* self, int32_t left, int32_t top) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ComboBox_AppendText(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_AutoComplete(wxk_Window* self, const wxk_StringArray* choices) WXK_NOEXCEPT;
@@ -430,10 +427,9 @@ WXK_FUNCTION(wxk_Window*) wxk_Control_new(wxk_Window* parent, int32_t id, wxk_Po
 WXK_FUNCTION(wxk_Size) wxk_Control_GetSizeFromTextSize(wxk_Window* self, wxk_Size textSize) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Control_GetSizeFromText(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Control_SetLabelMarkup(wxk_Window* self, const char16_t* markup, size_t markupLength) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_Control_GetLabelText_String(const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_Control_RemoveMnemonics(const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_Control_EscapeMnemonics(const char16_t* text, size_t textLength) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_Control_GetLabelText_Default(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_Control_GetLabelText(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Control_SetLabelText(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
 // wxControlWithItems
@@ -452,7 +448,6 @@ WXK_FUNCTION(void) wxk_ControlWithItems_Delete(wxk_Window* self, uint32_t index)
 WXK_FUNCTION(wxk_String*) wxk_ControlWithItems_GetString(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ControlWithItems_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ControlWithItems_FindString(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t caseSensitive) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ControlWithItems_Select(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_ControlWithItems_GetCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
@@ -1354,7 +1349,6 @@ WXK_FUNCTION(int32_t) wxk_ListBox_Insert_StringsUInt(wxk_Window* self, const wxk
 WXK_FUNCTION(void) wxk_ListBox_Set(wxk_Window* self, const wxk_StringArray* items) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_Clear(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_Delete(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ListBox_Select(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_HasMultipleSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_SetSelection(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
@@ -1471,7 +1465,6 @@ WXK_FUNCTION(int32_t) wxk_ListEvent_GetImage(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListEvent_GetIndex(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_ListEvent_GetItem(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListEvent_GetKeyCode(wxk_Event* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ListEvent_GetLabel(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_ListEvent_GetMask(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ListEvent_GetText(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListEvent_IsEditCancelled(wxk_Event* self) WXK_NOEXCEPT;
@@ -1550,25 +1543,18 @@ WXK_FUNCTION(uint8_t) wxk_Menu_IsAttached(wxk_Menu* self) WXK_NOEXCEPT;
 // wxMenuBar
 
 WXK_FUNCTION(wxk_Window*) wxk_MenuBar_new(int64_t style) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_MenuItem*) wxk_MenuBar_FindItem(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuBar_Append(wxk_Window* self, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_MenuBar_Check(wxk_Window* self, int32_t id, uint8_t check) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_MenuBar_Enable(wxk_Window* self, int32_t id, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuBar_IsEnabledTop(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuBar_EnableTop(wxk_Window* self, size_t position, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_MenuBar_FindMenu(wxk_Window* self, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_MenuBar_FindMenuItem(wxk_Window* self, const char16_t* menuString, size_t menuStringLength, const char16_t* itemString, size_t itemStringLength) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetHelpString(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetLabel(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_GetMenu(wxk_Window* self, size_t menuIndex) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetMenuLabel(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetMenuLabelText(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuBar_Insert(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_MenuBar_IsChecked(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_MenuBar_IsEnabled(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Remove(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Replace(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_MenuBar_SetHelpString(wxk_Window* self, int32_t id, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_MenuBar_SetLabel(wxk_Window* self, int32_t id, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuBar_SetMenuLabel(wxk_Window* self, size_t position, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_MenuBar_MacGetCommonMenuBar(void) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuBar_MacSetCommonMenuBar(wxk_Window* menuBar) WXK_NOEXCEPT;
@@ -1798,7 +1784,6 @@ WXK_FUNCTION(void) wxk_Pen_SetStyle(wxk_Object* self, int32_t style) WXK_NOEXCEP
 WXK_FUNCTION(int32_t) wxk_Pen_GetWidth(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Pen_SetWidth(wxk_Object* self, int32_t width) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Pen_IsOk(wxk_Object* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Pen_IsNonTransparent(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Pen_IsTransparent(wxk_Object* self) WXK_NOEXCEPT;
 
 // wxPickerBase
@@ -2139,8 +2124,6 @@ WXK_FUNCTION(uint8_t) wxk_SearchCtrl_IsCancelButtonVisible(wxk_Window* self) WXK
 WXK_FUNCTION(void) wxk_SearchCtrl_ShowCancelButton(wxk_Window* self, uint8_t show) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Menu*) wxk_SearchCtrl_GetMenu(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_SearchCtrl_SetMenu(wxk_Window* self, wxk_Menu* menu) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_SearchCtrl_GetDescriptiveText(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_SearchCtrl_SetDescriptiveText(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_SearchCtrl_CanCopy(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_SearchCtrl_CanCut(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_SearchCtrl_CanPaste(wxk_Window* self) WXK_NOEXCEPT;
@@ -3320,7 +3303,15 @@ WXK_FUNCTION(wxk_Window*) wxk_ToolBar_new(wxk_Window* parent, int32_t id, wxk_Po
 WXK_FUNCTION(void) wxk_ToolBar_ClearTools(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ToolBar_DeleteTool(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ToolBar_DeleteToolByPos(wxk_Window* self, size_t position) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolBar_EnableTool(wxk_Window* self, int32_t toolId, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_FindToolForPosition(wxk_Window* self, int32_t x, int32_t y) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolEnabled(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolLongHelp(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolShortHelp(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolState(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolBar_SetToolLongHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolBar_SetToolShortHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolBar_ToggleTool(wxk_Window* self, int32_t toolId, uint8_t toggle) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddTool_IntStringBitmapStringMenuItemKind(wxk_Window* self, int32_t toolId, const char16_t* label, size_t labelLength, const wxk_Object* bitmap, const char16_t* shortHelp, size_t shortHelpLength, int32_t kind) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddTool_IntStringBitmapBitmapMenuItemKindStringString(wxk_Window* self, int32_t toolId, const char16_t* label, size_t labelLength, const wxk_Object* bitmap, const wxk_Object* disabledBitmap, int32_t kind, const char16_t* shortHelp, size_t shortHelpLength, const char16_t* longHelp, size_t longHelpLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertTool(wxk_Window* self, size_t position, int32_t toolId, const char16_t* label, size_t labelLength, const wxk_Object* bitmap, const wxk_Object* disabledBitmap, int32_t kind, const char16_t* shortHelp, size_t shortHelpLength, const char16_t* longHelp, size_t longHelpLength) WXK_NOEXCEPT;
@@ -3329,25 +3320,17 @@ WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddControl(wxk_Window* self, wxk_Wind
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddRadioTool(wxk_Window* self, int32_t toolId, const char16_t* label, size_t labelLength, const wxk_Object* bitmap, const wxk_Object* disabledBitmap, const char16_t* shortHelp, size_t shortHelpLength, const char16_t* longHelp, size_t longHelpLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddSeparator(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddStretchableSpace(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ToolBar_EnableTool(wxk_Window* self, int32_t toolId, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_FindById(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_ToolBar_FindControl(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_GetToolByPos(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolEnabled(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolLongHelp(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ToolBar_GetToolPos(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolShortHelp(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolState(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertControl(wxk_Window* self, size_t position, wxk_Window* control, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertSeparator(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertStretchableSpace(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ToolBar_Realize(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ToolBar_SetDropdownMenu(wxk_Window* self, int32_t id, wxk_Menu* menu) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolDisabledBitmap(wxk_Window* self, int32_t id, const wxk_Object* bitmap) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ToolBar_SetToolLongHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolNormalBitmap(wxk_Window* self, int32_t id, const wxk_Object* bitmap) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ToolBar_SetToolShortHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ToolBar_ToggleTool(wxk_Window* self, int32_t toolId, uint8_t toggle) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetMargins(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetMargins(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetToolBitmapSize(wxk_Window* self) WXK_NOEXCEPT;
@@ -3390,7 +3373,6 @@ WXK_FUNCTION(void) wxk_TopLevelWindow_Maximize(wxk_Window* self, uint8_t maximiz
 WXK_FUNCTION(wxk_Menu*) wxk_TopLevelWindow_MSWGetSystemMenu(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TopLevelWindow_RequestUserAttention(wxk_Window* self, int32_t flags) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TopLevelWindow_Restore(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_TopLevelWindow_SetIcons(wxk_Window* self, const wxk_Object* icons) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TopLevelWindow_SetRepresentedFilename(wxk_Window* self, const char16_t* fileName, size_t fileNameLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TopLevelWindow_ShowWithoutActivating(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TopLevelWindow_EnableFullScreenView(wxk_Window* self, uint8_t enable, int64_t style) WXK_NOEXCEPT;
@@ -3692,6 +3674,8 @@ WXK_FUNCTION(uint8_t) wxk_WebViewEvent_IsTargetMainFrame(wxk_Event* self) WXK_NO
 
 // wxWindow
 
+WXK_FUNCTION(void) wxk_Window_SetSize_Rect(wxk_Window* self, wxk_Rect rect) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Rect) wxk_Window_GetRect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_Window_GetWindowStyleFlag(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetWindowStyleFlag(wxk_Window* self, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_Window_GetToolTipText(wxk_Window* self) WXK_NOEXCEPT;
@@ -3751,11 +3735,8 @@ WXK_FUNCTION(void) wxk_Window_PostSizeEvent(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_PostSizeEventToParent(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SendSizeEvent(wxk_Window* self, int32_t flags) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SendSizeEventToParent(wxk_Window* self, int32_t flags) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_SetClientSize_Rect(wxk_Window* self, wxk_Rect rect) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_SetInitialSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_SetSize_Rect(wxk_Window* self, wxk_Rect rect) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_SetSizeHints_SizeSizeSize(wxk_Window* self, wxk_Size minSize, wxk_Size maxSize, wxk_Size incSize) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_SetSizeHints_IntIntIntIntIntInt(wxk_Window* self, int32_t minWidth, int32_t minHeight, int32_t maxWidth, int32_t maxHeight, int32_t widthIncrement, int32_t heightIncrement) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Window_SetSizeHints(wxk_Window* self, wxk_Size minSize, wxk_Size maxSize, wxk_Size sizeIncrement) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_Center(wxk_Window* self, int32_t direction) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_CenterOnParent(wxk_Window* self, int32_t direction) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_Move(wxk_Window* self, wxk_Point point, int32_t flags) WXK_NOEXCEPT;
@@ -3776,7 +3757,6 @@ WXK_FUNCTION(void) wxk_Window_SetOwnBackgroundColour(wxk_Window* self, wxk_Colou
 WXK_FUNCTION(void) wxk_Window_SetOwnFont(wxk_Window* self, const wxk_Object* font) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetOwnForegroundColour(wxk_Window* self, wxk_Colour color) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_SetTransparent(wxk_Window* self, uint8_t alpha) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Window_HasExtraStyle(wxk_Window* self, int32_t extraFlag) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_MoveAfterInTabOrder(wxk_Window* self, wxk_Window* window) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_MoveBeforeInTabOrder(wxk_Window* self, wxk_Window* window) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_Navigate(wxk_Window* self, int32_t flags) WXK_NOEXCEPT;
@@ -3833,7 +3813,7 @@ WXK_FUNCTION(wxk_Window*) wxk_Window_GetParent(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_Window_GetPrevSibling(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetBestSize(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetClientSize_Default(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_SetClientSize_Size(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Window_SetClientSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetEffectiveMinSize(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetMaxClientSize(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetMaxClientSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
@@ -3843,10 +3823,6 @@ WXK_FUNCTION(wxk_Size) wxk_Window_GetMinClientSize(wxk_Window* self) WXK_NOEXCEP
 WXK_FUNCTION(void) wxk_Window_SetMinClientSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetMinSize(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetMinSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_Window_GetMinWidth(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_Window_GetMinHeight(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_Window_GetMaxWidth(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_Window_GetMaxHeight(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetSize_Default(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetSize_Size(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetVirtualSize_Default(wxk_Window* self) WXK_NOEXCEPT;
@@ -3857,7 +3833,6 @@ WXK_FUNCTION(double) wxk_Window_GetDPIScaleFactor(wxk_Window* self) WXK_NOEXCEPT
 WXK_FUNCTION(wxk_Size) wxk_Window_GetWindowBorderSize(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Point) wxk_Window_GetPosition(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetPosition(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Rect) wxk_Window_GetRect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Point) wxk_Window_GetScreenPosition(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Rect) wxk_Window_GetScreenRect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Point) wxk_Window_GetClientAreaOrigin(wxk_Window* self) WXK_NOEXCEPT;

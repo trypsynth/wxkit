@@ -58,7 +58,7 @@ Copying a window into a bitmap with a `WindowDC` and `Blit` copies what the scre
 
 A toolbar's `ToolBarTool` objects and a data view's `DataViewColumn` objects work the same way. Adding one returns it, and finding one, such as with `FindById`, `GetToolByPosition`, `GetColumn`, or `SortingColumn`, returns the same object each time. The control deletes it with `DeleteTool`, `DeleteToolByPosition`, `ClearTools`, `DeleteColumn`, or `ClearColumns`, or when the control is destroyed, and then marks it destroyed, so using it throws `ObjectDisposedException`.
 
-A tool's enabled and toggled state and its help change through the toolbar, by the tool's id. Members that make a tool, or remove one without deleting it, aren't bound. A column's title, width, alignment, and flags can change. On Linux, a column's `Width` is 0 until the control is on screen.
+A tool's `IsEnabled`, `IsToggled`, `ShortHelp`, and `LongHelp` change what the toolbar shows. Members that make a tool, or remove one without deleting it, aren't bound. A column's title, width, alignment, and flags can change. On Linux, a column's `Width` is 0 until the control is on screen.
 
 ### Item data
 
@@ -66,7 +66,7 @@ A list box, choice, combo box, tree, or data view tree can keep any object with 
 
 ## Menus
 
-`Menu.Append` returns a `MenuItem`, which wraps the native item, and `Menu.Items` and `FindItem`, by id or by label and in submenus too, give the same object. `IsEnabled`, `IsChecked`, `Label`, and `Help` change it, and `IsSeparator` and `SubMenu` say what it is. Its menu destroys it with itself, after which its members throw `ObjectDisposedException`. An item with a standard id, such as `StandardId.Exit`, and no text gets the platform's standard text, and on macOS goes where the platform puts it. A menu bar owns the menus appended to it, and a menu its submenus, and destroys them. A menu on neither, such as one made for `PopupMenu`, is the application's, so `Menu` is `IDisposable`: `using Menu menu = new();` frees it, and disposing a menu that has an owner does nothing. A tab in the text starts the item's shortcut, as in `"&Open\tCtrl+O"`. `AppendSubMenu` adds a submenu, which the menu then owns. A menu bar owns the menus appended to it, and a menu that is never appended isn't freed yet.
+`Menu.Append` returns a `MenuItem`, which wraps the native item, and `Menu.Items` and `FindItem`, by id or by label and in submenus too, and `MenuBar.FindItem`, by id in any of its menus, give the same object. `IsEnabled`, `IsChecked`, `Label`, and `Help` change it, and `IsSeparator` and `SubMenu` say what it is. Its menu destroys it with itself, after which its members throw `ObjectDisposedException`. An item with a standard id, such as `StandardId.Exit`, and no text gets the platform's standard text, and on macOS goes where the platform puts it. A menu bar owns the menus appended to it, and a menu its submenus, and destroys them. A menu on neither, such as one made for `PopupMenu`, is the application's, so `Menu` is `IDisposable`: `using Menu menu = new();` frees it, and disposing a menu that has an owner does nothing. A tab in the text starts the item's shortcut, as in `"&Open\tCtrl+O"`. `AppendSubMenu` adds a submenu, which the menu then owns. A menu bar owns the menus appended to it, and a menu that is never appended isn't freed yet.
 
 A menu item's `Click` is bound on its menu, with its id. wxWidgets sends a menu event to the menu first, so the handler runs whether or not the menu is on a menu bar, and the sender is the `MenuItem`.
 

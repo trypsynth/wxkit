@@ -88,10 +88,6 @@ WXK_FUNCTION(void) wxk_ListBox_Delete(wxk_Window* self, uint32_t index) noexcept
 	wxk::Guard([&] { static_cast<wxItemContainer*>(static_cast<wxListBox*>(wxk::Unwrap(self)))->Delete(index); });
 }
 
-WXK_FUNCTION(void) wxk_ListBox_Select(wxk_Window* self, int32_t index) noexcept {
-	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxListBox*>(wxk::Unwrap(self)))->Select(static_cast<int>(index)); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ListBox_HasMultipleSelection(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->HasMultipleSelection()) ? 1 : 0; });
 }
