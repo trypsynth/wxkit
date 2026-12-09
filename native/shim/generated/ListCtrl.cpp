@@ -119,8 +119,8 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetItem(wxk_Window* self, wxk_Object* info) n
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetItem(wxk::ValueRef<wxListItem>(info))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(int32_t) wxk_ListCtrl_AppendColumn(wxk_Window* self, const char16_t* heading, size_t headingLength, int32_t format, int32_t width) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->AppendColumn(wxk::FromUtf16(heading, headingLength), static_cast<wxListColumnFormat>(format), static_cast<int>(width))); });
+WXK_FUNCTION(int32_t) wxk_ListCtrl_AppendColumn(wxk_Window* self, const char16_t* heading, size_t headingLength, int32_t alignment, int32_t width) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->AppendColumn(wxk::FromUtf16(heading, headingLength), static_cast<wxListColumnFormat>(alignment), static_cast<int>(width))); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_Arrange(wxk_Window* self, int32_t flag) noexcept {
@@ -231,8 +231,8 @@ WXK_FUNCTION(int32_t) wxk_ListCtrl_InsertColumn_IntListItem(wxk_Window* self, in
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->InsertColumn(static_cast<long>(column), wxk::ValueOf<wxListItem>(info))); });
 }
 
-WXK_FUNCTION(int32_t) wxk_ListCtrl_InsertColumn_IntStringListColumnFormatInt(wxk_Window* self, int32_t column, const char16_t* heading, size_t headingLength, int32_t format, int32_t width) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->InsertColumn(static_cast<long>(column), wxk::FromUtf16(heading, headingLength), static_cast<int>(format), static_cast<int>(width))); });
+WXK_FUNCTION(int32_t) wxk_ListCtrl_InsertColumn_IntStringListColumnAlignmentInt(wxk_Window* self, int32_t column, const char16_t* heading, size_t headingLength, int32_t alignment, int32_t width) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->InsertColumn(static_cast<long>(column), wxk::FromUtf16(heading, headingLength), static_cast<int>(alignment), static_cast<int>(width))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ListCtrl_InsertItem_ListItem(wxk_Window* self, wxk_Object* info) noexcept {

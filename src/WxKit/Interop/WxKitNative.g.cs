@@ -3468,7 +3468,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_GetPath_TreeItemId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* GenericDirCtrlGetPathTreeItemId(WxkWindow* self, nint itemId);
+	public static partial WxkString* GenericDirCtrlGetPathTreeItemId(WxkWindow* self, nint item);
 
 	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_ReCreateTree")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -3489,6 +3489,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_UnselectAll")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void GenericDirCtrlUnselectAll(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_GetRootId")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nint GenericDirCtrlGetRootId(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_GetDefaultPath")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -3533,10 +3537,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_GetPaths")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkStringArray* GenericDirCtrlGetPaths(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_GetRootId")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nint GenericDirCtrlGetRootId(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_GenericDirCtrl_GetTreeCtrl")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4356,7 +4356,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_AppendColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListCtrlAppendColumn(WxkWindow* self, char* heading, nuint headingLength, int format, int width);
+	public static partial int ListCtrlAppendColumn(WxkWindow* self, char* heading, nuint headingLength, int alignment, int width);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_Arrange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4466,9 +4466,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ListCtrlInsertColumnIntListItem(WxkWindow* self, int column, WxkObject* info);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_InsertColumn_IntStringListColumnFormatInt")]
+	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_InsertColumn_IntStringListColumnAlignmentInt")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListCtrlInsertColumnIntStringListColumnFormatInt(WxkWindow* self, int column, char* heading, nuint headingLength, int format, int width);
+	public static partial int ListCtrlInsertColumnIntStringListColumnAlignmentInt(WxkWindow* self, int column, char* heading, nuint headingLength, int alignment, int width);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_InsertItem_ListItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5440,7 +5440,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_SetFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void NotificationMessageSetFlags(WxkEvtHandler* self, int flags);
+	public static partial void NotificationMessageSetFlags(WxkEvtHandler* self, int icon);
 
 	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_SetIcon")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6106,13 +6106,13 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size PrintoutGetPageSizeMM(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetLogicalPageRect")]
+	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetPageSizePixels")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Rect PrintoutGetLogicalPageRect(WxkObject* self);
+	public static partial Size PrintoutGetPageSizePixels(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetLogicalPaperRect")]
+	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetPaperRectPixels")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Rect PrintoutGetLogicalPaperRect(WxkObject* self);
+	public static partial Rect PrintoutGetPaperRectPixels(WxkObject* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetPPIPrinter")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6122,13 +6122,13 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size PrintoutGetPPIScreen(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetPageSizePixels")]
+	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetLogicalPageRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Size PrintoutGetPageSizePixels(WxkObject* self);
+	public static partial Rect PrintoutGetLogicalPageRect(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetPaperRectPixels")]
+	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetLogicalPaperRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Rect PrintoutGetPaperRectPixels(WxkObject* self);
+	public static partial Rect PrintoutGetLogicalPaperRect(WxkObject* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Printout_GetTitle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7093,10 +7093,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Sound_Stop")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SoundStop();
-
-	[LibraryImport(Library, EntryPoint = "wxk_Sound_IsOk")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte SoundIsOk(WxkObject* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Sound_IsPlaying")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11318,10 +11314,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TopLevelWindowMaximize(WxkWindow* self, byte maximize);
 
-	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_MSWGetSystemMenu")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkMenu* TopLevelWindowMSWGetSystemMenu(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_RequestUserAttention")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TopLevelWindowRequestUserAttention(WxkWindow* self, int flags);
@@ -11345,6 +11337,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_ShowFullScreen")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TopLevelWindowShowFullScreen(WxkWindow* self, byte show, long style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_MSWGetSystemMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenu* TopLevelWindowMSWGetSystemMenu(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_OSXIsModified")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

@@ -38,7 +38,7 @@ public unsafe partial class ListCtrl {
 }
 
 /// <summary>
-/// The widths <see cref="ListCtrl.AppendColumn"/>, <see cref="ListCtrl.InsertColumn(int, string, ListColumnFormat, int)"/>,
+/// The widths <see cref="ListCtrl.AppendColumn"/>, <see cref="ListCtrl.InsertColumn(int, string, ListColumnAlignment, int)"/>,
 /// and <see cref="ListCtrl.SetColumnWidth"/> take besides a number of pixels, which size a column
 /// to what it shows.
 /// </summary>
@@ -46,7 +46,7 @@ public static class ListColumnWidth {
 	/// <summary>
 	/// Sizes a column to its longest item, as <see cref="ListCtrl.SetColumnWidth"/>'s width. Wraps
 	/// wxLIST_AUTOSIZE. <see cref="ListCtrl.AppendColumn"/> and
-	/// <see cref="ListCtrl.InsertColumn(int, string, ListColumnFormat, int)"/> take the same value,
+	/// <see cref="ListCtrl.InsertColumn(int, string, ListColumnAlignment, int)"/> take the same value,
 	/// -1, as their default, but there it means a fixed width of 80 pixels, since the column has no
 	/// items yet.
 	/// </summary>

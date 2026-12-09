@@ -67,6 +67,7 @@ internal static class Windows {
 			// Only wxUniversal has these, though the documentation does not mark them for one port.
 			.Ignore("UseNativeDecorations", "UseNativeDecorationsByDefault", "IsUsingNativeDecorations")
 			.Guard("defined(__WXMSW__)", "MSWGetSystemMenu")
+			.Property("MswSystemMenu", "MSWGetSystemMenu")
 			.ParameterEnum("ShowFullScreen", "style", "FullScreenStyle")
 			.ParameterEnum("EnableFullScreenView", "style", "FullScreenStyle")
 			.ParameterEnum("RequestUserAttention", "flags", "UserAttention")

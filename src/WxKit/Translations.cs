@@ -150,7 +150,7 @@ public sealed unsafe class Translations : IDisposable {
 		Translations translations = new(loader);
 		try {
 			translations.Language = language;
-			translations.AddStdCatalog();
+			translations.AddStandardCatalog();
 			translations.AddCatalog(domain);
 			translations.Domain = domain;
 		} catch {
@@ -162,7 +162,7 @@ public sealed unsafe class Translations : IDisposable {
 	}
 
 	/// <summary>Adds wxWidgets' own catalog, and returns whether there was one for the language.</summary>
-	public bool AddStdCatalog() {
+	public bool AddStandardCatalog() {
 		Application.VerifyAccessOrNotRunning();
 		lock (Gate) return WxKitNative.TranslationsAddStdCatalog(Native) != 0;
 	}

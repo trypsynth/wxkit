@@ -25,15 +25,6 @@ WXK_FUNCTION(void) wxk_TopLevelWindow_Maximize(wxk_Window* self, uint8_t maximiz
 	wxk::Guard([&] { static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->Maximize(maximize != 0); });
 }
 
-WXK_FUNCTION(wxk_Menu*) wxk_TopLevelWindow_MSWGetSystemMenu(wxk_Window* self) noexcept {
-	#if defined(__WXMSW__)
-	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->MSWGetSystemMenu())); });
-	#else
-	(void)self;
-	return nullptr;
-	#endif
-}
-
 WXK_FUNCTION(void) wxk_TopLevelWindow_RequestUserAttention(wxk_Window* self, int32_t flags) noexcept {
 	wxk::Guard([&] { static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->RequestUserAttention(static_cast<int>(flags)); });
 }
@@ -56,6 +47,15 @@ WXK_FUNCTION(uint8_t) wxk_TopLevelWindow_EnableFullScreenView(wxk_Window* self, 
 
 WXK_FUNCTION(uint8_t) wxk_TopLevelWindow_ShowFullScreen(wxk_Window* self, uint8_t show, int64_t style) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->ShowFullScreen(show != 0, static_cast<long>(style))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(wxk_Menu*) wxk_TopLevelWindow_MSWGetSystemMenu(wxk_Window* self) noexcept {
+	#if defined(__WXMSW__)
+	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxTopLevelWindow*>(wxk::Unwrap(self))->MSWGetSystemMenu())); });
+	#else
+	(void)self;
+	return nullptr;
+	#endif
 }
 
 WXK_FUNCTION(uint8_t) wxk_TopLevelWindow_OSXIsModified(wxk_Window* self) noexcept {

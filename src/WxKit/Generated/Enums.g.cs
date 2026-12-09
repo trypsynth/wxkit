@@ -180,7 +180,7 @@ public enum AccessibleRole {
 	/// <summary>Wraps wxROLE_SYSTEM_HELPBALLOON.</summary>
 	HelpBalloon = 28,
 	/// <summary>Wraps wxROLE_SYSTEM_HOTKEYFIELD.</summary>
-	HotkeyField = 29,
+	HotKeyField = 29,
 	/// <summary>Wraps wxROLE_SYSTEM_INDICATOR.</summary>
 	Indicator = 30,
 	/// <summary>Wraps wxROLE_SYSTEM_LINK.</summary>
@@ -1452,7 +1452,7 @@ public enum ListArrangement {
 }
 
 /// <summary>Wraps wxListColumnFormat.</summary>
-public enum ListColumnFormat {
+public enum ListColumnAlignment {
 	/// <summary>Wraps wxLIST_FORMAT_LEFT.</summary>
 	Left = 0,
 	/// <summary>Wraps wxLIST_FORMAT_RIGHT.</summary>
@@ -1613,7 +1613,7 @@ public enum NavigationFlags {
 	/// <summary>Wraps wxNavigationKeyEvent::IsForward.</summary>
 	Forward = 1,
 	/// <summary>Wraps wxNavigationKeyEvent::WinChange.</summary>
-	WinChange = 2,
+	WindowChange = 2,
 	/// <summary>Wraps wxNavigationKeyEvent::FromTab.</summary>
 	FromTab = 4,
 }
@@ -3982,7 +3982,7 @@ public enum WindowExtraStyle {
 	/// <summary>Wraps wxWS_EX_PROCESS_IDLE.</summary>
 	ProcessIdle = 16,
 	/// <summary>Wraps wxWS_EX_PROCESS_UI_UPDATES.</summary>
-	ProcessUiUpdates = 32,
+	ProcessUIUpdates = 32,
 	/// <summary>Wraps wxWS_EX_CONTEXTHELP.</summary>
 	ContextHelp = 128,
 }

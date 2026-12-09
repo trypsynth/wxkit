@@ -889,7 +889,7 @@ public enum FrameStyle : long {
 	/// <summary>Causes a frame with a small title bar to be created; the frame does not appear in the taskbar under Windows or GTK+. Wraps wxFRAME_TOOL_WINDOW.</summary>
 	ToolWindow = 0x4,
 	/// <summary>Creates an otherwise normal frame but it does not appear in the taskbar under Windows or GTK+ (note that it will minimize to the desktop window under Windows which may seem strange to the users and thus it might be better to use this style only without wxMINIMIZE_BOX style). In wxGTK, the flag is respected only if the window manager supports _NET_WM_STATE_SKIP_TASKBAR hint. Wraps wxFRAME_NO_TASKBAR.</summary>
-	NoTaskbar = 0x2,
+	NoTaskBar = 0x2,
 	/// <summary>The frame will always be on top of its parent (unlike wxSTAY_ON_TOP). A frame created with this style must have a non-null parent. Wraps wxFRAME_FLOAT_ON_PARENT.</summary>
 	FloatOnParent = 0x8,
 	/// <summary>Windows with this style are allowed to have their shape changed with the SetShape() method. Wraps wxFRAME_SHAPED.</summary>

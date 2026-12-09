@@ -159,7 +159,7 @@ internal static partial class Naming {
 		{ "COMBOBOX", "ComboBox" },
 		{ "DROPLIST", "DropList" },
 		{ "HELPBALLOON", "HelpBalloon" },
-		{ "HOTKEYFIELD", "HotkeyField" },
+		{ "HOTKEYFIELD", "HotKeyField" },
 		{ "LISTITEM", "ListItem" },
 		{ "MENUBAR", "MenuBar" },
 		{ "MENUITEM", "MenuItem" },
@@ -228,6 +228,9 @@ internal static partial class Naming {
 		{ "DEFACTIONCHANGE", "DefaultActionChange" },
 		{ "ACCELERATORCHANGE", "AcceleratorChange" },
 		// Words in enum members that the headers run together.
+		{ "TASKBAR", "TaskBar" },
+		// UI stays in upper case, as in UpdateUIEvent.
+		{ "UI", "UI" },
 		{ "DROPHILITED", "DropHighlighted" },
 		{ "FIXEDPITCH", "FixedPitch" },
 		// A list item state of no state, which is what a flags enum calls None.
@@ -414,6 +417,7 @@ internal static partial class Naming {
 		{ "incW", "widthIncrement" },
 		{ "incH", "heightIncrement" },
 		{ "incSize", "sizeIncrement" },
+		{ "itemId", "item" },
 		{ "len", "length" },
 		{ "lineNo", "lineNumber" },
 		{ "logicalFunc", "logicalFunction" },

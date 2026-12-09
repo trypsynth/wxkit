@@ -31,6 +31,10 @@ internal static class Printing {
 		// and ends it after its OnEndDocument.
 		tweaks.Class("wxPrintout", printout => printout
 			.Property("PageSizeInMillimeters", "GetPageSizeMM")
+			.Property("PageSizeInPixels", "GetPageSizePixels")
+			.Property("PaperRectInPixels", "GetPaperRectPixels")
+			.Property("PrinterPpi", "GetPPIPrinter")
+			.Property("ScreenPpi", "GetPPIScreen")
 			.Owned()
 			.Internal("wxPrintout", "GetDC")
 			.InternalDirector("OnPrintPage", "HasPage", "GetPageInfo", "OnPreparePrinting", "OnBeginPrinting", "OnEndPrinting", "OnBeginDocument", "OnEndDocument")

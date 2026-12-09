@@ -156,7 +156,7 @@ enum WxKit.AccessibleRole : int
     Grip = 26
     Grouping = 27
     HelpBalloon = 28
-    HotkeyField = 29
+    HotKeyField = 29
     Indicator = 30
     Link = 31
     List = 32
@@ -2367,7 +2367,7 @@ class WxKit.Frame : TopLevelWindow
     MaximizeBox = 512
     Minimize = 16384
     MinimizeBox = 1024
-    NoTaskbar = 2
+    NoTaskBar = 2
     None = 0
     ResizeBorder = 64
     Shaped = 16
@@ -2420,7 +2420,7 @@ class WxKit.GenericDirCtrl : Control
     IReadOnlyList<string> FilePaths { get; }
     IReadOnlyList<string> Paths { get; }
     TreeCtrl? TreeCtrl { get; }
-    TreeItemId RootId { get; }
+    TreeItemId RootItem { get; }
     bool CollapsePath(string path)
     bool ExpandPath(string path)
     event EventHandler<TreeEvent>? FileActivated
@@ -2429,10 +2429,10 @@ class WxKit.GenericDirCtrl : Control
     string DefaultPath { get; set; }
     string FilePath { get; }
     string Filter { get; set; }
-    string GetPath(TreeItemId itemId)
+    string GetPath(TreeItemId item)
     string Path { get; set; }
     void CollapseTree()
-    void ReCreateTree()
+    void RecreateTree()
     void SelectPath(string path, bool select = true)
     void SelectPaths(IEnumerable<string> paths)
     void ShowHidden(bool show)
@@ -2920,7 +2920,7 @@ class WxKit.KeyEvent : Event
     bool IsNextEventAllowed { get; }
     int RawKeyCode { get; }
     int RawKeyFlags { get; }
-    void DoAllowNextEvent()
+    void AllowNextEvent()
 [Flags] enum WxKit.KeyModifiers : int
     Alt = 1
     AltGr = 3
@@ -3013,7 +3013,7 @@ class WxKit.ListBox : Control, IItemContainer
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-enum WxKit.ListColumnFormat : int
+enum WxKit.ListColumnAlignment : int
     Center = 2
     Left = 0
     Right = 1
@@ -3085,7 +3085,7 @@ class WxKit.ListCtrl : Control
     event EventHandler<ListEvent>? ItemRightClick
     event EventHandler<ListEvent>? ItemSelected
     event EventHandler<ListEvent>? ItemUnchecked
-    int AppendColumn(string heading, ListColumnFormat format = ListColumnFormat.Left, int width = -1)
+    int AppendColumn(string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1)
     int ColumnCount { get; }
     int CountPerPage { get; }
     int FindItem(int start, Point point, ListFindDirection direction)
@@ -3096,7 +3096,7 @@ class WxKit.ListCtrl : Control
     int GetColumnWidth(int column)
     int GetNextItem(int item, ListNextItem geometry = ListNextItem.All, ListItemState state = ListItemState.None)
     int InsertColumn(int column, ListItem info)
-    int InsertColumn(int column, string heading, ListColumnFormat format = ListColumnFormat.Left, int width = -1)
+    int InsertColumn(int column, string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1)
     int InsertItem(ListItem info)
     int InsertItem(int index, int imageIndex)
     int InsertItem(int index, string label)
@@ -3179,7 +3179,7 @@ class WxKit.ListItem : NativeObject
     Color? BackgroundColor { get; set; }
     Color? TextColor { get; set; }
     Font? Font { get; set; }
-    ListColumnFormat Alignment { get; set; }
+    ListColumnAlignment Alignment { get; set; }
     ListItem()
     ListItemMask Mask { get; set; }
     ListItemState State { get; set; }
@@ -3487,7 +3487,7 @@ enum WxKit.NavigationDirection : int
     Backward = 0
     Forward = 1
     FromTab = 4
-    WinChange = 2
+    WindowChange = 2
 class WxKit.NavigationKeyEvent : Event
     Window? CurrentFocus { get; }
     bool IsForward { get; }
@@ -3537,8 +3537,8 @@ sealed class WxKit.NotificationMessage : EvtHandler, IDisposable
     static TaskBarIcon? UseTaskBarIcon(TaskBarIcon icon)
     static bool MswUseToasts(string shortcutPath = "", string appId = "")
     void Dispose()
-    void SetFlags(MessageIcon flags)
     void SetIcon(Icon icon)
+    void SetIcon(MessageIcon icon)
     void SetMessage(string message)
     void SetParent(Window parent)
     void SetTitle(string title)
@@ -3896,11 +3896,11 @@ abstract class WxKit.Printout : NativeObject
     Rect GetLogicalPageMarginsRect(PageSetupDialogData pageSetupData)
     Rect LogicalPageRect { get; }
     Rect LogicalPaperRect { get; }
-    Rect PaperRectPixels { get; }
+    Rect PaperRectInPixels { get; }
     Size PageSizeInMillimeters { get; }
-    Size PageSizePixels { get; }
-    Size PpiPrinter { get; }
-    Size PpiScreen { get; }
+    Size PageSizeInPixels { get; }
+    Size PrinterPpi { get; }
+    Size ScreenPpi { get; }
     bool IsPreview { get; }
     protected Printout(string title = "Printout")
     protected abstract bool OnPrintPage(int page, DC dc)
@@ -4437,7 +4437,6 @@ class WxKit.Slider : Control
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 class WxKit.Sound : NativeObject
-    bool IsOk { get; }
     bool Play(SoundFlags flags = SoundFlags.Async)
     static Sound? FromFile(string fileName)
     static Sound? FromStream(Stream stream)
@@ -8804,7 +8803,7 @@ class WxKit.Toolbook : BookCtrlBase
 class WxKit.TopLevelWindow : Window
     ContentProtection ContentProtection { get; set; }
     Icon? Icon { get; set; }
-    Menu? MswGetSystemMenu()
+    Menu? MswSystemMenu { get; }
     Window? DefaultItem { get; set; }
     bool EnableCloseButton(bool enable = true)
     bool EnableFullScreenView(bool enable = true, FullScreenStyle style = FullScreenStyle.All)
@@ -8852,7 +8851,7 @@ sealed class WxKit.Translations : IDisposable
     Translations()
     Translations(TranslationsLoader loader)
     bool AddCatalog(string domain)
-    bool AddStdCatalog()
+    bool AddStandardCatalog()
     bool IsLoaded(string domain)
     static Translations Use(Assembly assembly, string domain, string? language = null)
     static Translations Use(string domain, string? language = null)
@@ -9509,7 +9508,7 @@ sealed class WxKit.WindowDisabler : IDisposable
     ContextHelp = 128
     None = 0
     ProcessIdle = 16
-    ProcessUiUpdates = 32
+    ProcessUIUpdates = 32
     ThemedBackground = 8
     Transient = 4
 class WxKit.WindowModalDialogEvent : CommandEvent

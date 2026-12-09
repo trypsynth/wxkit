@@ -50,6 +50,9 @@ public unsafe partial class TopLevelWindow : Window {
 	/// <summary>Returns true if the window is maximized.</summary>
 	public bool IsMaximized => WxKitNative.TopLevelWindowIsMaximized(Native) != 0;
 
+	/// <summary>MSW-specific function for accessing the system menu.</summary>
+	public Menu? MswSystemMenu => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
+
 	/// <summary>Returns the current modified state of the wxTopLevelWindow on macOS.</summary>
 	public bool OsxIsModified {
 		get => WxKitNative.TopLevelWindowOSXIsModified(Native) != 0;
@@ -153,9 +156,6 @@ public unsafe partial class TopLevelWindow : Window {
 
 	/// <summary>Maximizes or restores the window.</summary>
 	public void Maximize(bool maximize = true) => WxKitNative.TopLevelWindowMaximize(Native, maximize ? (byte)1 : (byte)0);
-
-	/// <summary>MSW-specific function for accessing the system menu.</summary>
-	public Menu? MswGetSystemMenu() => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
 
 	/// <summary>Use a system-dependent way to attract users attention to the window when it is in background.</summary>
 	public void RequestUserAttention(UserAttention flags = UserAttention.Info) => WxKitNative.TopLevelWindowRequestUserAttention(Native, (int)flags);

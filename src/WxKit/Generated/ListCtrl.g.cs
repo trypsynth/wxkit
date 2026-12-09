@@ -225,10 +225,10 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>Adds a new column to the list control in report view mode.</summary>
-	public int AppendColumn(string heading, ListColumnFormat format = ListColumnFormat.Left, int width = -1) {
+	public int AppendColumn(string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1) {
 		ArgumentNullException.ThrowIfNull(heading);
 		fixed (char* headingText = heading) {
-			return WxKitNative.ListCtrlAppendColumn(Native, headingText, NativeString.Length(heading), (int)format, width);
+			return WxKitNative.ListCtrlAppendColumn(Native, headingText, NativeString.Length(heading), (int)alignment, width);
 		}
 	}
 
@@ -325,10 +325,10 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>For report view mode (only), inserts a column.</summary>
-	public int InsertColumn(int column, string heading, ListColumnFormat format = ListColumnFormat.Left, int width = -1) {
+	public int InsertColumn(int column, string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1) {
 		ArgumentNullException.ThrowIfNull(heading);
 		fixed (char* headingText = heading) {
-			return WxKitNative.ListCtrlInsertColumnIntStringListColumnFormatInt(Native, column, headingText, NativeString.Length(heading), (int)format, width);
+			return WxKitNative.ListCtrlInsertColumnIntStringListColumnAlignmentInt(Native, column, headingText, NativeString.Length(heading), (int)alignment, width);
 		}
 	}
 
