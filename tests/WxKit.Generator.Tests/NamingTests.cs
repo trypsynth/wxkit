@@ -15,6 +15,24 @@ public class NamingTests {
 	[InlineData("GetLabel", "GetLabel")]
 	public void RespellsMembersByWholeWord(string cpp, string managed) => Assert.Equal(managed, Naming.Member(cpp));
 
+	// A class's own words, as the styled text control's tweak gives them, by whole word, in a
+	// member's name and a parameter's.
+	[Theory]
+	[InlineData("SetSelAlpha", "SetSelectionAlpha")]
+	[InlineData("GoToPos", "GoToPosition")]
+	[InlineData("SelectAll", "SelectAll")]
+	[InlineData("posA", "positionA")]
+	[InlineData("sel", "selection")]
+	public void RespellsAClassesOwnWords(string name, string respelled) => Assert.Equal(respelled, Naming.Respell(name, new Dictionary<string, string> { ["Sel"] = "Selection", ["Pos"] = "Position" }));
+
+	// Scintilla's abbreviations are spelled out in the styled text control's constants only.
+	[Fact]
+	public void SpellsOutScintillasAbbreviationsWhereGiven() {
+		Assert.Equal("DartStringDoubleQuoted", Naming.Words("DART_STRING_DQ", StyledTextWords.Abbreviations));
+		Assert.Equal("SgmlFirstParameter", Naming.Words("SGML_1ST_PARAM", StyledTextWords.Abbreviations));
+		Assert.Equal("Kw", Naming.Words("KW"));
+	}
+
 	// .NET writes an acronym of three letters or more in Pascal case, and keeps two in upper case.
 	[Theory]
 	[InlineData("GetURL", "GetUrl")]

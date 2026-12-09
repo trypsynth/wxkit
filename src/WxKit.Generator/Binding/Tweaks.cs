@@ -85,7 +85,19 @@ internal sealed class Tweaks {
 	/// </summary>
 	public Dictionary<string, string> PrefixConstantClasses { get; } = new(StringComparer.Ordinal);
 
-	public void ConstantClassOf(string managedName, string prefix) => PrefixConstantClasses[prefix] = managedName;
+	/// <summary>Prefixes of the constants a class of prefixed constants leaves out, such as numbers an enum or another type has.</summary>
+	public Dictionary<string, string[]> PrefixConstantExclusions { get; } = new(StringComparer.Ordinal);
+
+	/// <summary>Names for the first word after the prefix, such as a lexer's short code for its name.</summary>
+	public Dictionary<string, IReadOnlyDictionary<string, string>> PrefixConstantLeadingWords { get; } = new(StringComparer.Ordinal);
+
+	/// <param name="exclude">Constants left out, or, ending in an underscore, prefixes of them.</param>
+	/// <param name="leadingWords">The names the first word after the prefix becomes, such as P for Python, which no two constants may then share.</param>
+	public void ConstantClassOf(string managedName, string prefix, string[]? exclude = null, IReadOnlyDictionary<string, string>? leadingWords = null) {
+		PrefixConstantClasses[prefix] = managedName;
+		PrefixConstantExclusions[prefix] = exclude ?? [];
+		if (leadingWords is not null) PrefixConstantLeadingWords[prefix] = leadingWords;
+	}
 
 	/// <summary>Classes wxWidgets makes from a template, such as wxScrolledWindow from wxScrolled&lt;wxPanel&gt;, which the interface headers only give as the template.</summary>
 	public List<TemplateInstanceTweak> TemplateInstances { get; } = [];
@@ -178,6 +190,15 @@ internal sealed class ClassTweak(string name) {
 	public Dictionary<(string Member, string Parameter), string> ParameterEnums { get; } = [];
 
 	public HashSet<(string Member, string Parameter)> Milliseconds { get; } = [];
+
+	/// <summary>The number of milliseconds that means forever, for the members that take one, which Timeout.InfiniteTimeSpan is.</summary>
+	public Dictionary<(string Member, string Parameter), int> MillisecondsForever { get; } = [];
+
+	/// <summary>Words of the class's member names respelled, such as Sel as Selection, by whole word.</summary>
+	public Dictionary<string, string> MemberWords { get; } = new(StringComparer.Ordinal);
+
+	/// <summary>Words of the class's parameter names respelled, such as back as background, by whole word.</summary>
+	public Dictionary<string, string> ParameterWords { get; } = new(StringComparer.Ordinal);
 
 	/// <summary>Managed names of parameters the naming rules get wrong, such as a dir that is a directory, not a direction.</summary>
 	public Dictionary<(string Member, string Parameter), string> ParameterNames { get; } = [];
@@ -524,8 +545,22 @@ internal sealed class ClassTweak(string name) {
 	}
 
 	/// <summary>Makes a number of milliseconds a TimeSpan. The parameter "return" names the return value.</summary>
-	public ClassTweak ParameterMilliseconds(string member, string parameter) {
+	/// <param name="forever">The number that means forever, which Timeout.InfiniteTimeSpan becomes, such as Scintilla's SC_TIME_FOREVER.</param>
+	public ClassTweak ParameterMilliseconds(string member, string parameter, int? forever = null) {
 		Milliseconds.Add((member, parameter));
+		if (forever is int value) MillisecondsForever[(member, parameter)] = value;
+		return this;
+	}
+
+	/// <summary>Respells words in the names of the class's members, and of their parameters, by whole word, as Sel becomes Selection, after the rules that apply everywhere.</summary>
+	public ClassTweak RespellMembers(params (string Word, string Respelling)[] words) {
+		foreach ((string word, string respelling) in words) MemberWords.Add(word, respelling);
+		return this;
+	}
+
+	/// <summary>Respells words in the names of the class's parameters only, by whole word, as Back becomes Background, where a member's name means something else by the word, as BackTab does.</summary>
+	public ClassTweak RespellParameters(params (string Word, string Respelling)[] words) {
+		foreach ((string word, string respelling) in words) ParameterWords.Add(word, respelling);
 		return this;
 	}
 
