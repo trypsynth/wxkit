@@ -125,13 +125,22 @@ internal sealed partial class Binder {
 	// the override, so a member that a base binds with the same signature is left out. So is a
 	// second member with the same managed signature, such as CenterOnParent beside CentreOnParent.
 	// A static member is not inherited the same way: the derived one does something else, as each
-	// class's GetClassDefaultAttributes does, so it stays and hides the base's.
+	// class's GetClassDefaultAttributes does, so it stays and hides the base's. An override of a
+	// function a base binds as a property, such as wxDialog's Iconize beside wxTopLevelWindow's
+	// IsMinimized, is left out too, rather than bound again under its own name.
 	private static void RemoveRedeclarations(BoundClass bound) {
 		HashSet<string> inherited = [];
+		HashSet<string> accessors = new(StringComparer.Ordinal);
 		for (BoundClass? ancestor = bound.Base; ancestor is not null; ancestor = ancestor.Base) {
 			inherited.UnionWith(ancestor.Properties.Select(static property => property.Name));
 			inherited.UnionWith(ancestor.Methods.Select(Signature));
+			foreach (BoundProperty property in ancestor.Properties.Where(static property => !property.Getter.IsStatic)) {
+				accessors.Add(CppSignature(property.Getter));
+				if (property.Setter is BoundFunction setter) accessors.Add(CppSignature(setter));
+			}
 		}
+		bound.Properties.RemoveAll(property => !property.Getter.IsStatic && !inherited.Contains(property.Name) && accessors.Contains(CppSignature(property.Getter)));
+		bound.Methods.RemoveAll(method => !method.Function.IsStatic && !inherited.Contains(Signature(method)) && accessors.Contains(CppSignature(method.Function)));
 		HashSet<string> seen = [];
 		bound.Properties.RemoveAll(property => !property.Getter.IsStatic && !bound.Tweak.HidingProperties.Contains(property.Name) && inherited.Contains(property.Name) || !seen.Add(property.Name));
 		bound.Methods.RemoveAll(method => !method.Function.IsStatic && inherited.Contains(Signature(method)) || !seen.Add(Signature(method)));
@@ -146,6 +155,8 @@ internal sealed partial class Binder {
 			if (bound.Properties.Any(property => property.Name == method.Name)) throw new InvalidOperationException($"{bound.CppName}::{method.Function.Source.Name} and a property are both called {method.Name}. Rename one with a tweak.");
 		}
 	}
+
+	private static string CppSignature(BoundFunction function) => $"{function.Source.Name}({string.Join(",", function.Source.Parameters.Select(static parameter => parameter.Type))})";
 
 	private static string Signature(BoundMethod method) => $"{method.Name}({string.Join(",", method.Function.ManagedParameters.Select(static parameter => parameter.Conversion.Suffix))})";
 

@@ -78,6 +78,10 @@ internal static class Windows {
 			.ParameterEnum("ShowFullScreen", "style", "FullScreenStyle")
 			.ParameterEnum("EnableFullScreenView", "style", "FullScreenStyle")
 			.ParameterEnum("RequestUserAttention", "flags", "UserAttention")
+			// Minimized, as .NET and the other systems say, rather than iconized, beside maximized, and
+			// properties, as CollapsiblePane.IsCollapsed is.
+			.Property("IsMinimized", "IsIconized", "Iconize")
+			.Property("IsMaximized", "IsMaximized", "Maximize")
 			.AddEvent("EVT_CLOSE", "wxEVT_CLOSE_WINDOW", "wxCloseEvent", "Closing")
 			// The system tells top-level windows when it suspends and resumes, when a display changes,
 			// and, on Windows, as the user resizes one. wxWidgets documents these events on their event

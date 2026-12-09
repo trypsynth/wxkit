@@ -151,8 +151,18 @@ public class BinderTests {
 		BindingResult result = Bind();
 		BoundEvent click = Assert.Single(Bound(result, "wxButton").Events);
 		Assert.Equal("Click", click.Name);
-		Assert.Equal("Button", click.Type.Name);
 		Assert.Same(Bound(result, "wxCommandEvent"), click.Type.EventClass);
+	}
+
+	// An event type is named for its event, after the class that sends it, except a Window's, and
+	// its shim function keeps the name its constant gives.
+	[Fact]
+	public void NamesEventTypesForTheirEvents() {
+		BoundEventType click = Assert.Single(Bound(Bind(), "wxButton").Events).Type;
+		Assert.Equal("ButtonClick", click.Name);
+		Assert.Equal("Button", click.NativeName);
+		BoundEventType pressed = Assert.Single(Bound(Bind(static tweaks => tweaks.Class("wxWindow").AddEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Pressed")), "wxWindow").Events).Type;
+		Assert.Equal("Pressed", pressed.Name);
 	}
 
 	// An event a tweak adds keeps the description it's given, and an event type the headers declare

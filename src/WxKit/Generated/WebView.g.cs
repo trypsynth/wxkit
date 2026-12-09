@@ -142,8 +142,8 @@ public unsafe partial class WebView : Control {
 
 	/// <summary>Process a wxEVT_WEBVIEW_ERROR event generated when a navigation error occurs. The integer associated with this event will be a wxWebNavigationError item. The string associated with this event may contain a backend-specific more precise error message/code.</summary>
 	public event EventHandler<WebViewEvent>? NavigationFailed {
-		add => AddHandler(EventType.WebViewError, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.WebViewError, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.WebViewNavigationFailed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.WebViewNavigationFailed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_NEWWINDOW_FEATURES event, generated when window features are available for the new window. For usage details see wxWebViewWindowFeatures. Available only in wxWidgets 3.3.0 or later.</summary>
@@ -154,8 +154,8 @@ public unsafe partial class WebView : Control {
 
 	/// <summary>Process a wxEVT_WEBVIEW_NEWWINDOW event, generated when a new window is created. You must handle this event if you want anything to happen, for example to load the page in a new window or tab. For usage details see wxWebViewWindowFeatures.</summary>
 	public event EventHandler<WebViewEvent>? NewWindowRequested {
-		add => AddHandler(EventType.WebViewNewWindow, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.WebViewNewWindow, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.WebViewNewWindowRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.WebViewNewWindowRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_PDF_SAVED event, generated when a PrintToPDF() operation completes. Use wxWebViewEvent::GetURL() to retrieve the output file path and wxWebViewEvent::IsError() to check whether the save succeeded. Only available in wxWidgets 3.3.3 or later.</summary>

@@ -178,8 +178,8 @@ public sealed unsafe class MenuItem {
 
 	/// <summary>Raised when the user chooses the item.</summary>
 	public event EventHandler<CommandEvent>? Click {
-		add => Menu.AddHandler(EventType.Menu, Id, Id, value, this);
-		remove => Menu.RemoveHandler(EventType.Menu, Id, Id, value);
+		add => Menu.AddHandler(EventType.MenuItemClick, Id, Id, value, this);
+		remove => Menu.RemoveHandler(EventType.MenuItemClick, Id, Id, value);
 	}
 
 	internal static MenuItem Wrap(Menu menu, WxkMenuItem* native) => menu.Item(native);

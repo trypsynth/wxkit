@@ -96,6 +96,7 @@ internal sealed partial class Binder(DoxygenApi api, Tweaks tweaks) {
 		foreach (string constant in tweaks.EventTypeGuards.Keys) {
 			if (!_eventTypes.ContainsKey(constant)) throw new InvalidOperationException($"A tweak guards the event type {constant}, which no bound event sends.");
 		}
+		NameEventTypes();
 		return new BindingResult(
 			[.. _classes.Values.OrderBy(static bound => bound.CppName, StringComparer.Ordinal)],
 			[.. _eventTypes.Values.OrderBy(static type => type.Name, StringComparer.Ordinal)],

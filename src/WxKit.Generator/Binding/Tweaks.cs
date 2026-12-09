@@ -24,6 +24,11 @@ internal sealed class Tweaks {
 
 	public void EventType(string constant, string eventClass) => ExtraEventTypes[constant] = eventClass;
 
+	/// <summary>Events hand-written classes raise, such as wxTimer's Tick, by their event type, which EventType names as it does a generated class's.</summary>
+	public List<(string Constant, string CppClass, string Name)> HandwrittenEvents { get; } = [];
+
+	public void HandwrittenEvent(string constant, string cppClass, string name) => HandwrittenEvents.Add((constant, cppClass, name));
+
 	/// <summary>
 	/// Event types the headers declare only under a condition, such as wxEVT_HOTKEY under
 	/// wxUSE_HOTKEY. Where it doesn't hold, the shim gives a type of its own, which no event has.

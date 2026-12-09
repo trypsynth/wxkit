@@ -51,26 +51,26 @@ public unsafe partial class ToolBar : Control {
 
 	/// <summary>Process a wxEVT_TOOL event (a synonym for wxEVT_MENU). Pass the id of the tool.</summary>
 	public event EventHandler<CommandEvent>? ToolClicked {
-		add => AddHandler(EventType.Tool, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Tool, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TOOL_DROPDOWN event. If unhandled, displays the default dropdown menu set using wxToolBar::SetDropdownMenu().</summary>
 	public event EventHandler<CommandEvent>? ToolDropDown {
-		add => AddHandler(EventType.ToolDropDown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ToolDropDown, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolDropDown, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolDropDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TOOL_ENTER event. Pass the id of the toolbar itself. The value of wxCommandEvent::GetSelection() is the tool id, or -1 if the mouse cursor has moved off a tool. (Not available on wxOSX.)</summary>
 	public event EventHandler<CommandEvent>? ToolHovered {
-		add => AddHandler(EventType.ToolEnter, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ToolEnter, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolHovered, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolHovered, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TOOL_RCLICKED event. Pass the id of the tool. (Not available on wxOSX.)</summary>
 	public event EventHandler<CommandEvent>? ToolRightClicked {
-		add => AddHandler(EventType.ToolRightClicked, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ToolRightClicked, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolRightClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolRightClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Adds a new check (or toggle) tool to the toolbar.</summary>

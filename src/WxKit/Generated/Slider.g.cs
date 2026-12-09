@@ -123,8 +123,8 @@ public unsafe partial class Slider : Control {
 
 	/// <summary>Process wxEVT_SLIDER which is generated after any change of wxSlider position in addition to one of the events above. Notice that the handler of this event receives a wxCommandEvent as argument and not wxScrollEvent, as all the other handlers.</summary>
 	public event EventHandler<CommandEvent>? ValueChanged {
-		add => AddHandler(EventType.Slider, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Slider, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SliderValueChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SliderValueChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Clears the selection, for a slider with the wxSL_SELRANGE style.</summary>

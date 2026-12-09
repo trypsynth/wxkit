@@ -79,7 +79,7 @@ public class EventTests {
 			calls.Add("text");
 			if (text.Value == "skip") e.Skip();
 		};
-		panel.Bind(EventType.Text, (_, _) => calls.Add("panel"));
+		panel.Bind(EventType.TextChanged, (_, _) => calls.Add("panel"));
 		text.Value = "keep";
 		text.Value = "skip";
 		Assert.Equal(["text", "text", "panel"], calls);
@@ -182,11 +182,11 @@ public class EventTests {
 	public Task RaisesSystemMetricChangedInTheWindowAndItsChildren() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "System metric changes are sent as Windows messages.");
 		Panel panel = new(frame);
-		List<(object? Sender, SysMetric Metric)> changes = [];
+		List<(object? Sender, ChangedSystemMetric Metric)> changes = [];
 		frame.SystemMetricChanged += (sender, e) => changes.Add((sender, e.Metric));
 		panel.SystemMetricChanged += (sender, e) => changes.Add((sender, e.Metric));
 		Win32.ChangeCursorSize(frame);
-		Assert.Equal([(frame, SysMetric.CursorSize), (panel, SysMetric.CursorSize)], changes);
+		Assert.Equal([(frame, ChangedSystemMetric.CursorSize), (panel, ChangedSystemMetric.CursorSize)], changes);
 	});
 
 	// wxWidgets counts a RECT's right and bottom as inside it, so its bounds are a pixel wider and
@@ -264,7 +264,7 @@ public class EventTests {
 		TextCtrl second = new(panel, id: 101);
 		TextCtrl outside = new(panel, id: 200);
 		List<int> ids = [];
-		panel.Bind(EventType.Text, 100, 101, (_, e) => ids.Add(e.Id));
+		panel.Bind(EventType.TextChanged, 100, 101, (_, e) => ids.Add(e.Id));
 		first.Value = "a";
 		second.Value = "b";
 		outside.Value = "c";

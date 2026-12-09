@@ -245,7 +245,7 @@ public static partial class StandardId {
 	/// <summary>System menu maximize item ID (used only by wxUniv). Wraps wxID_MAXIMIZE_FRAME.</summary>
 	public const int MaximizeFrame = 5204;
 	/// <summary>System menu minimize item ID (used only by wxUniv). Wraps wxID_ICONIZE_FRAME.</summary>
-	public const int IconizeFrame = 5205;
+	public const int MinimizeFrame = 5205;
 	/// <summary>System menu restore item ID (used only by wxUniv). Wraps wxID_RESTORE_FRAME.</summary>
 	public const int RestoreFrame = 5206;
 	/// <summary>Start of the range of IDs reserved for MDI menu commands. Wraps wxID_MDI_WINDOW_FIRST.</summary>
