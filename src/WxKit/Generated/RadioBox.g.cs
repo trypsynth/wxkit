@@ -76,7 +76,7 @@ public unsafe partial class RadioBox : Control {
 	public int GetItemFromPoint(Point point) => WxKitNative.RadioBoxGetItemFromPoint(Native, point);
 
 	/// <summary>Returns the helptext associated with the specified item if any or wxEmptyString.</summary>
-	public string GetItemHelpText(int item) => NativeString.Take(WxKitNative.RadioBoxGetItemHelpText(Native, checked((uint)item)));
+	public string GetItemHelpText(int index) => NativeString.Take(WxKitNative.RadioBoxGetItemHelpText(Native, checked((uint)index)));
 
 	/// <summary>Returns the label of the item with the given index.</summary>
 	public string GetString(int index) => NativeString.Take(WxKitNative.RadioBoxGetString(Native, checked((uint)index)));
@@ -88,18 +88,18 @@ public unsafe partial class RadioBox : Control {
 	public bool IsItemShown(int index) => WxKitNative.RadioBoxIsItemShown(Native, checked((uint)index)) != 0;
 
 	/// <summary>Sets the helptext for an item.</summary>
-	public void SetItemHelpText(int item, string helpText) {
+	public void SetItemHelpText(int index, string helpText) {
 		ArgumentNullException.ThrowIfNull(helpText);
 		fixed (char* helpTextText = helpText) {
-			WxKitNative.RadioBoxSetItemHelpText(Native, checked((uint)item), helpTextText, NativeString.Length(helpText));
+			WxKitNative.RadioBoxSetItemHelpText(Native, checked((uint)index), helpTextText, NativeString.Length(helpText));
 		}
 	}
 
 	/// <summary>Sets the tooltip text for the specified item in the radio group.</summary>
-	public void SetItemToolTip(int item, string text) {
+	public void SetItemToolTip(int index, string text) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			WxKitNative.RadioBoxSetItemToolTip(Native, checked((uint)item), textText, NativeString.Length(text));
+			WxKitNative.RadioBoxSetItemToolTip(Native, checked((uint)index), textText, NativeString.Length(text));
 		}
 	}
 
@@ -112,7 +112,7 @@ public unsafe partial class RadioBox : Control {
 	}
 
 	/// <summary>Shows or hides individual buttons.</summary>
-	public bool ShowItem(int item, bool show = true) => WxKitNative.RadioBoxShow(Native, checked((uint)item), show ? (byte)1 : (byte)0) != 0;
+	public bool ShowItem(int index, bool show = true) => WxKitNative.RadioBoxShow(Native, checked((uint)index), show ? (byte)1 : (byte)0) != 0;
 
 	private static WxkWindow* CreateNative(Window parent, string label, int id, Point? position, Size? size) {
 		Application.VerifyAccess();

@@ -15,7 +15,7 @@ public unsafe partial class Control : Window {
 
 	/// <summary>Returns the control's label without mnemonics.</summary>
 	public string LabelText {
-		get => NativeString.Take(WxKitNative.ControlGetLabelTextDefault(Native));
+		get => NativeString.Take(WxKitNative.ControlGetLabelText(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);
 			fixed (char* valueText = value) {
@@ -48,15 +48,6 @@ public unsafe partial class Control : Window {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
 			return NativeString.Take(WxKitNative.ControlEscapeMnemonics(textText, NativeString.Length(text)));
-		}
-	}
-
-	/// <summary>Returns the given label string without mnemonics ("&amp;" characters).</summary>
-	public static string GetLabelText(string label) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(label);
-		fixed (char* labelText = label) {
-			return NativeString.Take(WxKitNative.ControlGetLabelTextString(labelText, NativeString.Length(label)));
 		}
 	}
 

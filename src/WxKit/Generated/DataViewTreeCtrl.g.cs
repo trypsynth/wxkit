@@ -20,10 +20,10 @@ public unsafe partial class DataViewTreeCtrl : DataViewCtrl {
 	public int ImageCount => WxKitNative.DataViewTreeCtrlGetImageCount(Native);
 
 	/// <summary>Appends a container to the given parent.</summary>
-	public DataViewItem AppendContainer(DataViewItem parent, string text, int icon = -1, int expanded = -1, object? data = null) {
+	public DataViewItem AppendContainer(DataViewItem parent, string text, int icon = -1, int expandedIcon = -1, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlAppendContainer(Native, parent.Value, textText, NativeString.Length(text), icon, expanded, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlAppendContainer(Native, parent.Value, textText, NativeString.Length(text), icon, expandedIcon, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 
@@ -66,10 +66,10 @@ public unsafe partial class DataViewTreeCtrl : DataViewCtrl {
 	public DataViewItem GetNthChild(DataViewItem parent, int position) => new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlGetNthChild(Native, parent.Value, checked((uint)position)));
 
 	/// <summary>Calls the same method from wxDataViewTreeStore but uses an index position in the image list instead of a wxIcon.</summary>
-	public DataViewItem InsertContainer(DataViewItem parent, DataViewItem previous, string text, int icon = -1, int expanded = -1, object? data = null) {
+	public DataViewItem InsertContainer(DataViewItem parent, DataViewItem previous, string text, int icon = -1, int expandedIcon = -1, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlInsertContainer(Native, parent.Value, previous.Value, textText, NativeString.Length(text), icon, expanded, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlInsertContainer(Native, parent.Value, previous.Value, textText, NativeString.Length(text), icon, expandedIcon, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 
@@ -85,10 +85,10 @@ public unsafe partial class DataViewTreeCtrl : DataViewCtrl {
 	public bool IsContainer(DataViewItem item) => WxKitNative.DataViewTreeCtrlIsContainer(Native, item.Value) != 0;
 
 	/// <summary>Calls the same method from wxDataViewTreeStore but uses an index position in the image list instead of a wxIcon.</summary>
-	public DataViewItem PrependContainer(DataViewItem parent, string text, int icon = -1, int expanded = -1, object? data = null) {
+	public DataViewItem PrependContainer(DataViewItem parent, string text, int icon = -1, int expandedIcon = -1, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlPrependContainer(Native, parent.Value, textText, NativeString.Length(text), icon, expanded, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlPrependContainer(Native, parent.Value, textText, NativeString.Length(text), icon, expandedIcon, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 

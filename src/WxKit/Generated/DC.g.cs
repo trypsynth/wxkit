@@ -235,7 +235,7 @@ public unsafe partial class DC : NativeObject {
 	public Point FromDip(Point point) => WxKitNative.DCFromDIPPoint(Native, point);
 
 	/// <summary>Convert DPI-independent value in pixels to the value in pixels appropriate for the DC.</summary>
-	public int FromDip(int d) => WxKitNative.DCFromDIPInt(Native, d);
+	public int FromDip(int value) => WxKitNative.DCFromDIPInt(Native, value);
 
 	/// <summary>Gets the dimensions of the string using the currently selected font.</summary>
 	public Size GetMultiLineTextExtent(string text) {
@@ -310,7 +310,7 @@ public unsafe partial class DC : NativeObject {
 	public Point ToDip(Point point) => WxKitNative.DCToDIPPoint(Native, point);
 
 	/// <summary>Convert pixel values of the current DC to DPI-independent pixel values.</summary>
-	public int ToDip(int d) => WxKitNative.DCToDIPInt(Native, d);
+	public int ToDip(int value) => WxKitNative.DCToDIPInt(Native, value);
 
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
 	public bool TryGetClippingBox(out Rect rect) {

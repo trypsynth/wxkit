@@ -128,14 +128,6 @@ WXK_FUNCTION(void) wxk_SearchCtrl_SetMenu(wxk_Window* self, wxk_Menu* menu) noex
 	wxk::Guard([&] { static_cast<wxSearchCtrl*>(wxk::Unwrap(self))->SetMenu(static_cast<wxMenu*>(wxk::Unwrap(menu))); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_SearchCtrl_GetDescriptiveText(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSearchCtrl*>(wxk::Unwrap(self))->GetDescriptiveText()); });
-}
-
-WXK_FUNCTION(void) wxk_SearchCtrl_SetDescriptiveText(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxSearchCtrl*>(wxk::Unwrap(self))->SetDescriptiveText(wxk::FromUtf16(text, textLength)); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_SearchCtrl_CanCopy(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->CanCopy()) ? 1 : 0; });
 }

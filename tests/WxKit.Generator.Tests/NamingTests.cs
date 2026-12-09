@@ -49,6 +49,15 @@ public class NamingTests {
 	[InlineData("IsOk", "IsOk")]
 	public void WritesAcronymsAsDotNetDoes(string cpp, string managed) => Assert.Equal(managed, Naming.Member(cpp));
 
+	// A count or an order of things names them in the singular, as ItemCount does.
+	[Theory]
+	[InlineData("SelectedItemsCount", "SelectedItemCount")]
+	[InlineData("GetColumnsOrder", "GetColumnOrder")]
+	[InlineData("FieldsCount", "FieldCount")]
+	[InlineData("StatusCount", "StatusCount")]
+	[InlineData("Count", "Count")]
+	public void NamesWhatIsCountedInTheSingular(string cpp, string managed) => Assert.Equal(managed, Naming.Member(cpp));
+
 	[Theory]
 	[InlineData("wxDPIChangedEvent", "DpiChangedEvent")]
 	[InlineData("wxHTMLDataObject", "HtmlDataObject")]

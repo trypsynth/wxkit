@@ -36,9 +36,6 @@ public unsafe partial class ListEvent : NotifyEvent {
 	/// <summary>Key code if the event is a keypress event.</summary>
 	public KeyCode KeyCode => (KeyCode)WxKitNative.ListEventGetKeyCode(Handle);
 
-	/// <summary>The (new) item label for EVT_LIST_END_LABEL_EDIT event.</summary>
-	public string Label => NativeString.Take(WxKitNative.ListEventGetLabel(Handle));
-
 	/// <summary>The mask.</summary>
 	public ListItemMask Mask => (ListItemMask)WxKitNative.ListEventGetMask(Handle);
 

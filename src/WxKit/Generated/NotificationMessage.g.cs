@@ -58,7 +58,7 @@ public unsafe partial class NotificationMessage : EvtHandler {
 	}
 
 	/// <summary>This parameter can be currently used to specify the icon to show in the notification.</summary>
-	public void SetFlags(MessageIcon flags) => WxKitNative.NotificationMessageSetFlags(NativeHandler, (int)flags);
+	public void SetIcon(MessageIcon icon) => WxKitNative.NotificationMessageSetFlags(NativeHandler, (int)icon);
 
 	/// <summary>Specify a custom icon to be displayed in the notification.</summary>
 	public void SetIcon(Icon icon) {

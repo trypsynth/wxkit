@@ -109,13 +109,15 @@ internal static class Controls {
 		// Toolbars and their tools. A tool is only made by adding it, so the members that make or remove
 		// a tool nobody owns are left out. Deleting tools is written by hand, since the toolbar marks
 		// their objects destroyed. A tool's setters only change what the tool records, not what the
-		// toolbar shows, so its state is written by hand, through the toolbar.
+		// toolbar shows, so its state is written by hand, through the toolbar's members that take its
+		// id, which are left to it.
 		// EVT_MENU is EVT_TOOL, which ToolClicked is, and a Menu event would hide the Menu class.
 		tweaks.Class("wxToolBar", toolBar => toolBar
 			.IgnoreEvent("EVT_MENU")
 			// The toolbar calls these itself when a tool is clicked or the mouse reaches one.
 			.Ignore("OnLeftClick", "OnMouseEnter")
 			.Internal("DeleteTool", "DeleteToolByPos", "ClearTools")
+			.Internal("GetToolEnabled", "EnableTool", "GetToolState", "ToggleTool", "GetToolShortHelp", "SetToolShortHelp", "GetToolLongHelp", "SetToolLongHelp")
 			.Ignore("CreateTool", "CreateSeparator", "RemoveTool", "GetToolClientData", "SetToolClientData")
 			.Rename("GetToolByPos", "GetToolByPosition")
 			.Rename("DeleteToolByPos", "DeleteToolByPosition")

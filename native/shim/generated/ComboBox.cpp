@@ -80,10 +80,6 @@ WXK_FUNCTION(void) wxk_ComboBox_Delete(wxk_Window* self, uint32_t index) noexcep
 	wxk::Guard([&] { static_cast<wxItemContainer*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->Delete(index); });
 }
 
-WXK_FUNCTION(void) wxk_ComboBox_Select(wxk_Window* self, int32_t index) noexcept {
-	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->Select(static_cast<int>(index)); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ComboBox_SetMargins_IntInt(wxk_Window* self, int32_t left, int32_t top) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->SetMargins(static_cast<int>(left), static_cast<int>(top))) ? 1 : 0; });
 }

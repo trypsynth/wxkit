@@ -56,6 +56,9 @@ public unsafe partial class TopLevelWindow : Window {
 		set => WxKitNative.TopLevelWindowIconize(Native, value ? (byte)1 : (byte)0);
 	}
 
+	/// <summary>MSW-specific function for accessing the system menu.</summary>
+	public Menu? MswSystemMenu => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
+
 	/// <summary>Returns the current modified state of the wxTopLevelWindow on macOS.</summary>
 	public bool OsxIsModified {
 		get => WxKitNative.TopLevelWindowOSXIsModified(Native) != 0;
@@ -154,20 +157,11 @@ public unsafe partial class TopLevelWindow : Window {
 	/// <summary>Enables or disables the Minimize button (in the right or left upper corner of a frame or dialog).</summary>
 	public bool EnableMinimizeButton(bool enable = true) => WxKitNative.TopLevelWindowEnableMinimizeButton(Native, enable ? (byte)1 : (byte)0) != 0;
 
-	/// <summary>MSW-specific function for accessing the system menu.</summary>
-	public Menu? MswGetSystemMenu() => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
-
 	/// <summary>Use a system-dependent way to attract users attention to the window when it is in background.</summary>
 	public void RequestUserAttention(UserAttention flags = UserAttention.Info) => WxKitNative.TopLevelWindowRequestUserAttention(Native, (int)flags);
 
 	/// <summary>Restore a previously iconized or maximized window to its normal state.</summary>
 	public void Restore() => WxKitNative.TopLevelWindowRestore(Native);
-
-	/// <summary>Sets several icons of different sizes for this window: this allows using different icons for different situations (e.g. task switching bar, taskbar, window title bar) instead of scaling, with possibly bad looking results, the only icon set by SetIcon().</summary>
-	public void SetIcons(Icon icons) {
-		ArgumentNullException.ThrowIfNull(icons);
-		WxKitNative.TopLevelWindowSetIcons(Native, icons.Native);
-	}
 
 	/// <summary>Sets the file name represented by this wxTopLevelWindow.</summary>
 	public void SetRepresentedFileName(string fileName) {

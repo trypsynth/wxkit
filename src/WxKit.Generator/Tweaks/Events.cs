@@ -31,6 +31,7 @@ internal static class Events {
 		tweaks.Enum("wxHelpEvent::Origin", "HelpOrigin");
 		// Which way, and how, the focus moves, as Tab and Shift+Tab move it.
 		tweaks.Enum("wxNavigationKeyEvent::wxNavigationKeyEventFlags", "NavigationFlags", isFlags: true, memberPrefix: "Is");
+		tweaks.NameEnumMember("WinChange", "WindowChange");
 		// Whether the focus moves forward, a bool, which a Direction property would read as the enum.
 		tweaks.Class("wxNavigationKeyEvent").Property("IsForward", "GetDirection");
 		tweaks.Enum("wxKeyModifier", "KeyModifiers", isFlags: true);
@@ -39,6 +40,8 @@ internal static class Events {
 		// RawControlDown says nothing more.
 		tweaks.EnumMember("wxKeyModifier", "RawControl", 16, "The Control key of a Mac, where Control is the Command key. Only macOS reports it", "macOS's wxMOD_RAW_CONTROL");
 		tweaks.Class("wxKeyEvent").Ignore("RawControlDown");
+		// Lets the next event through, which wxWidgets names as if it did it.
+		tweaks.Class("wxKeyEvent").Rename("DoAllowNextEvent", "AllowNextEvent");
 		tweaks.Class("wxMouseEvent").Ignore("RawControlDown");
 		tweaks.Class("wxKeyEvent", e => e.ParameterEnum("GetKeyCode", "return", "wxKeyCode").ParameterEnum("GetModifiers", "return", "wxKeyModifier"));
 		// Button(button) asks whether the event came from that button. GetButton is the Button

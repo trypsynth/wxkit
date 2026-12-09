@@ -136,9 +136,6 @@ public unsafe partial class ScrolledWindow : Panel {
 	/// <summary>Set the scaling factor for the window.</summary>
 	public void SetScale(double xScale, double yScale) => WxKitNative.ScrolledWindowSetScale(Native, xScale, yScale);
 
-	/// <summary>Sets up vertical and/or horizontal scrollbars.</summary>
-	public void SetScrollBars(int pixelsPerUnitX, int pixelsPerUnitY, int unitsX, int unitsY, int xPosition = 0, int yPosition = 0, bool noRefresh = false) => WxKitNative.ScrolledWindowSetScrollbars(Native, pixelsPerUnitX, pixelsPerUnitY, unitsX, unitsY, xPosition, yPosition, noRefresh ? (byte)1 : (byte)0);
-
 	public void SetScrollPageSize(Orientation orientation, int pageSize) => WxKitNative.ScrolledWindowSetScrollPageSize(Native, (int)orientation, pageSize);
 
 	/// <summary>Set the horizontal and vertical scrolling increment only.</summary>

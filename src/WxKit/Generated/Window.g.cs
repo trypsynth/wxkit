@@ -71,7 +71,7 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Returns the size of the window 'client area' in pixels.</summary>
 	public Size ClientSize {
 		get => WxKitNative.WindowGetClientSizeDefault(Native);
-		set => WxKitNative.WindowSetClientSizeSize(Native, value);
+		set => WxKitNative.WindowSetClientSize(Native, value);
 	}
 
 	/// <summary>Returns the factor mapping logical pixels of this window to physical pixels.</summary>
@@ -173,7 +173,10 @@ public unsafe partial class Window : EvtHandler {
 	public bool IsFrozen => WxKitNative.WindowIsFrozen(Native) != 0;
 
 	/// <summary>Return true if input method is enabled for this window.</summary>
-	public bool IsInputMethodEnabled => WxKitNative.WindowIsInputMethodEnabled(Native) != 0;
+	public bool IsInputMethodEnabled {
+		get => WxKitNative.WindowIsInputMethodEnabled(Native) != 0;
+		set => WxKitNative.WindowEnableInputMethod(Native, value ? (byte)1 : (byte)0);
+	}
 
 	/// <summary>Returns true if the window is retained, false otherwise.</summary>
 	public bool IsRetained => WxKitNative.WindowIsRetained(Native) != 0;
@@ -222,17 +225,11 @@ public unsafe partial class Window : EvtHandler {
 		set => WxKitNative.WindowSetMaxClientSize(Native, value);
 	}
 
-	/// <summary>Returns the vertical component of window maximal size.</summary>
-	public int MaxHeight => WxKitNative.WindowGetMaxHeight(Native);
-
 	/// <summary>Returns the maximum size of the window.</summary>
 	public Size MaxSize {
 		get => WxKitNative.WindowGetMaxSize(Native);
 		set => WxKitNative.WindowSetMaxSize(Native, value);
 	}
-
-	/// <summary>Returns the horizontal component of window maximal size.</summary>
-	public int MaxWidth => WxKitNative.WindowGetMaxWidth(Native);
 
 	/// <summary>Returns the minimum size of window's client area, an indication to the sizer layout mechanism that this is the minimum required size of its client area.</summary>
 	public Size MinClientSize {
@@ -240,17 +237,11 @@ public unsafe partial class Window : EvtHandler {
 		set => WxKitNative.WindowSetMinClientSize(Native, value);
 	}
 
-	/// <summary>Returns the vertical component of window minimal size.</summary>
-	public int MinHeight => WxKitNative.WindowGetMinHeight(Native);
-
 	/// <summary>Returns the minimum size of the window, an indication to the sizer layout mechanism that this is the minimum required size.</summary>
 	public Size MinSize {
 		get => WxKitNative.WindowGetMinSize(Native);
 		set => WxKitNative.WindowSetMinSize(Native, value);
 	}
-
-	/// <summary>Returns the horizontal component of window minimal size.</summary>
-	public int MinWidth => WxKitNative.WindowGetMinWidth(Native);
 
 	/// <summary>Returns the window's name.</summary>
 	public string Name {
@@ -277,9 +268,6 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Returns the previous window before this one among the parent's children or nullptr if this window is the first child.</summary>
 	public Window? PreviousSibling => ObjectRegistry.Wrap<Window>(WxKitNative.WindowGetPrevSibling(Native));
-
-	/// <summary>Returns the position and size of the window as a wxRect object.</summary>
-	public Rect Rect => WxKitNative.WindowGetRect(Native);
 
 	/// <summary>Returns the window position in screen coordinates, whether the window is a child window or a top level one.</summary>
 	public Point ScreenPosition => WxKitNative.WindowGetScreenPosition(Native);
@@ -614,9 +602,6 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Allow giving focus to this window using the keyboard navigation keys.</summary>
 	public void EnableFocusFromKeyboard() => WxKitNative.WindowEnableFocusFromKeyboard(Native);
 
-	/// <summary>Enable or disable input method for this window.</summary>
-	public void EnableInputMethod(bool enable = true) => WxKitNative.WindowEnableInputMethod(Native, enable ? (byte)1 : (byte)0);
-
 	/// <summary>Request generation of touch events for this window.</summary>
 	public bool EnableTouchEvents(TouchEvents eventsMask) => WxKitNative.WindowEnableTouchEvents(Native, (int)eventsMask) != 0;
 
@@ -726,9 +711,6 @@ public unsafe partial class Window : EvtHandler {
 		}
 	}
 
-	/// <summary>Returns true if the window has the given exFlag bit set in its extra styles.</summary>
-	public bool HasExtraStyle(WindowExtraStyle extraFlag) => WxKitNative.WindowHasExtraStyle(Native, (int)extraFlag) != 0;
-
 	/// <summary>Returns true if this window currently has a scroll bar for this orientation.</summary>
 	public bool HasScrollBar(Orientation orientation) => WxKitNative.WindowHasScrollbar(Native, (int)orientation) != 0;
 
@@ -823,7 +805,7 @@ public unsafe partial class Window : EvtHandler {
 	public void RefreshRect(Rect rect, bool eraseBackground = true) => WxKitNative.WindowRefreshRect(Native, rect, eraseBackground ? (byte)1 : (byte)0);
 
 	/// <summary>Registers a system wide hotkey.</summary>
-	public bool RegisterHotKey(int hotkeyId, KeyModifiers modifiers, KeyCode key) => WxKitNative.WindowRegisterHotKey(Native, hotkeyId, (int)modifiers, (int)key) != 0;
+	public bool RegisterHotKey(int hotKeyId, KeyModifiers modifiers, KeyCode key) => WxKitNative.WindowRegisterHotKey(Native, hotKeyId, (int)modifiers, (int)key) != 0;
 
 	/// <summary>Releases mouse input captured with CaptureMouse().</summary>
 	public void ReleaseMouse() => WxKitNative.WindowReleaseMouse(Native);
@@ -855,9 +837,6 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>This method is only implemented by ports which have support for native TAB traversal (such as GTK+ 2.0).</summary>
 	public void SetCanFocus(bool canFocus) => WxKitNative.WindowSetCanFocus(Native, canFocus ? (byte)1 : (byte)0);
 
-	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public void SetClientSize(Rect rect) => WxKitNative.WindowSetClientSizeRect(Native, rect);
-
 	/// <summary>This sets the window to receive keyboard input.</summary>
 	public void SetFocus() => WxKitNative.WindowSetFocus(Native);
 
@@ -882,14 +861,8 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Sets the position of one of the built-in scrollbars.</summary>
 	public void SetScrollPosition(Orientation orientation, int position, bool refresh = true) => WxKitNative.WindowSetScrollPos(Native, (int)orientation, position, refresh ? (byte)1 : (byte)0);
 
-	/// <summary>Sets the size of the window in pixels.</summary>
-	public void SetSize(Rect rect) => WxKitNative.WindowSetSizeRect(Native, rect);
-
 	/// <summary>Use of this function for windows which are not toplevel windows (such as wxDialog or wxFrame) is discouraged.</summary>
-	public void SetSizeHints(Size minSize, Size? maxSize = null, Size? incSize = null) => WxKitNative.WindowSetSizeHintsSizeSizeSize(Native, minSize, maxSize ?? global::WxKit.Size.Default, incSize ?? global::WxKit.Size.Default);
-
-	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public void SetSizeHints(int minWidth, int minHeight, int maxWidth = -1, int maxHeight = -1, int widthIncrement = -1, int heightIncrement = -1) => WxKitNative.WindowSetSizeHintsIntIntIntIntIntInt(Native, minWidth, minHeight, maxWidth, maxHeight, widthIncrement, heightIncrement);
+	public void SetSizeHints(Size minSize, Size? maxSize = null, Size? sizeIncrement = null) => WxKitNative.WindowSetSizeHints(Native, minSize, maxSize ?? global::WxKit.Size.Default, sizeIncrement ?? global::WxKit.Size.Default);
 
 	/// <summary>Set the transparency of the window.</summary>
 	public bool SetTransparent(byte alpha) => WxKitNative.WindowSetTransparent(Native, alpha) != 0;
@@ -928,7 +901,7 @@ public unsafe partial class Window : EvtHandler {
 	public bool TransferDataToWindow() => WxKitNative.WindowTransferDataToWindow(Native) != 0;
 
 	/// <summary>Unregisters a system wide hotkey.</summary>
-	public bool UnregisterHotKey(int hotkeyId) => WxKitNative.WindowUnregisterHotKey(Native, hotkeyId) != 0;
+	public bool UnregisterHotKey(int hotKeyId) => WxKitNative.WindowUnregisterHotKey(Native, hotKeyId) != 0;
 
 	/// <summary>Unreserve an ID or range of IDs that was reserved by NewControlId().</summary>
 	public static void UnreserveControlId(int id, int count = 1) {

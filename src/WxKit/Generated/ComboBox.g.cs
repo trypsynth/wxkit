@@ -272,9 +272,6 @@ public unsafe partial class ComboBox : Control {
 		}
 	}
 
-	/// <summary>This is the same as SetSelection() and exists only because it is slightly more natural for controls which support multiple selection.</summary>
-	public void Select(int index) => WxKitNative.ComboBoxSelect(Native, index);
-
 	/// <summary>Selects all text in the control.</summary>
 	public void SelectAll() => WxKitNative.ComboBoxSelectAll(Native);
 

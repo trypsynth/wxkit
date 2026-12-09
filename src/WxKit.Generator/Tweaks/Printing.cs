@@ -15,7 +15,10 @@ internal static class Printing {
 			.ParameterEnum("GetQuality", "return", "PrintQuality")
 			.ParameterEnum("SetQuality", "quality", "PrintQuality")
 			.Property("PaperKind", "GetPaperId", "SetPaperId")
-			.Property("IsColor", "GetColour", "SetColour"));
+			.Property("IsColor", "GetColour", "SetColour")
+			// Its paper size has a getter too, which the interface headers leave out, so the property
+			// is written by hand, in PairedProperties.cs.
+			.Internal("SetPaperSize"));
 		tweaks.Class("wxPageSetupDialogData").Property("PaperKind", "GetPaperId", "SetPaperId");
 		// The page setup dialog's Enable setters pair with GetEnable getters, as properties of the same name.
 		foreach (string part in (string[])["Help", "Margins", "Orientation", "Paper", "Printer"]) tweaks.Class("wxPageSetupDialogData").Property("Enable" + part, "GetEnable" + part, "Enable" + part);
@@ -28,6 +31,10 @@ internal static class Printing {
 		// and ends it after its OnEndDocument.
 		tweaks.Class("wxPrintout", printout => printout
 			.Property("PageSizeInMillimeters", "GetPageSizeMM")
+			.Property("PageSizeInPixels", "GetPageSizePixels")
+			.Property("PaperRectInPixels", "GetPaperRectPixels")
+			.Property("PrinterPpi", "GetPPIPrinter")
+			.Property("ScreenPpi", "GetPPIScreen")
 			.Owned()
 			.Internal("wxPrintout", "GetDC")
 			.InternalDirector("OnPrintPage", "HasPage", "GetPageInfo", "OnPreparePrinting", "OnBeginPrinting", "OnEndPrinting", "OnBeginDocument", "OnEndDocument")

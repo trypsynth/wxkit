@@ -98,6 +98,7 @@ internal sealed partial class Binder(DoxygenApi api, Tweaks tweaks) {
 			if (!_eventTypes.ContainsKey(constant)) throw new InvalidOperationException($"A tweak guards the event type {constant}, which no bound event sends.");
 		}
 		NameEventTypes();
+		CheckAliases();
 		return new BindingResult(
 			[.. _classes.Values.OrderBy(static bound => bound.CppName, StringComparer.Ordinal)],
 			[.. _eventTypes.Values.OrderBy(static type => type.Name, StringComparer.Ordinal)],
@@ -105,6 +106,23 @@ internal sealed partial class Binder(DoxygenApi api, Tweaks tweaks) {
 			_skipped) {
 			StringConstants = api.StringConstants,
 		};
+	}
+
+	// An enum member that is a second name for another's value says nothing the first doesn't, and
+	// lists twice in completion, so the generator fails on one unless a tweak lets it stay, as a
+	// documented alias that means something of its own, such as a system color's other name.
+	private void CheckAliases() {
+		List<string> found = [];
+		IEnumerable<(string Name, IReadOnlyList<BoundStyle> Members, bool IsFlags)> enums = _enums.Values.OfType<BoundEnum>().Where(static e => !e.Name.StartsWith("StyledText", StringComparison.Ordinal)).Select(static e => (e.Name, e.Members, e.IsFlags))
+			.Concat(_classes.Values.Where(static bound => bound.Styles is not null).Select(static bound => (bound.Styles!.Name, bound.Styles.Members, true)));
+		foreach ((string name, IReadOnlyList<BoundStyle> members, bool _) in enums) {
+			foreach (IGrouping<long, BoundStyle> group in members.GroupBy(static member => member.Value).Where(static group => group.Count() > 1)) {
+				// One of a value's names needs no leave; the others do.
+				List<BoundStyle> unallowed = [.. group.Where(member => !tweaks.EnumAliases.Contains($"{name}.{member.Name}"))];
+				if (unallowed.Count > 1) found.Add($"{name}: {string.Join(", ", unallowed.Select(static member => $"{member.Name} ({member.Constant})"))} are {group.Key}");
+			}
+		}
+		if (found.Count > 0) throw new InvalidOperationException("Enum members that are a second name for another's value, which a tweak leaves out or allows with AllowEnumAlias:\n" + string.Join('\n', found));
 	}
 
 	// A class's primary bases, itself first. wxWidgets classes inherit from wxObject along their first base.

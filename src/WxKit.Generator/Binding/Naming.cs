@@ -1,10 +1,11 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace WxKit.Generator.Binding;
 
 // The rules that turn wxWidgets names into .NET ones.
-internal static class Naming {
+internal static partial class Naming {
 	// British spellings wxWidgets uses, and the .NET ones WxKit uses instead, by whole word.
 	// Each table is filled with Add, which throws on a duplicate key, rather than with the
 	// indexer, which would let a later entry replace an earlier one unnoticed.
@@ -158,7 +159,7 @@ internal static class Naming {
 		{ "COMBOBOX", "ComboBox" },
 		{ "DROPLIST", "DropList" },
 		{ "HELPBALLOON", "HelpBalloon" },
-		{ "HOTKEYFIELD", "HotkeyField" },
+		{ "HOTKEYFIELD", "HotKeyField" },
 		{ "LISTITEM", "ListItem" },
 		{ "MENUBAR", "MenuBar" },
 		{ "MENUITEM", "MenuItem" },
@@ -227,6 +228,9 @@ internal static class Naming {
 		{ "DEFACTIONCHANGE", "DefaultActionChange" },
 		{ "ACCELERATORCHANGE", "AcceleratorChange" },
 		// Words in enum members that the headers run together.
+		{ "TASKBAR", "TaskBar" },
+		// UI stays in upper case, as in UpdateUIEvent.
+		{ "UI", "UI" },
 		{ "DROPHILITED", "DropHighlighted" },
 		{ "FIXEDPITCH", "FixedPitch" },
 		// A list item state of no state, which is what a flags enum calls None.
@@ -412,6 +416,8 @@ internal static class Naming {
 		{ "maxH", "maxHeight" },
 		{ "incW", "widthIncrement" },
 		{ "incH", "heightIncrement" },
+		{ "incSize", "sizeIncrement" },
+		{ "itemId", "item" },
 		{ "len", "length" },
 		{ "lineNo", "lineNumber" },
 		{ "logicalFunc", "logicalFunction" },
@@ -441,7 +447,7 @@ internal static class Naming {
 		{ "endPos", "endPosition" },
 		{ "minPos", "minPosition" },
 		{ "maxPos", "maxPosition" },
-		{ "pagePos", "pagePosition" },
+		{ "pagePos", "index" },
 		{ "tickPos", "tickPosition" },
 		{ "posStart", "startPosition" },
 		{ "keyWords", "keywords" },
@@ -457,6 +463,18 @@ internal static class Naming {
 		{ "col", "column" },
 		{ "bmp", "bitmap" },
 		{ "idx", "index" },
+		// One name for one thing across classes: an alignment, an image's index, a page, a
+		// hot key's id, a file's name, a value to convert, a string, whether to turn something on,
+		// and whether a box is checked, which as checked would be a keyword.
+		{ "align", "alignment" },
+		{ "imageId", "image" },
+		{ "pageId", "page" },
+		{ "hotkeyId", "hotKeyId" },
+		{ "defaultFile", "defaultFileName" },
+		{ "d", "value" },
+		{ "s", "text" },
+		{ "on", "enable" },
+		{ "checked", "isChecked" },
 	};
 
 	// What the common events are called, in the way .NET names events. An event the table leaves
@@ -621,7 +639,15 @@ internal static class Naming {
 	public static string Type(string name) => Acronyms(Respell(name.StartsWith("wx", StringComparison.Ordinal) ? name[2..] : name));
 
 	/// <summary>A method or property name, respelled. A leading digit is spelled out, as Get3StateValue gives ThreeStateValue.</summary>
-	public static string Member(string name) => Acronyms(Respell(name.Length > 0 && char.IsDigit(name[0]) ? Digits[name[0] - '0'] + name[1..] : name));
+	public static string Member(string name) => Singular(Acronyms(Respell(name.Length > 0 && char.IsDigit(name[0]) ? Digits[name[0] - '0'] + name[1..] : name)));
+
+	// A count or an order of things names them in the singular, as .NET does in Count and
+	// ItemCount, so GetFieldsCount is FieldCount and GetColumnsOrder is ColumnOrder. A word ending
+	// in ss, us, or is, such as Status, isn't a plural.
+	private static string Singular(string name) => PluralBeforeCount().Replace(name, string.Empty);
+
+	[GeneratedRegex("(?<=[a-z])(?<![sui])s(?=(Count|Order)$)")]
+	private static partial Regex PluralBeforeCount();
 
 	private static readonly string[] Digits = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 
