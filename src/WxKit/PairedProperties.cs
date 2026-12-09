@@ -82,7 +82,43 @@ public unsafe partial class CalendarCtrl {
 	}
 }
 
+/// <summary>Which pages to print, as <see cref="PrintDialogData.PrintRange"/> gives it.</summary>
+public enum PrintRange {
+	/// <summary>Every page.</summary>
+	AllPages,
+	/// <summary>The pages from <see cref="PrintDialogData.FromPage"/> to <see cref="PrintDialogData.ToPage"/>.</summary>
+	SomePages,
+	/// <summary>What is selected, as the application understands it.</summary>
+	Selection,
+	/// <summary>The current page.</summary>
+	CurrentPage,
+}
+
 public unsafe partial class PrintDialogData {
+	/// <summary>Which pages to print, all of them by default.</summary>
+	public PrintRange PrintRange {
+		get {
+			if (WxKitNative.PrintDialogDataGetAllPages(Native) != 0) return PrintRange.AllPages;
+			if (WxKitNative.PrintDialogDataGetSelection(Native) != 0) return PrintRange.Selection;
+			if (WxKitNative.PrintDialogDataGetCurrentPage(Native) != 0) return PrintRange.CurrentPage;
+			return PrintRange.SomePages;
+		}
+		set {
+			switch (value) {
+				case PrintRange.AllPages: WxKitNative.PrintDialogDataSetAllPages(Native, 1); break;
+				case PrintRange.Selection: WxKitNative.PrintDialogDataSetSelection(Native, 1); break;
+				case PrintRange.CurrentPage: WxKitNative.PrintDialogDataSetCurrentPage(Native, 1); break;
+				case PrintRange.SomePages:
+					// Clearing the range that is set leaves the pages from FromPage to ToPage.
+					WxKitNative.PrintDialogDataSetAllPages(Native, 0);
+					WxKitNative.PrintDialogDataSetSelection(Native, 0);
+					WxKitNative.PrintDialogDataSetCurrentPage(Native, 0);
+					break;
+				default: throw new ArgumentOutOfRangeException(nameof(value));
+			}
+		}
+	}
+
 	/// <summary>Whether the dialog lets the user print to a file.</summary>
 	public bool EnablePrintToFile {
 		get => WxKitNative.PrintDialogDataGetEnable(Native, 0) != 0;

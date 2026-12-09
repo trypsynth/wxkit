@@ -3796,6 +3796,16 @@ public enum TextCtrlHitTestResult {
 	Beyond = 2,
 }
 
+/// <summary>Wraps wxTextCtrlFileType.</summary>
+public enum TextFileType {
+	/// <summary>Format determined by file extension when loading/saving the control's content. Wraps wxTEXT_TYPE_ANY.</summary>
+	Any = 0,
+	/// <summary>Plain Text Format. Wraps wxTEXT_TYPE_PLAIN.</summary>
+	Plain = 1,
+	/// <summary>Rich Text Format. Wraps wxTEXT_TYPE_RTF.</summary>
+	Rtf = 2,
+}
+
 /// <summary>Wraps wxTextValidatorStyle.</summary>
 [Flags]
 public enum TextValidatorStyle {

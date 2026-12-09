@@ -7,10 +7,6 @@ namespace WxKit;
 /// <summary>A radio box item is used to select one of number of mutually exclusive choices. Wraps wxRadioBox.</summary>
 public unsafe partial class RadioBox : Control {
 	/// <summary>Constructor, creating and showing a radiobox.</summary>
-	public RadioBox(Window parent, string label, int id = StandardId.Any, Point? position = null, Size? size = null) : this(CreateNative(parent, label, id, position, size)) {
-	}
-
-	/// <summary>Constructor, creating and showing a radiobox.</summary>
 	public RadioBox(Window parent, string label, IEnumerable<string> choices, int id = StandardId.Any, Point? position = null, Size? size = null, int majorDimension = 0, RadioBoxStyle style = RadioBoxStyle.SpecifyColumns) : this(CreateNative(parent, label, choices, id, position, size, majorDimension, style)) {
 	}
 
@@ -114,15 +110,6 @@ public unsafe partial class RadioBox : Control {
 	/// <summary>Shows or hides individual buttons.</summary>
 	public bool ShowItem(int item, bool show = true) => WxKitNative.RadioBoxShow(Native, checked((uint)item), show ? (byte)1 : (byte)0) != 0;
 
-	private static WxkWindow* CreateNative(Window parent, string label, int id, Point? position, Size? size) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(parent);
-		ArgumentNullException.ThrowIfNull(label);
-		fixed (char* labelText = label) {
-			return WxKitNative.RadioBoxNewWindowIntStringPointSize((WxkWindow*)parent.Native, id, labelText, NativeString.Length(label), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default);
-		}
-	}
-
 	private static WxkWindow* CreateNative(Window parent, string label, IEnumerable<string> choices, int id, Point? position, Size? size, int majorDimension, RadioBoxStyle style) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
@@ -130,7 +117,7 @@ public unsafe partial class RadioBox : Control {
 		ArgumentNullException.ThrowIfNull(choices);
 		using NativeStringArray choicesNative = new(choices);
 		fixed (char* labelText = label) {
-			return WxKitNative.RadioBoxNewWindowIntStringPointSizeStringsIntRadioBoxStyle((WxkWindow*)parent.Native, id, labelText, NativeString.Length(label), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, choicesNative.Handle, majorDimension, (long)style);
+			return WxKitNative.RadioBoxNew((WxkWindow*)parent.Native, id, labelText, NativeString.Length(label), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, choicesNative.Handle, majorDimension, (long)style);
 		}
 	}
 }

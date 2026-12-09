@@ -19,12 +19,6 @@ public unsafe partial class SpinButton : Control {
 		set => WxKitNative.SpinButtonSetIncrement(Native, value);
 	}
 
-	/// <summary>Returns the maximum permissible value.</summary>
-	public int Max => WxKitNative.SpinButtonGetMax(Native);
-
-	/// <summary>Returns the minimum permissible value.</summary>
-	public int Min => WxKitNative.SpinButtonGetMin(Native);
-
 	/// <summary>Returns the current spin button value.</summary>
 	public int Value {
 		get => WxKitNative.SpinButtonGetValue(Native);

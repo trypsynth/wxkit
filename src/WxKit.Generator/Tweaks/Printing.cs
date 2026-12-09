@@ -22,6 +22,9 @@ internal static class Printing {
 		// The print dialog's have getters too, which the interface headers leave out, so its
 		// properties are written by hand, in PairedProperties.cs.
 		tweaks.Class("wxPrintDialogData").Internal("EnablePrintToFile", "EnableSelection", "EnableCurrentPage", "EnablePageNumbers", "EnableHelp");
+		// Which pages to print is one of four, which wxWidgets gives as four bools, so it is one
+		// PrintRange, written by hand in PairedProperties.cs.
+		tweaks.Class("wxPrintDialogData").Internal("GetAllPages", "SetAllPages", "GetSelection", "SetSelection", "GetCurrentPage", "SetCurrentPage").Ignore("GetSpecifiedPages");
 		foreach (string owned in (string[])["wxPrinter", "wxPrintDialog", "wxPageSetupDialog"]) tweaks.Class(owned, value => value.Owned());
 		// The hand-written Printout makes a director, whose callbacks it gives, and draws on the DC it
 		// reads while a page prints. wxWidgets starts each copy's document before .NET's OnBeginDocument

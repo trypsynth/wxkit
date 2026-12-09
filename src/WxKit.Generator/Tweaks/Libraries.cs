@@ -77,6 +77,9 @@ internal static class Libraries {
 			.Property("IsAccessToDevToolsEnabled", "IsAccessToDevToolsEnabled", "EnableAccessToDevTools")
 			.Property("AreBrowserAcceleratorKeysEnabled", "AreBrowserAcceleratorKeysEnabled", "EnableBrowserAcceleratorKeys")
 			.Rename("PrintToPDF", "PrintToPdf")
+			.ParameterName("PrintToPDF", "filePath", "fileName")
+			// The zoom is a double, as WPF's is, in WebView.cs.
+			.Internal("GetZoomFactor", "SetZoomFactor")
 			.ParameterEnum("ClearBrowsingData", "types", "WebViewBrowsingDataTypes")
 			.ParameterEnum("Print", "flags", "WebViewPrintFlags")
 			.Event("EVT_WEBVIEW_CREATED", "Created")
@@ -90,7 +93,8 @@ internal static class Libraries {
 			.Event("EVT_WEBVIEW_TITLE_CHANGED", "TitleChanged")
 			.Event("EVT_WEBVIEW_FULLSCREEN_CHANGED", "FullScreenChanged")
 			.Event("EVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED", "ScriptMessageReceived")
-			.Event("EVT_WEBVIEW_SCRIPT_RESULT", "ScriptResult")
+			// A script's result completes the task ExecuteScriptAsync returned, so it is no event of the view's.
+			.IgnoreEvent("EVT_WEBVIEW_SCRIPT_RESULT")
 			.AddEvent("EVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxEVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxWebViewEvent", "BrowsingDataCleared", "Process a wxEVT_WEBVIEW_BROWSING_DATA_CLEARED event, generated when a ClearBrowsingData() operation completes. Use wxWebViewEvent::IsError() to check whether it succeeded.")
 			.Event("EVT_WEBVIEW_PDF_SAVED", "PdfSaved"));
 		tweaks.Class("wxWebViewEvent", e => e.Ignore("GetTargetWindowFeatures").Rename("GetURL", "Url"));

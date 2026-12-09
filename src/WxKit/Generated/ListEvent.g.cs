@@ -46,5 +46,5 @@ public unsafe partial class ListEvent : NotifyEvent {
 	public Point Position => WxKitNative.ListEventGetPoint(Handle);
 
 	/// <summary>The text.</summary>
-	public string Text => NativeString.Take(WxKitNative.ListEventGetText(Handle));
+	public new string Text => NativeString.Take(WxKitNative.ListEventGetText(Handle));
 }

@@ -80,12 +80,6 @@ public unsafe partial class SearchCtrl : Control {
 	/// <summary>Returns the zero based index of the last position in the text control, which is equal to the number of characters in the control.</summary>
 	public int LastPosition => WxKitNative.SearchCtrlGetLastPosition(Native);
 
-	/// <summary>Returns the margins used by the control.</summary>
-	public Point Margins {
-		get => WxKitNative.SearchCtrlGetMargins(Native);
-		set => WxKitNative.SearchCtrlSetMarginsPoint(Native, value);
-	}
-
 	/// <summary>Returns a pointer to the search control's menu object or nullptr if there is no menu attached.</summary>
 	public Menu? Menu {
 		get => ObjectRegistry.Wrap<Menu>(WxKitNative.SearchCtrlGetMenu(Native));

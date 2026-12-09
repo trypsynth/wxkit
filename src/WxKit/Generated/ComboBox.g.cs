@@ -69,12 +69,6 @@ public unsafe partial class ComboBox : Control {
 	/// <summary>Returns the zero based index of the last position in the text control, which is equal to the number of characters in the control.</summary>
 	public int LastPosition => WxKitNative.ComboBoxGetLastPosition(Native);
 
-	/// <summary>Returns the margins used by the control.</summary>
-	public Point Margins {
-		get => WxKitNative.ComboBoxGetMargins(Native);
-		set => WxKitNative.ComboBoxSetMarginsPoint(Native, value);
-	}
-
 	/// <summary>Returns the index of the selected item or wxNOT_FOUND if no item is selected.</summary>
 	public int Selection {
 		get => WxKitNative.ComboBoxGetSelectionDefault(Native);

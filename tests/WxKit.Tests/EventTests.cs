@@ -5,7 +5,7 @@ public class EventTests {
 	public Task RaisesTextChangedWhenTheValueIsSet() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame);
 		List<(object? Sender, string Value)> changes = [];
-		text.TextChanged += (sender, e) => changes.Add((sender, e.String));
+		text.TextChanged += (sender, e) => changes.Add((sender, e.Text));
 		text.Value = "hello";
 		var change = Assert.Single(changes);
 		Assert.Same(text, change.Sender);
@@ -18,7 +18,7 @@ public class EventTests {
 	public Task RaisesASearchControlsTextChanged() => Gui.WithFrame(frame => {
 		SearchCtrl search = new(frame);
 		List<(object? Sender, string Value)> changes = [];
-		search.TextChanged += (sender, e) => changes.Add((sender, e.String));
+		search.TextChanged += (sender, e) => changes.Add((sender, e.Text));
 		search.Value = "books";
 		var change = Assert.Single(changes);
 		Assert.Same(search, change.Sender);
@@ -58,7 +58,7 @@ public class EventTests {
 		text.TextChanged += (_, e) => kept = e;
 		text.Value = "kept";
 		Assert.NotNull(kept);
-		Assert.Throws<ObjectDisposedException>(() => kept.String);
+		Assert.Throws<ObjectDisposedException>(() => kept.Text);
 	});
 
 	[Fact]

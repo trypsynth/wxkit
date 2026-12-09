@@ -50,12 +50,6 @@ public unsafe partial class DataViewTreeCtrl : DataViewCtrl {
 	/// <summary>Calls the identical method from wxDataViewTreeStore.</summary>
 	public object? GetItemData(DataViewItem item) => global::WxKit.ItemData.Get(WxKitNative.DataViewTreeCtrlGetItemData(Native, item.Value));
 
-	/// <summary>Calls the identical method from wxDataViewTreeStore.</summary>
-	public Icon? GetItemExpandedIcon(DataViewItem item) => global::WxKit.Icon.Take(WxKitNative.DataViewTreeCtrlGetItemExpandedIcon(Native, item.Value));
-
-	/// <summary>Calls the identical method from wxDataViewTreeStore.</summary>
-	public Icon? GetItemIcon(DataViewItem item) => global::WxKit.Icon.Take(WxKitNative.DataViewTreeCtrlGetItemIcon(Native, item.Value));
-
 	/// <summary>Returns the item's parent.</summary>
 	public DataViewItem GetItemParent(DataViewItem item) => new global::WxKit.DataViewItem(WxKitNative.DataViewTreeCtrlGetItemParent(Native, item.Value));
 
@@ -111,18 +105,6 @@ public unsafe partial class DataViewTreeCtrl : DataViewCtrl {
 
 	/// <summary>Calls the identical method from wxDataViewTreeStore.</summary>
 	public void SetItemData(DataViewItem item, object? data) => WxKitNative.DataViewTreeCtrlSetItemData(Native, item.Value, global::WxKit.ItemData.Alloc(data));
-
-	/// <summary>Calls the identical method from wxDataViewTreeStore.</summary>
-	public void SetItemExpandedIcon(DataViewItem item, Bitmap icon) {
-		ArgumentNullException.ThrowIfNull(icon);
-		WxKitNative.DataViewTreeCtrlSetItemExpandedIcon(Native, item.Value, icon.Native);
-	}
-
-	/// <summary>Calls the identical method from wxDataViewTreeStore.</summary>
-	public void SetItemIcon(DataViewItem item, Bitmap icon) {
-		ArgumentNullException.ThrowIfNull(icon);
-		WxKitNative.DataViewTreeCtrlSetItemIcon(Native, item.Value, icon.Native);
-	}
 
 	/// <summary>Calls the identical method from wxDataViewTreeStore.</summary>
 	public void SetItemText(DataViewItem item, string text) {

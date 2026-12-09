@@ -365,13 +365,13 @@ static class WxKit.ArtId
 static class WxKit.ArtProvider
     static Bitmap? GetBitmap(string id, string client = "wxART_OTHER_C", Size? size = null)
     static Icon? GetIcon(string id, string client = "wxART_OTHER_C", Size? size = null)
-    static Icon? GetMessageBoxIcon(MessageDialogStyle flags)
+    static Icon? GetMessageBoxIcon(MessageIcon icon)
     static Size GetDipSizeHint(string client)
     static Size GetNativeDipSizeHint(string client)
     static Size GetNativeSizeHint(string client, Window? window = null)
     static Size GetSizeHint(string client, Window? window = null)
     static bool HasNativeProvider { get; }
-    static string GetMessageBoxIconId(MessageDialogStyle flags)
+    static string GetMessageBoxIconId(MessageIcon icon)
 sealed class WxKit.AssertFailedEventArgs : EventArgs
     AssertFailedEventArgs(string file, int line, string function, string condition, string message)
     bool Handled { get; set; }
@@ -406,7 +406,6 @@ class WxKit.Bitmap : NativeObject
     Size LogicalSize { get; }
     Size ScaledSize { get; }
     Size Size { get; }
-    bool CopyFromIcon(Icon icon)
     bool HasAlpha { get; set; }
     bool IsOk { get; }
     bool SaveFile(string fileName, BitmapType type)
@@ -422,8 +421,9 @@ class WxKit.Bitmap : NativeObject
     static Bitmap FromDipSize(Size size, double scale, int depth = -1)
     static Bitmap FromLogicalSize(Size size, double scale, int depth = -1)
     static Bitmap? FromFile(string fileName, BitmapType? type = null)
-    static void MakeDisabled(Bitmap bitmap)
-    static void Rescale(Bitmap bitmap, Size sizeNeeded)
+    static Bitmap? FromIcon(Icon icon)
+    void MakeDisabled()
+    void Rescale(Size size)
     void ResetAlpha()
 class WxKit.BitmapButton : Button
     BitmapButton(Window parent, Bitmap bitmap, int id = -1, Point? position = null, Size? size = null, BitmapButtonStyle style = BitmapButtonStyle.None)
@@ -769,22 +769,22 @@ class WxKit.ClientDC : WindowDC
     static bool CanBeUsedForDrawing(Window window)
 static class WxKit.Clipboard
     static Bitmap? GetBitmap()
+    static IReadOnlyList<string>? GetFiles()
     static bool Flush()
     static bool HasBitmap { get; }
-    static bool HasData(string format)
+    static bool HasData(DataFormat format)
     static bool HasFiles { get; }
     static bool HasHtml { get; }
     static bool HasText { get; }
     static bool SetBitmap(Bitmap bitmap)
     static bool SetContent(ClipboardContent content)
-    static bool SetData(string format, ReadOnlySpan<byte> data)
+    static bool SetData(DataFormat format, ReadOnlySpan<byte> data)
     static bool SetFiles(IEnumerable<string> paths)
     static bool SetHtml(string html)
     static bool SetText(string text)
-    static byte[]? GetData(string format)
+    static byte[]? GetData(DataFormat format)
     static string? GetHtml()
     static string? GetText()
-    static string[]? GetFiles()
     static void Clear()
 sealed class WxKit.ClipboardContent
     Bitmap? Bitmap { get; set; }
@@ -792,7 +792,7 @@ sealed class WxKit.ClipboardContent
     IReadOnlyList<string>? Files { get; set; }
     string? Html { get; set; }
     string? Text { get; set; }
-    void Add(string format, ReadOnlySpan<byte> data)
+    void Add(DataFormat format, ReadOnlySpan<byte> data)
 class WxKit.CloseEvent : Event
     bool CanVeto { get; }
     bool IsLoggingOff { get; }
@@ -879,11 +879,14 @@ class WxKit.ColorPickerCtrl : PickerBase
     WantsChars = 262144
 class WxKit.ColorPickerEvent : CommandEvent
     Color? Color { get; }
+static class WxKit.ColumnWidth
+    const int AutoSize = -2
+    const int Default = -1
 class WxKit.ComboBox : Control, IItemContainer
     ComboBox(Window parent, string value = "", IEnumerable<string>? choices = null, int id = -1, Point? position = null, Size? size = null, ComboBoxStyle style = ComboBoxStyle.None)
     ComboBoxStyle Style { get; set; }
     IReadOnlyList<string> Strings { get; }
-    Point Margins { get; set; }
+    Size Margins { get; set; }
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()
@@ -969,11 +972,10 @@ class WxKit.ComboBox : Control, IItemContainer
 class WxKit.CommandEvent : Event
     bool IsChecked { get; }
     bool IsSelection { get; }
-    int Int { get; }
     int Selection { get; }
-    long ExtraLong { get; }
+    int Value { get; }
     object? ItemData { get; }
-    string String { get; }
+    string Text { get; }
 class WxKit.CommandLinkButton : Button
     CommandLinkButton(Window parent, string mainLabel = "", string note = "", int id = -1, Point? position = null, Size? size = null, ButtonStyle style = ButtonStyle.None)
     string MainLabel { get; set; }
@@ -1028,17 +1030,16 @@ class WxKit.Cursor : NativeObject
     Cursor(StockCursor cursorId)
     Point HotSpot { get; }
     bool IsOk { get; }
-    static Cursor? FromFile(string fileName, BitmapType? type = null, Point hotSpot = null)
+    static Cursor? FromFile(string fileName, BitmapType? type = null, Point hotSpot = default)
 abstract class WxKit.CustomValidator : Validator
     protected CustomValidator()
     protected virtual bool OnTransferFromWindow(Window window)
     protected virtual bool OnTransferToWindow(Window window)
     protected virtual bool OnValidate(Window window, Window? parent)
 class WxKit.DC : NativeObject
-    Bitmap? AsBitmap { get; }
+    Bitmap? ToBitmap(Rect? area = null)
     Brush? Background { get; set; }
     Brush? Brush { get; set; }
-    BrushStyle BackgroundMode { get; set; }
     Color? TextBackground { get; set; }
     Color? TextForeground { get; set; }
     Font? Font { get; set; }
@@ -1070,6 +1071,7 @@ class WxKit.DC : NativeObject
     bool CanGetTextExtent { get; }
     bool CanUseTransformMatrix { get; }
     bool FloodFill(Point point, Color? color, FloodFillStyle style = FloodFillStyle.Surface)
+    bool IsBackgroundTransparent { get; set; }
     bool IsOk { get; }
     bool StretchBlit(Rect destination, DC source, Rect sourceRect, RasterOperationMode logicalFunction = RasterOperationMode.Copy, bool useMask = false, Point? sourceMask = null)
     bool TryGetClippingBox(out Rect rect)
@@ -1279,10 +1281,9 @@ class WxKit.DataViewEvent : NotifyEvent
     int ProposedDropIndex { get; }
     object? Value { get; }
 class WxKit.DataViewIconText : NativeObject
+    Bitmap? Bitmap { get; set; }
     DataViewIconText(string text = "", Bitmap? bitmap = null)
-    Icon? Icon { get; set; }
     string Text { get; set; }
-    void SetBitmapBundle(Bitmap bitmap)
 readonly record struct WxKit.DataViewItem : IEquatable<DataViewItem>
     DataViewItem(nint Value)
     bool Equals(DataViewItem other)
@@ -1324,6 +1325,8 @@ abstract class WxKit.DataViewModel
     bool NotifyValueChanged(DataViewItem item, int column)
     void Resort()
 class WxKit.DataViewTreeCtrl : DataViewCtrl
+    Bitmap? GetItemExpandedIcon(DataViewItem item)
+    Bitmap? GetItemIcon(DataViewItem item)
     DataViewItem AppendContainer(DataViewItem parent, string text, int icon = -1, int expanded = -1, object? data = null)
     DataViewItem AppendItem(DataViewItem parent, string text, int icon = -1, object? data = null)
     DataViewItem GetItemParent(DataViewItem item)
@@ -1333,8 +1336,6 @@ class WxKit.DataViewTreeCtrl : DataViewCtrl
     DataViewItem PrependContainer(DataViewItem parent, string text, int icon = -1, int expanded = -1, object? data = null)
     DataViewItem PrependItem(DataViewItem parent, string text, int icon = -1, object? data = null)
     DataViewTreeCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, DataViewCtrlStyle style = DataViewCtrlStyle.NoHeader | DataViewCtrlStyle.RowLines)
-    Icon? GetItemExpandedIcon(DataViewItem item)
-    Icon? GetItemIcon(DataViewItem item)
     bool HasImages { get; }
     bool IsContainer(DataViewItem item)
     int GetChildCount(DataViewItem parent)
@@ -1346,8 +1347,8 @@ class WxKit.DataViewTreeCtrl : DataViewCtrl
     void DeleteItem(DataViewItem item)
     void SetImages(IEnumerable<Bitmap> images)
     void SetItemData(DataViewItem item, object? data)
-    void SetItemExpandedIcon(DataViewItem item, Bitmap icon)
-    void SetItemIcon(DataViewItem item, Bitmap icon)
+    void SetItemExpandedIcon(DataViewItem item, Bitmap? icon)
+    void SetItemIcon(DataViewItem item, Bitmap? icon)
     void SetItemText(DataViewItem item, string text)
 abstract class WxKit.DataViewTreeModel : DataViewModel
     bool NotifyItemAdded(DataViewItem parent, DataViewItem item)
@@ -1587,10 +1588,10 @@ enum WxKit.DragResult : int
     None = 1
 sealed class WxKit.DropEventArgs : DragEventArgs
     Bitmap? Bitmap { get; }
+    IReadOnlyList<string>? Files { get; }
     byte[]? Data { get; }
     string? Html { get; }
     string? Text { get; }
-    string[]? Files { get; }
 class WxKit.DropFilesEvent : Event
     IReadOnlyList<string> Files { get; }
     Point Position { get; }
@@ -2106,7 +2107,7 @@ class WxKit.FindReplaceDialog : Dialog
     None = 0
     WholeWord = 2
 class WxKit.FlexGridSizer : GridSizer
-    FlexGridSizer(int columns, Size gap = null)
+    FlexGridSizer(int columns, Size gap = default)
     FlexSizerGrowMode NonFlexibleGrowMode { get; set; }
     IReadOnlyList<int> ColumnWidths { get; }
     IReadOnlyList<int> RowHeights { get; }
@@ -2484,9 +2485,9 @@ class WxKit.GridBagSizer : FlexGridSizer
     GridSpan GetItemSpan(int index)
     Size EmptyCellSize { get; set; }
     Size GetCellSize(int row, int column)
-    bool Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = null)
-    bool Add(Window window, GridPosition position, GridSpan? span = null, SizerFlags flags = null)
-    bool AddSpacer(Size size, GridPosition position, GridSpan? span = null, SizerFlags flags = null)
+    bool Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
+    bool Add(Window window, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
+    bool AddSpacer(Size size, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
     bool CheckForIntersection(GridPosition position, GridSpan span)
     bool SetItemPosition(Sizer sizer, GridPosition position)
     bool SetItemPosition(Window window, GridPosition position)
@@ -2506,7 +2507,7 @@ readonly record struct WxKit.GridPosition : IEquatable<GridPosition>
     static bool op_Inequality(GridPosition left, GridPosition right)
     void Deconstruct(out int Row, out int Column)
 class WxKit.GridSizer : Sizer
-    GridSizer(int columns, Size gap = null)
+    GridSizer(int columns, Size gap = default)
     int Columns { get; set; }
     int EffectiveColumnsCount { get; }
     int EffectiveRowsCount { get; }
@@ -2622,7 +2623,7 @@ class WxKit.Image : NativeObject
     BitmapType Type { get; set; }
     Color GetRgb(Point pixel)
     Color? MaskColor { get; set; }
-    Image(Size size, ReadOnlySpan<byte> rgb, ReadOnlySpan<byte> alpha = null)
+    Image(Size size, ReadOnlySpan<byte> rgb, ReadOnlySpan<byte> alpha = default)
     Image(Size size, bool clear = true)
     Image(int width, int height, bool clear = true)
     Image? Blur(int blurRadius)
@@ -3871,9 +3872,8 @@ class WxKit.PrintDialogData : NativeObject
     PrintData? PrintData { get; set; }
     PrintDialogData()
     PrintDialogData(PrintData printData)
-    bool AllPages { get; set; }
+    PrintRange PrintRange { get; set; }
     bool Collate { get; set; }
-    bool CurrentPage { get; set; }
     bool EnableCurrentPage { get; set; }
     bool EnableHelp { get; set; }
     bool EnablePageNumbers { get; set; }
@@ -3881,8 +3881,6 @@ class WxKit.PrintDialogData : NativeObject
     bool EnableSelection { get; set; }
     bool IsOk { get; }
     bool PrintToFile { get; set; }
-    bool Selection { get; set; }
-    bool SpecifiedPages { get; }
     int Copies { get; set; }
     int FromPage { get; set; }
     int MaxPage { get; set; }
@@ -3905,6 +3903,11 @@ enum WxKit.PrintQuality : int
     High = -1
     Low = -3
     Medium = -2
+enum WxKit.PrintRange : int
+    AllPages = 0
+    CurrentPage = 3
+    Selection = 2
+    SomePages = 1
 class WxKit.Printer : NativeObject
     PrintDialogData? PrintDialogData { get; }
     Printer(PrintDialogData? data = null)
@@ -3986,7 +3989,6 @@ class WxKit.PropertySheetDialog : Dialog
 class WxKit.RadioBox : Control
     IReadOnlyList<string> Strings { get; }
     RadioBox(Window parent, string label, IEnumerable<string> choices, int id = -1, Point? position = null, Size? size = null, int majorDimension = 0, RadioBoxStyle style = RadioBoxStyle.SpecifyColumns)
-    RadioBox(Window parent, string label, int id = -1, Point? position = null, Size? size = null)
     RadioBoxStyle Style { get; set; }
     bool EnableItem(int index, bool enable = true)
     bool IsEmpty { get; }
@@ -4229,9 +4231,9 @@ class WxKit.ScrolledWindow : Panel
     WantsChars = 262144
 class WxKit.SearchCtrl : Control
     Menu? Menu { get; set; }
-    Point Margins { get; set; }
     SearchCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, SearchCtrlStyle style = SearchCtrlStyle.None)
     SearchCtrlStyle Style { get; set; }
+    Size Margins { get; set; }
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()
@@ -4387,8 +4389,8 @@ class WxKit.SizeEvent : Event
 abstract class WxKit.Sizer
     bool IsDisposed { get; }
     protected override void Finalize()
-    void Add(Sizer sizer, SizerFlags flags = null)
-    void Add(Window window, SizerFlags flags = null)
+    void Add(Sizer sizer, SizerFlags flags = default)
+    void Add(Window window, SizerFlags flags = default)
     void AddSpacer(int size)
     void AddStretchSpacer(int proportion = 1)
 readonly struct WxKit.SizerFlags
@@ -4407,7 +4409,7 @@ readonly struct WxKit.SizerFlags
     SizerFlags(int proportion)
     static SizerFlags Default { get; }
 class WxKit.Slider : Control
-    Slider(Window parent, int value, int minValue, int maxValue, int id = -1, Point? position = null, Size? size = null, SliderStyle style = SliderStyle.Horizontal)
+    Slider(Window parent, int value, int min, int max, int id = -1, Point? position = null, Size? size = null, SliderStyle style = SliderStyle.Horizontal)
     SliderStyle Style { get; set; }
     event EventHandler<CommandEvent>? ValueChanged
     event EventHandler<ScrollEvent>? ScrollBottom
@@ -4430,7 +4432,7 @@ class WxKit.Slider : Control
     int Value { get; set; }
     void ClearSelection()
     void ClearTicks()
-    void SetRange(int minValue, int maxValue)
+    void SetRange(int min, int max)
     void SetSelection(int startPosition, int endPosition)
     void SetTick(int tickPosition)
 [Flags] enum WxKit.SliderStyle : long
@@ -4479,8 +4481,8 @@ class WxKit.SpinButton : Control
     event EventHandler<SpinEvent>? SpinDown
     event EventHandler<SpinEvent>? SpinUp
     int Increment { get; set; }
-    int Max { get; }
-    int Min { get; }
+    int Max { get; set; }
+    int Min { get; set; }
     int Value { get; set; }
     void SetRange(int min, int max)
 [Flags] enum WxKit.SpinButtonStyle : long
@@ -4503,30 +4505,28 @@ class WxKit.SpinButton : Control
     WantsChars = 262144
     Wrap = 32768
 class WxKit.SpinCtrl : Control
-    SpinCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, SpinCtrlStyle style = SpinCtrlStyle.ArrowKeys, int min = 0, int max = 100, int initial = 0)
+    SpinCtrl(Window parent, int value = 0, int min = 0, int max = 100, int id = -1, Point? position = null, Size? size = null, SpinCtrlStyle style = SpinCtrlStyle.ArrowKeys)
     SpinCtrlStyle Style { get; set; }
     event EventHandler<SpinEvent>? ValueChanged
     int Base { get; set; }
     int Increment { get; set; }
-    int Max { get; }
-    int Min { get; }
+    int Max { get; set; }
+    int Min { get; set; }
     int Value { get; set; }
-    string TextValue { get; }
-    void SetRange(int minValue, int maxValue)
+    string TextValue { get; set; }
+    void SetRange(int min, int max)
     void SetSelection(int from, int to)
-    void SetValue(string text)
 class WxKit.SpinCtrlDouble : Control
-    SpinCtrlDouble(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, SpinCtrlDoubleStyle style = SpinCtrlDoubleStyle.ArrowKeys, double min = 0, double max = 100, double initial = 0, double increment = 1)
+    SpinCtrlDouble(Window parent, double value = 0, double min = 0, double max = 100, double increment = 1, int id = -1, Point? position = null, Size? size = null, SpinCtrlDoubleStyle style = SpinCtrlDoubleStyle.ArrowKeys)
     SpinCtrlDoubleStyle Style { get; set; }
     double Increment { get; set; }
-    double Max { get; }
-    double Min { get; }
+    double Max { get; set; }
+    double Min { get; set; }
     double Value { get; set; }
     event EventHandler<SpinDoubleEvent>? ValueChanged
     int Digits { get; set; }
-    string TextValue { get; }
-    void SetRange(double minValue, double maxValue)
-    void SetValue(string text)
+    string TextValue { get; set; }
+    void SetRange(double min, double max)
 [Flags] enum WxKit.SpinCtrlDoubleStyle : long
     AlignCenterHorizontal = 256
     AlignRight = 512
@@ -4570,7 +4570,6 @@ class WxKit.SpinCtrlDouble : Control
 class WxKit.SpinDoubleEvent : NotifyEvent
     double Value { get; }
 class WxKit.SpinEvent : NotifyEvent
-    int Value { get; }
 enum WxKit.SplitMode : int
     Horizontal = 1
     Vertical = 2
@@ -8562,8 +8561,8 @@ enum WxKit.TaskBarIconType : int
     CustomStatusItem = 1
     Dock = 0
 class WxKit.TextCtrl : Control
-    Point Margins { get; set; }
     Point PositionToCoords(int position)
+    Size Margins { get; set; }
     TextCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, TextCtrlStyle style = TextCtrlStyle.None)
     TextCtrlHitTestResult HitTest(Point point, out int position)
     TextCtrlStyle Style { get; set; }
@@ -8583,8 +8582,8 @@ class WxKit.TextCtrl : Control
     bool IsMultiLine { get; }
     bool IsRtfSupported { get; }
     bool IsSingleLine { get; }
-    bool LoadFile(string fileName, int fileType = 0)
-    bool SaveFile(string fileName = "", int fileType = 0)
+    bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any)
+    bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any)
     bool SetMargins(int left, int top = -1)
     bool TryGetColumnAndLine(int position, out int column, out int line)
     event EventHandler<CommandEvent>? MaxLengthReached
@@ -8681,6 +8680,10 @@ class WxKit.TextEntryDialog : Dialog
     None = 0
     Ok = 4
     Password = 2048
+enum WxKit.TextFileType : int
+    Any = 0
+    Plain = 1
+    Rtf = 2
 class WxKit.TextValidator : Validator
     IReadOnlyList<string> Excludes { get; set; }
     IReadOnlyList<string> Includes { get; set; }
@@ -8708,9 +8711,8 @@ class WxKit.TextValidator : Validator
     Numeric = 32
     Space = 2048
 class WxKit.TimePickerCtrl : Control
-    DateTime? Value { get; set; }
-    TimePickerCtrl(Window parent, DateTime? time = null, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    bool SetTime(int hour, int minute, int second)
+    TimeOnly Value { get; set; }
+    TimePickerCtrl(Window parent, TimeOnly? time = null, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     event EventHandler<DateEvent>? TimeChanged
 sealed class WxKit.Timer : EvtHandler, IDisposable
     Timer()
@@ -9204,6 +9206,7 @@ class WxKit.Validator : NativeObject
 class WxKit.WebView : Control
     Task<string> ExecuteScriptAsync(string script)
     Uri? Source { get; set; }
+    WebView(Window parent, Uri source, int id = -1, Point? position = null, Size? size = null)
     WebView(Window parent, string url = "about:blank", int id = -1, Point? position = null, Size? size = null)
     WebViewZoom Zoom { get; set; }
     WebViewZoomType ZoomType { get; set; }
@@ -9224,11 +9227,12 @@ class WxKit.WebView : Control
     bool IsBusy { get; }
     bool IsContextMenuEnabled { get; set; }
     bool IsEditable { get; set; }
-    bool PrintToPdf(string filePath)
-    bool PrintToPdf(string filePath, PrintData printData)
+    bool PrintToPdf(string fileName)
+    bool PrintToPdf(string fileName, PrintData printData)
     bool RemoveScriptMessageHandler(string name)
     bool SetProxy(string proxy)
     bool ShowDevTools()
+    double ZoomFactor { get; set; }
     event EventHandler<WebViewEvent>? BrowsingDataCleared
     event EventHandler<WebViewEvent>? Created
     event EventHandler<WebViewEvent>? FullScreenChanged
@@ -9240,10 +9244,8 @@ class WxKit.WebView : Control
     event EventHandler<WebViewEvent>? NewWindowRequested
     event EventHandler<WebViewEvent>? PdfSaved
     event EventHandler<WebViewEvent>? ScriptMessageReceived
-    event EventHandler<WebViewEvent>? ScriptResult
     event EventHandler<WebViewEvent>? TitleChanged
     event EventHandler<WebViewEvent>? WindowCloseRequested
-    float ZoomFactor { get; set; }
     int Find(string text, WebViewFindFlags flags = WebViewFindFlags.Default)
     static bool IsAvailable { get; }
     static string? DataFolder { get; set; }
@@ -9394,7 +9396,7 @@ class WxKit.Window : EvtHandler
     bool HasScrollBar(Orientation orientation)
     bool HasTransparentBackground { get; }
     bool Hide()
-    bool HideWithEffect(ShowEffect effect, TimeSpan timeout = null)
+    bool HideWithEffect(ShowEffect effect, TimeSpan timeout = default)
     bool InheritsBackgroundColor { get; }
     bool InheritsForegroundColor { get; }
     bool IsBeingDeleted { get; }
@@ -9427,7 +9429,7 @@ class WxKit.Window : EvtHandler
     bool SetInitialSize(Size? size = null)
     bool SetTransparent(byte alpha)
     bool Show(bool show = true)
-    bool ShowWithEffect(ShowEffect effect, TimeSpan timeout = null)
+    bool ShowWithEffect(ShowEffect effect, TimeSpan timeout = default)
     bool TransferDataFromWindow()
     bool TransferDataToWindow()
     bool UnregisterHotKey(int hotkeyId)
