@@ -35,7 +35,8 @@ jobs:
           - runtime: linux-x64
             runner: ubuntu-22.04
           - runtime: linux-arm64
-            runner: ubuntu-22.04-arm
+            # For #25 only: GLib 2.80, which watches children with a pidfd, against 22.04's 2.72.
+            runner: ubuntu-24.04-arm
           - runtime: osx-arm64
             runner: macos-15
           - runtime: osx-x64
