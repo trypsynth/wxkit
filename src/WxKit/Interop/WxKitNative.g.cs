@@ -7646,6 +7646,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlCharPositionFromPointClose(WxkWindow* self, int x, int y);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleSetSizeFractional")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlStyleSetSizeFractional(WxkWindow* self, int style, int sizeHundredthPoints);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleGetSizeFractional")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlStyleGetSizeFractional(WxkWindow* self, int style);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlGetSelection(WxkWindow* self, long* from, long* to);
@@ -7964,11 +7972,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetAdditionalSelForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetAdditionalSelForeground(WxkWindow* self, WxkColor fore);
+	public static partial void StyledTextCtrlSetAdditionalSelForeground(WxkWindow* self, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetAdditionalSelBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetAdditionalSelBackground(WxkWindow* self, WxkColor back);
+	public static partial void StyledTextCtrlSetAdditionalSelBackground(WxkWindow* self, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_RotateSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8012,11 +8020,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetWhitespaceForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetWhitespaceForeground(WxkWindow* self, byte useSetting, WxkColor fore);
+	public static partial void StyledTextCtrlSetWhitespaceForeground(WxkWindow* self, byte foregroundUsed, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetWhitespaceBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetWhitespaceBackground(WxkWindow* self, byte useSetting, WxkColor back);
+	public static partial void StyledTextCtrlSetWhitespaceBackground(WxkWindow* self, byte backgroundUsed, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_ConvertEOLs")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8060,11 +8068,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleSetForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlStyleSetForeground(WxkWindow* self, int style, WxkColor fore);
+	public static partial void StyledTextCtrlStyleSetForeground(WxkWindow* self, int style, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleSetBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlStyleSetBackground(WxkWindow* self, int style, WxkColor back);
+	public static partial void StyledTextCtrlStyleSetBackground(WxkWindow* self, int style, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleSetBold")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8150,14 +8158,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlStyleSetCase(WxkWindow* self, int style, int caseVisible);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleSetSizeFractional")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlStyleSetSizeFractional(WxkWindow* self, int style, int sizeHundredthPoints);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleGetSizeFractional")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlStyleGetSizeFractional(WxkWindow* self, int style);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleSetWeight")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlStyleSetWeight(WxkWindow* self, int style, int weight);
@@ -8184,19 +8184,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetSelForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetSelForeground(WxkWindow* self, byte useSetting, WxkColor fore);
+	public static partial void StyledTextCtrlSetSelForeground(WxkWindow* self, byte foregroundUsed, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetSelBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetSelBackground(WxkWindow* self, byte useSetting, WxkColor back);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetHotspotActiveForeground")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetHotspotActiveForeground(WxkWindow* self, byte useSetting, WxkColor fore);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetHotspotActiveBackground")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetHotspotActiveBackground(WxkWindow* self, byte useSetting, WxkColor back);
+	public static partial void StyledTextCtrlSetSelBackground(WxkWindow* self, byte backgroundUsed, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_ToggleCaretSticky")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8256,7 +8248,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetMarginBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetMarginBackground(WxkWindow* self, int margin, WxkColor back);
+	public static partial void StyledTextCtrlSetMarginBackground(WxkWindow* self, int margin, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetMarginBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8264,11 +8256,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetFoldMarginColour")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetFoldMarginColour(WxkWindow* self, byte useSetting, WxkColor back);
+	public static partial void StyledTextCtrlSetFoldMarginColour(WxkWindow* self, byte backgroundUsed, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetFoldMarginHiColour")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetFoldMarginHiColour(WxkWindow* self, byte useSetting, WxkColor fore);
+	public static partial void StyledTextCtrlSetFoldMarginHiColour(WxkWindow* self, byte foregroundUsed, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarginSetText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8400,11 +8392,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_BraceHighlight")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlBraceHighlight(WxkWindow* self, int posA, int posB);
+	public static partial void StyledTextCtrlBraceHighlight(WxkWindow* self, int positionA, int positionB);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_BraceHighlightIndicator")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlBraceHighlightIndicator(WxkWindow* self, byte useSetting, int indicator);
+	public static partial void StyledTextCtrlBraceHighlightIndicator(WxkWindow* self, byte indicatorUsed, int indicator);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_BraceBadLight")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8412,7 +8404,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_BraceBadLightIndicator")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlBraceBadLightIndicator(WxkWindow* self, byte useSetting, int indicator);
+	public static partial void StyledTextCtrlBraceBadLightIndicator(WxkWindow* self, byte indicatorUsed, int indicator);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_BraceMatch")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8456,15 +8448,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerSetForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarkerSetForeground(WxkWindow* self, int markerNumber, WxkColor fore);
+	public static partial void StyledTextCtrlMarkerSetForeground(WxkWindow* self, int markerNumber, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerSetBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarkerSetBackground(WxkWindow* self, int markerNumber, WxkColor back);
+	public static partial void StyledTextCtrlMarkerSetBackground(WxkWindow* self, int markerNumber, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerSetBackgroundSelected")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarkerSetBackgroundSelected(WxkWindow* self, int markerNumber, WxkColor back);
+	public static partial void StyledTextCtrlMarkerSetBackgroundSelected(WxkWindow* self, int markerNumber, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerEnableHighlight")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8528,7 +8520,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorSetForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlIndicatorSetForeground(WxkWindow* self, int indicator, WxkColor fore);
+	public static partial void StyledTextCtrlIndicatorSetForeground(WxkWindow* self, int indicator, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorGetForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8552,7 +8544,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorSetHoverForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlIndicatorSetHoverForeground(WxkWindow* self, int indicator, WxkColor fore);
+	public static partial void StyledTextCtrlIndicatorSetHoverForeground(WxkWindow* self, int indicator, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorGetHoverForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8656,15 +8648,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CallTipSetBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlCallTipSetBackground(WxkWindow* self, WxkColor back);
+	public static partial void StyledTextCtrlCallTipSetBackground(WxkWindow* self, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CallTipSetForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlCallTipSetForeground(WxkWindow* self, WxkColor fore);
+	public static partial void StyledTextCtrlCallTipSetForeground(WxkWindow* self, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CallTipSetForegroundHighlight")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlCallTipSetForegroundHighlight(WxkWindow* self, WxkColor fore);
+	public static partial void StyledTextCtrlCallTipSetForegroundHighlight(WxkWindow* self, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CallTipUseStyle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9044,7 +9036,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_VisibleFromDocLine")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlVisibleFromDocLine(WxkWindow* self, int docLine);
+	public static partial int StyledTextCtrlVisibleFromDocLine(WxkWindow* self, int documentLine);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_DocLineFromVisible")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9128,7 +9120,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_WrapCount")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlWrapCount(WxkWindow* self, int docLine);
+	public static partial int StyledTextCtrlWrapCount(WxkWindow* self, int documentLine);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LinesJoin")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9788,7 +9780,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetAdditionalCaretForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetAdditionalCaretForeground(WxkWindow* self, WxkColor fore);
+	public static partial void StyledTextCtrlSetAdditionalCaretForeground(WxkWindow* self, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetUseHorizontalScrollBar")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -10020,7 +10012,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetCaretLineBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetCaretLineBackground(WxkWindow* self, WxkColor back);
+	public static partial void StyledTextCtrlSetCaretLineBackground(WxkWindow* self, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetCaretForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -10028,7 +10020,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetCaretForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetCaretForeground(WxkWindow* self, WxkColor fore);
+	public static partial void StyledTextCtrlSetCaretForeground(WxkWindow* self, WxkColor foreground);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetCaretWidth")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -10042,9 +10034,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkColor StyledTextCtrlGetHotspotActiveForeground(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetHotspotActiveForeground")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlSetHotspotActiveForeground(WxkWindow* self, byte foregroundUsed, WxkColor foreground);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetHotspotActiveBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkColor StyledTextCtrlGetHotspotActiveBackground(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetHotspotActiveBackground")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlSetHotspotActiveBackground(WxkWindow* self, byte backgroundUsed, WxkColor background);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetHotspotActiveUnderline")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -10590,17 +10590,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextEventGetY(WxkEvent* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetAlt")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte StyledTextEventGetAlt(WxkEvent* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetAnnotationsLinesAdded")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextEventGetAnnotationsLinesAdded(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetControl")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte StyledTextEventGetControl(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetDragFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -10661,10 +10653,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetPosition")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextEventGetPosition(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetShift")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte StyledTextEventGetShift(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetToken")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

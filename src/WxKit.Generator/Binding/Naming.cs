@@ -747,11 +747,11 @@ internal static class Naming {
 		return common.Count() >= 2 ? common.Key : null;
 	}
 
-	/// <summary>UPPER_CASE_WORDS to PascalCase, respelled.</summary>
-	public static string Words(string upper) {
+	/// <summary>UPPER_CASE_WORDS to PascalCase, respelled, with words of the caller's own, such as the styled text control's abbreviations, ahead of the rest.</summary>
+	public static string Words(string upper, IReadOnlyDictionary<string, string>? words = null) {
 		StringBuilder result = new();
 		foreach (string word in upper.Split('_', StringSplitOptions.RemoveEmptyEntries)) {
-			if (CompoundWords.TryGetValue(word, out string? compound) || StyledTextWords.Compounds.TryGetValue(word, out compound)) {
+			if (words?.TryGetValue(word, out string? compound) == true || CompoundWords.TryGetValue(word, out compound) || StyledTextWords.Compounds.TryGetValue(word, out compound)) {
 				result.Append(compound);
 				continue;
 			}
@@ -794,6 +794,22 @@ internal static class Naming {
 			index = acronymEnd;
 		}
 		return result.ToString();
+	}
+
+	/// <summary>A PascalCase or camelCase identifier with whole words respelled from the table given, as a class's tweak gives them, so Sel in SetSelAlpha becomes Selection, and sel in selStart.</summary>
+	public static string Respell(string identifier, IReadOnlyDictionary<string, string> words) {
+		if (words.Count == 0 || identifier.Length == 0) return identifier;
+		bool camel = char.IsLower(identifier[0]);
+		string pascal = camel ? char.ToUpperInvariant(identifier[0]) + identifier[1..] : identifier;
+		StringBuilder result = new();
+		int start = 0;
+		for (int index = 1; index <= pascal.Length; index++) {
+			if (index < pascal.Length && !char.IsUpper(pascal[index])) continue;
+			string word = pascal[start..index];
+			result.Append(words.GetValueOrDefault(word, word));
+			start = index;
+		}
+		return camel ? char.ToLowerInvariant(result[0]) + result.ToString(1, result.Length - 1) : result.ToString();
 	}
 
 	private static string Respell(string identifier) {

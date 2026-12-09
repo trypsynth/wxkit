@@ -4912,7 +4912,7 @@ static class WxKit.StyledText
     const int A68kExtInstruction = 8
     const int A68kIdentifier = 14
     const int A68kLabel = 12
-    const int A68kMacroArg = 11
+    const int A68kMacroArgument = 11
     const int A68kMacroDeclaration = 15
     const int A68kNumberBin = 3
     const int A68kNumberDec = 2
@@ -4934,21 +4934,6 @@ static class WxKit.StyledText
     const int AbaqusStarCommand = 10
     const int AbaqusString = 4
     const int AbaqusWord = 6
-    const int AblAnnotation = 13
-    const int AblBlock = 8
-    const int AblCharacter = 4
-    const int AblComment = 10
-    const int AblDefault = 0
-    const int AblEnd = 9
-    const int AblIdentifier = 7
-    const int AblLineComment = 12
-    const int AblNumber = 1
-    const int AblOperator = 6
-    const int AblPreprocessor = 5
-    const int AblString = 3
-    const int AblTaskMarker = 11
-    const int AblTypedAnnotation = 14
-    const int AblWord = 2
     const int AdaCharacter = 5
     const int AdaCharacterEol = 6
     const int AdaCommentLine = 10
@@ -4977,12 +4962,12 @@ static class WxKit.StyledText
     const int ApdlStarCommand = 10
     const int ApdlString = 4
     const int ApdlWord = 6
-    const int AsciiDocAttrib = 21
-    const int AsciiDocAttribVal = 22
+    const int AsciiDocAttribute = 21
+    const int AsciiDocAttributeValue = 22
     const int AsciiDocBlockQuote = 13
-    const int AsciiDocCodeBk = 15
+    const int AsciiDocCodeBlock = 15
     const int AsciiDocComment = 17
-    const int AsciiDocCommentBk = 18
+    const int AsciiDocCommentBlock = 18
     const int AsciiDocDefault = 0
     const int AsciiDocEm1 = 3
     const int AsciiDocEm2 = 4
@@ -4994,10 +4979,10 @@ static class WxKit.StyledText
     const int AsciiDocHeader6 = 10
     const int AsciiDocLink = 14
     const int AsciiDocLiteral = 19
-    const int AsciiDocLiteralBk = 20
+    const int AsciiDocLiteralBlock = 20
     const int AsciiDocMacro = 23
     const int AsciiDocOlistItem = 12
-    const int AsciiDocPassBk = 16
+    const int AsciiDocPassBlock = 16
     const int AsciiDocStrong1 = 1
     const int AsciiDocStrong2 = 2
     const int AsciiDocUlistItem = 11
@@ -5029,18 +5014,18 @@ static class WxKit.StyledText
     const int Asn1Scalar = 5
     const int Asn1String = 3
     const int Asn1Type = 9
-    const int AsyCharacter = 6
-    const int AsyComment = 1
-    const int AsyCommentLine = 2
-    const int AsyCommentLineDoc = 10
-    const int AsyDefault = 0
-    const int AsyIdentifier = 8
-    const int AsyNumber = 3
-    const int AsyOperator = 7
-    const int AsyString = 5
-    const int AsyStringEol = 9
-    const int AsyWord = 4
-    const int AsyWord2 = 11
+    const int AsymptoteCharacter = 6
+    const int AsymptoteComment = 1
+    const int AsymptoteCommentLine = 2
+    const int AsymptoteCommentLineDoc = 10
+    const int AsymptoteDefault = 0
+    const int AsymptoteIdentifier = 8
+    const int AsymptoteNumber = 3
+    const int AsymptoteOperator = 7
+    const int AsymptoteString = 5
+    const int AsymptoteStringEol = 9
+    const int AsymptoteWord = 4
+    const int AsymptoteWord2 = 11
     const int Au3ComObj = 14
     const int Au3Comment = 1
     const int Au3CommentBlock = 2
@@ -5086,35 +5071,12 @@ static class WxKit.StyledText
     const int AvsPlugin = 11
     const int AvsString = 7
     const int AvsTripleString = 8
-    const int AvsUserDfn = 14
-    const int BAsm = 14
-    const int BBinNumber = 18
-    const int BComment = 1
-    const int BCommentBlock = 19
-    const int BConstant = 13
-    const int BDate = 8
-    const int BDefault = 0
-    const int BDocBlock = 21
-    const int BDocKeyword = 22
-    const int BDocLine = 20
-    const int BError = 16
-    const int BHexNumber = 17
-    const int BIdentifier = 7
-    const int BKeyword = 3
-    const int BKeyword2 = 10
-    const int BKeyword3 = 11
-    const int BKeyword4 = 12
-    const int BLabel = 15
-    const int BNumber = 2
-    const int BOperator = 6
-    const int BPreprocessor = 5
-    const int BString = 4
-    const int BStringEol = 9
+    const int AvsUserDefinedFunction = 14
     const int BaanComment = 1
     const int BaanCommentDoc = 2
     const int BaanDefault = 0
-    const int BaanDefinedef = 24
-    const int BaanDomdef = 21
+    const int BaanDefineDefinition = 24
+    const int BaanDomainDefinition = 21
     const int BaanFuncDef = 22
     const int BaanFunction = 20
     const int BaanIdentifier = 8
@@ -5135,15 +5097,52 @@ static class WxKit.StyledText
     const int BaanWord7 = 15
     const int BaanWord8 = 16
     const int BaanWord9 = 17
-    const int BatAfterLabel = 8
-    const int BatCommand = 5
-    const int BatComment = 1
-    const int BatDefault = 0
-    const int BatHide = 4
-    const int BatIdentifier = 6
-    const int BatLabel = 3
-    const int BatOperator = 7
-    const int BatWord = 2
+    const int BashBackticks = 11
+    const int BashCharacter = 6
+    const int BashCommentLine = 2
+    const int BashDefault = 0
+    const int BashError = 1
+    const int BashHereDelimiter = 12
+    const int BashHereQ = 13
+    const int BashIdentifier = 8
+    const int BashNumber = 3
+    const int BashOperator = 7
+    const int BashParameter = 10
+    const int BashScalar = 9
+    const int BashString = 5
+    const int BashWord = 4
+    const int BasicAsm = 14
+    const int BasicBinNumber = 18
+    const int BasicComment = 1
+    const int BasicCommentBlock = 19
+    const int BasicConstant = 13
+    const int BasicDate = 8
+    const int BasicDefault = 0
+    const int BasicDocBlock = 21
+    const int BasicDocKeyword = 22
+    const int BasicDocLine = 20
+    const int BasicError = 16
+    const int BasicHexNumber = 17
+    const int BasicIdentifier = 7
+    const int BasicKeyword = 3
+    const int BasicKeyword2 = 10
+    const int BasicKeyword3 = 11
+    const int BasicKeyword4 = 12
+    const int BasicLabel = 15
+    const int BasicNumber = 2
+    const int BasicOperator = 6
+    const int BasicPreprocessor = 5
+    const int BasicString = 4
+    const int BasicStringEol = 9
+    const int BatchAfterLabel = 8
+    const int BatchCommand = 5
+    const int BatchComment = 1
+    const int BatchDefault = 0
+    const int BatchHide = 4
+    const int BatchIdentifier = 6
+    const int BatchLabel = 3
+    const int BatchOperator = 7
+    const int BatchWord = 2
     const int BibTexComment = 6
     const int BibTexDefault = 0
     const int BibTexEntry = 1
@@ -5151,18 +5150,6 @@ static class WxKit.StyledText
     const int BibTexParameter = 4
     const int BibTexUnknownEntry = 2
     const int BibTexValue = 5
-    const int CCharacter = 7
-    const int CComment = 1
-    const int CCommentDoc = 3
-    const int CCommentDocKeyword = 17
-    const int CCommentDocKeywordError = 18
-    const int CCommentLine = 2
-    const int CCommentLineDoc = 15
-    const int CDefault = 0
-    const int CEscapeSequence = 27
-    const int CGlobalClass = 19
-    const int CHashQuotedString = 22
-    const int CIdentifier = 11
     const int CMakeCommands = 5
     const int CMakeComment = 1
     const int CMakeDefault = 0
@@ -5171,29 +5158,13 @@ static class WxKit.StyledText
     const int CMakeMacroDef = 12
     const int CMakeNumber = 14
     const int CMakeParameters = 6
-    const int CMakeStringDq = 2
-    const int CMakeStringLq = 3
-    const int CMakeStringRq = 4
-    const int CMakeStringVar = 13
+    const int CMakeStringDoubleQuoted = 2
+    const int CMakeStringLeftQuoted = 3
+    const int CMakeStringRightQuoted = 4
+    const int CMakeStringVariable = 13
     const int CMakeUserDefined = 8
     const int CMakeVariable = 7
     const int CMakeWhileDef = 9
-    const int CNumber = 4
-    const int COperator = 10
-    const int CPreprocessor = 9
-    const int CPreprocessorComment = 23
-    const int CPreprocessorCommentDoc = 24
-    const int CRegex = 14
-    const int CString = 6
-    const int CStringEol = 12
-    const int CStringRaw = 20
-    const int CTaskMarker = 26
-    const int CTripleVerbatim = 21
-    const int CUserLiteral = 25
-    const int CUuid = 8
-    const int CVerbatim = 13
-    const int CWord = 5
-    const int CWord2 = 16
     const int CamlChar = 9
     const int CamlComment = 12
     const int CamlComment1 = 13
@@ -5204,7 +5175,7 @@ static class WxKit.StyledText
     const int CamlKeyword = 3
     const int CamlKeyword2 = 4
     const int CamlKeyword3 = 5
-    const int CamlLineNum = 6
+    const int CamlLineNumber = 6
     const int CamlNumber = 8
     const int CamlOperator = 7
     const int CamlString = 11
@@ -5288,12 +5259,40 @@ static class WxKit.StyledText
     const int ConfParameter = 5
     const int ConfString = 6
     const int CpUtf8 = 65001
+    const int CppCharacter = 7
+    const int CppComment = 1
+    const int CppCommentDoc = 3
+    const int CppCommentDocKeyword = 17
+    const int CppCommentDocKeywordError = 18
+    const int CppCommentLine = 2
+    const int CppCommentLineDoc = 15
+    const int CppDefault = 0
+    const int CppEscapeSequence = 27
+    const int CppGlobalClass = 19
+    const int CppHashQuotedString = 22
+    const int CppIdentifier = 11
+    const int CppNumber = 4
+    const int CppOperator = 10
+    const int CppPreprocessor = 9
+    const int CppPreprocessorComment = 23
+    const int CppPreprocessorCommentDoc = 24
+    const int CppRegex = 14
+    const int CppString = 6
+    const int CppStringEol = 12
+    const int CppStringRaw = 20
+    const int CppTaskMarker = 26
+    const int CppTripleVerbatim = 21
+    const int CppUserLiteral = 25
+    const int CppUuid = 8
+    const int CppVerbatim = 13
+    const int CppWord = 5
+    const int CppWord2 = 16
     const int CsoundArateVariable = 11
     const int CsoundComment = 1
     const int CsoundCommentBlock = 9
     const int CsoundDefault = 0
     const int CsoundGlobalVariable = 14
-    const int CsoundHeaderStmt = 7
+    const int CsoundHeaderStatement = 7
     const int CsoundIdentifier = 5
     const int CsoundInstr = 4
     const int CsoundIrateVariable = 13
@@ -5301,7 +5300,7 @@ static class WxKit.StyledText
     const int CsoundNumber = 2
     const int CsoundOpcode = 6
     const int CsoundOperator = 3
-    const int CsoundParam = 10
+    const int CsoundParameter = 10
     const int CsoundStringEol = 15
     const int CsoundUserKeyword = 8
     const int CssAttribute = 16
@@ -5360,40 +5359,40 @@ static class WxKit.StyledText
     const int DartIdentifier = 14
     const int DartIdentifierString = 15
     const int DartKey = 21
-    const int DartKwPrimary = 23
-    const int DartKwSecondary = 24
-    const int DartKwTertiary = 25
-    const int DartKwType = 26
+    const int DartKeywordPrimary = 23
+    const int DartKeywordSecondary = 24
+    const int DartKeywordTertiary = 25
+    const int DartKeywordType = 26
     const int DartMetadata = 22
     const int DartNumber = 20
     const int DartOperator = 16
     const int DartOperatorString = 17
-    const int DartRawStringDq = 10
-    const int DartRawStringSq = 9
-    const int DartStringDq = 6
+    const int DartRawStringDoubleQuoted = 10
+    const int DartRawStringSingleQuoted = 9
+    const int DartStringDoubleQuoted = 6
     const int DartStringEol = 27
-    const int DartStringSq = 5
+    const int DartStringSingleQuoted = 5
     const int DartSymbolIdentifier = 18
     const int DartSymbolOperator = 19
-    const int DartTripleRawStringDq = 12
-    const int DartTripleRawStringSq = 11
-    const int DartTripleStringDq = 8
-    const int DartTripleStringSq = 7
-    const int DfCommentLine = 4
-    const int DfDefault = 0
-    const int DfHexNumber = 8
-    const int DfIcode = 14
-    const int DfIdentifier = 1
-    const int DfImage = 3
-    const int DfMetaTag = 2
-    const int DfNumber = 7
-    const int DfOperator = 13
-    const int DfPreprocessor = 5
-    const int DfPreprocessor2 = 6
-    const int DfScopeWord = 12
-    const int DfString = 10
-    const int DfStringEol = 11
-    const int DfWord = 9
+    const int DartTripleRawStringDoubleQuoted = 12
+    const int DartTripleRawStringSingleQuoted = 11
+    const int DartTripleStringDoubleQuoted = 8
+    const int DartTripleStringSingleQuoted = 7
+    const int DataFlexCommentLine = 4
+    const int DataFlexDefault = 0
+    const int DataFlexHexNumber = 8
+    const int DataFlexIcode = 14
+    const int DataFlexIdentifier = 1
+    const int DataFlexImage = 3
+    const int DataFlexMetaTag = 2
+    const int DataFlexNumber = 7
+    const int DataFlexOperator = 13
+    const int DataFlexPreprocessor = 5
+    const int DataFlexPreprocessor2 = 6
+    const int DataFlexScopeWord = 12
+    const int DataFlexString = 10
+    const int DataFlexStringEol = 11
+    const int DataFlexWord = 9
     const int DiffAdded = 6
     const int DiffChanged = 7
     const int DiffCommand = 2
@@ -5455,16 +5454,15 @@ static class WxKit.StyledText
     const int EclWord3 = 20
     const int EclWord4 = 21
     const int EclWord5 = 22
-    const int EdiBadSegment = 8
-    const int EdiDefault = 0
-    const int EdiSegmentEnd = 2
-    const int EdiSegmentStart = 1
-    const int EdiSepComposite = 4
-    const int EdiSepElement = 3
-    const int EdiSepRelease = 5
-    const int EdiUna = 6
-    const int EdiUnh = 7
-    const int EffQualityMask = 15
+    const int EdifactBadSegment = 8
+    const int EdifactDefault = 0
+    const int EdifactSegmentEnd = 2
+    const int EdifactSegmentStart = 1
+    const int EdifactSepComposite = 4
+    const int EdifactSepElement = 3
+    const int EdifactSepRelease = 5
+    const int EdifactUna = 6
+    const int EdifactUnh = 7
     const int EiffelCharacter = 5
     const int EiffelCommentLine = 1
     const int EiffelDefault = 0
@@ -5494,55 +5492,55 @@ static class WxKit.StyledText
     const int ErlangNodeNameQuoted = 21
     const int ErlangNumber = 3
     const int ErlangOperator = 6
-    const int ErlangPreproc = 12
+    const int ErlangPreprocessor = 12
     const int ErlangRecord = 11
     const int ErlangRecordQuoted = 20
     const int ErlangString = 5
     const int ErlangUnknown = 31
     const int ErlangVariable = 2
-    const int ErrAbsf = 18
-    const int ErrBash = 26
-    const int ErrBorland = 5
-    const int ErrCmd = 4
-    const int ErrCtag = 9
-    const int ErrDefault = 0
-    const int ErrDiffAddition = 11
-    const int ErrDiffChanged = 10
-    const int ErrDiffDeletion = 12
-    const int ErrDiffMessage = 13
-    const int ErrElf = 15
-    const int ErrEsBlack = 40
-    const int ErrEsBlue = 44
-    const int ErrEsBrightBlue = 52
-    const int ErrEsBrightCyan = 54
-    const int ErrEsBrightGreen = 50
-    const int ErrEsBrightMagenta = 53
-    const int ErrEsBrightRed = 49
-    const int ErrEsBrown = 43
-    const int ErrEsCyan = 46
-    const int ErrEsDarkGray = 48
-    const int ErrEsGray = 47
-    const int ErrEsGreen = 42
-    const int ErrEsMagenta = 45
-    const int ErrEsRed = 41
-    const int ErrEsWhite = 55
-    const int ErrEsYellow = 51
-    const int ErrEscapeSequence = 23
-    const int ErrEscapeSequenceUnknown = 24
-    const int ErrGcc = 2
-    const int ErrGccExcerpt = 25
-    const int ErrGccIncludedFrom = 22
-    const int ErrIfc = 16
-    const int ErrIfort = 17
-    const int ErrJavaStack = 20
-    const int ErrLua = 8
-    const int ErrMs = 3
-    const int ErrNet = 7
-    const int ErrPerl = 6
-    const int ErrPhp = 14
-    const int ErrPython = 1
-    const int ErrTidy = 19
-    const int ErrValue = 21
+    const int ErrorListAbsf = 18
+    const int ErrorListBash = 26
+    const int ErrorListBorland = 5
+    const int ErrorListCommand = 4
+    const int ErrorListCtag = 9
+    const int ErrorListDefault = 0
+    const int ErrorListDiffAddition = 11
+    const int ErrorListDiffChanged = 10
+    const int ErrorListDiffDeletion = 12
+    const int ErrorListDiffMessage = 13
+    const int ErrorListElf = 15
+    const int ErrorListEscapeSequence = 23
+    const int ErrorListEscapeSequenceBlack = 40
+    const int ErrorListEscapeSequenceBlue = 44
+    const int ErrorListEscapeSequenceBrightBlue = 52
+    const int ErrorListEscapeSequenceBrightCyan = 54
+    const int ErrorListEscapeSequenceBrightGreen = 50
+    const int ErrorListEscapeSequenceBrightMagenta = 53
+    const int ErrorListEscapeSequenceBrightRed = 49
+    const int ErrorListEscapeSequenceBrown = 43
+    const int ErrorListEscapeSequenceCyan = 46
+    const int ErrorListEscapeSequenceDarkGray = 48
+    const int ErrorListEscapeSequenceGray = 47
+    const int ErrorListEscapeSequenceGreen = 42
+    const int ErrorListEscapeSequenceMagenta = 45
+    const int ErrorListEscapeSequenceRed = 41
+    const int ErrorListEscapeSequenceUnknown = 24
+    const int ErrorListEscapeSequenceWhite = 55
+    const int ErrorListEscapeSequenceYellow = 51
+    const int ErrorListGcc = 2
+    const int ErrorListGccExcerpt = 25
+    const int ErrorListGccIncludedFrom = 22
+    const int ErrorListIfc = 16
+    const int ErrorListIfort = 17
+    const int ErrorListJavaStack = 20
+    const int ErrorListLua = 8
+    const int ErrorListMs = 3
+    const int ErrorListNet = 7
+    const int ErrorListPerl = 6
+    const int ErrorListPhp = 14
+    const int ErrorListPython = 1
+    const int ErrorListTidy = 19
+    const int ErrorListValue = 21
     const int EscapeSequenceBlackBlack = 10
     const int EscapeSequenceBlackBlue = 55
     const int EscapeSequenceBlackCyan = 73
@@ -5719,15 +5717,6 @@ static class WxKit.StyledText
     const int EscriptWord = 5
     const int EscriptWord2 = 10
     const int EscriptWord3 = 11
-    const int FComment = 1
-    const int FContinuation = 14
-    const int FDefault = 0
-    const int FIdentifier = 7
-    const int FLabel = 13
-    const int FNumber = 2
-    const int FOperator = 6
-    const int FOperator2 = 12
-    const int FPreprocessor = 11
     const int FSharpAttribute = 18
     const int FSharpCharacter = 14
     const int FSharpComment = 8
@@ -5740,7 +5729,7 @@ static class WxKit.StyledText
     const int FSharpKeyword3 = 3
     const int FSharpKeyword4 = 4
     const int FSharpKeyword5 = 5
-    const int FSharpLineNum = 11
+    const int FSharpLineNumber = 11
     const int FSharpNumber = 13
     const int FSharpOperator = 12
     const int FSharpPreprocessor = 10
@@ -5748,17 +5737,42 @@ static class WxKit.StyledText
     const int FSharpQuotation = 17
     const int FSharpString = 15
     const int FSharpVerbatim = 16
-    const int FString1 = 3
-    const int FString2 = 4
-    const int FStringEol = 5
-    const int FWord = 8
-    const int FWord2 = 9
-    const int FWord3 = 10
+    const int FlagshipComment = 1
+    const int FlagshipCommentDoc = 3
+    const int FlagshipCommentDocC = 22
+    const int FlagshipCommentDocKeyword = 5
+    const int FlagshipCommentDocKeywordError = 6
+    const int FlagshipCommentLine = 2
+    const int FlagshipCommentLineDoc = 4
+    const int FlagshipCommentLineDocC = 23
+    const int FlagshipConstant = 18
+    const int FlagshipDate = 16
+    const int FlagshipDefault = 0
+    const int FlagshipDefaultC = 21
+    const int FlagshipDisabledCode = 20
+    const int FlagshipIdentifier = 15
+    const int FlagshipIdentifierC = 30
+    const int FlagshipKeyword = 7
+    const int FlagshipKeyword2 = 8
+    const int FlagshipKeyword2C = 25
+    const int FlagshipKeyword3 = 9
+    const int FlagshipKeyword4 = 10
+    const int FlagshipKeywordC = 24
+    const int FlagshipNumber = 11
+    const int FlagshipNumberC = 26
+    const int FlagshipOperator = 14
+    const int FlagshipOperatorC = 29
+    const int FlagshipPreprocessor = 13
+    const int FlagshipPreprocessorC = 28
+    const int FlagshipString = 12
+    const int FlagshipStringC = 27
+    const int FlagshipStringEol = 17
+    const int FlagshipStringEolC = 31
+    const int FlagshipWordOperator = 19
     const int FoldLevelBase = 1024
     const int FoldLevelHeaderFlag = 8192
     const int FoldLevelNumberMask = 4095
     const int FoldLevelWhiteFlag = 4096
-    const int FontSizeMultiplier = 100
     const int ForthComment = 1
     const int ForthCommentMl = 2
     const int ForthControl = 4
@@ -5771,38 +5785,38 @@ static class WxKit.StyledText
     const int ForthPreWord1 = 7
     const int ForthPreWord2 = 8
     const int ForthString = 10
-    const int FsComment = 1
-    const int FsCommentDoc = 3
-    const int FsCommentDocC = 22
-    const int FsCommentDocKeyword = 5
-    const int FsCommentDocKeywordError = 6
-    const int FsCommentLine = 2
-    const int FsCommentLineDoc = 4
-    const int FsCommentLineDocC = 23
-    const int FsConstant = 18
-    const int FsDate = 16
-    const int FsDefault = 0
-    const int FsDefaultC = 21
-    const int FsDisabledCode = 20
-    const int FsIdentifier = 15
-    const int FsIdentifierC = 30
-    const int FsKeyword = 7
-    const int FsKeyword2 = 8
-    const int FsKeyword2C = 25
-    const int FsKeyword3 = 9
-    const int FsKeyword4 = 10
-    const int FsKeywordC = 24
-    const int FsNumber = 11
-    const int FsNumberC = 26
-    const int FsOperator = 14
-    const int FsOperatorC = 29
-    const int FsPreprocessor = 13
-    const int FsPreprocessorC = 28
-    const int FsString = 12
-    const int FsStringC = 27
-    const int FsStringEol = 17
-    const int FsStringEolC = 31
-    const int FsWordOperator = 19
+    const int FortranComment = 1
+    const int FortranContinuation = 14
+    const int FortranDefault = 0
+    const int FortranIdentifier = 7
+    const int FortranLabel = 13
+    const int FortranNumber = 2
+    const int FortranOperator = 6
+    const int FortranOperator2 = 12
+    const int FortranPreprocessor = 11
+    const int FortranString1 = 3
+    const int FortranString2 = 4
+    const int FortranStringEol = 5
+    const int FortranWord = 8
+    const int FortranWord2 = 9
+    const int FortranWord3 = 10
+    const int GDScriptAnnotation = 15
+    const int GDScriptCharacter = 4
+    const int GDScriptClassName = 8
+    const int GDScriptCommentBlock = 12
+    const int GDScriptCommentLine = 1
+    const int GDScriptDefault = 0
+    const int GDScriptFunctionName = 9
+    const int GDScriptIdentifier = 11
+    const int GDScriptNodePath = 16
+    const int GDScriptNumber = 2
+    const int GDScriptOperator = 10
+    const int GDScriptString = 3
+    const int GDScriptStringEol = 13
+    const int GDScriptTriple = 6
+    const int GDScriptTripleDouble = 7
+    const int GDScriptWord = 5
+    const int GDScriptWord2 = 14
     const int GapChar = 7
     const int GapComment = 9
     const int GapDefault = 0
@@ -5815,104 +5829,39 @@ static class WxKit.StyledText
     const int GapOperator = 8
     const int GapString = 6
     const int GapStringEol = 11
-    const int GcAttribute = 5
-    const int GcCommand = 7
-    const int GcCommentBlock = 2
-    const int GcCommentLine = 1
-    const int GcControl = 6
-    const int GcDefault = 0
-    const int GcEvent = 4
-    const int GcGlobal = 3
-    const int GcOperator = 9
-    const int GcString = 8
-    const int GdAnnotation = 15
-    const int GdCharacter = 4
-    const int GdClassName = 8
-    const int GdCommentBlock = 12
-    const int GdCommentLine = 1
-    const int GdDefault = 0
-    const int GdFuncName = 9
-    const int GdIdentifier = 11
-    const int GdNodePath = 16
-    const int GdNumber = 2
-    const int GdOperator = 10
-    const int GdString = 3
-    const int GdStringEol = 13
-    const int GdTriple = 6
-    const int GdTripleDouble = 7
-    const int GdWord = 5
-    const int GdWord2 = 14
-    const int HAsp = 15
-    const int HAspat = 16
-    const int HAttribute = 3
-    const int HAttributeUnknown = 4
-    const int HCdata = 17
-    const int HComment = 9
-    const int HDefault = 0
-    const int HDoubleString = 6
-    const int HEntity = 10
-    const int HNumber = 5
-    const int HOther = 8
-    const int HQuestion = 18
-    const int HScript = 14
-    const int HSgml1stParam = 23
-    const int HSgml1stParamComment = 30
-    const int HSgmlBlockDefault = 31
-    const int HSgmlCommand = 22
-    const int HSgmlComment = 29
-    const int HSgmlDefault = 21
-    const int HSgmlDoubleString = 24
-    const int HSgmlEntity = 28
-    const int HSgmlError = 26
-    const int HSgmlSimpleString = 25
-    const int HSgmlSpecial = 27
-    const int HSingleString = 7
-    const int HTag = 1
-    const int HTagEnd = 11
-    const int HTagUnknown = 2
-    const int HValue = 19
-    const int HXccomment = 20
-    const int HXmlEnd = 13
-    const int HXmlStart = 12
-    const int HaCapital = 8
-    const int HaCharacter = 5
-    const int HaClass = 6
-    const int HaCommentBlock = 14
-    const int HaCommentBlock2 = 15
-    const int HaCommentBlock3 = 16
-    const int HaCommentLine = 13
-    const int HaData = 9
-    const int HaDefault = 0
-    const int HaIdentifier = 1
-    const int HaImport = 10
-    const int HaInstance = 12
-    const int HaKeyword = 2
-    const int HaLiterateCodeDelim = 22
-    const int HaLiterateComment = 21
-    const int HaModule = 7
-    const int HaNumber = 3
-    const int HaOperator = 11
-    const int HaPragma = 17
-    const int HaPreprocessor = 18
-    const int HaReservedOperator = 20
-    const int HaString = 4
-    const int HaStringEol = 19
-    const int HbCommentLine = 72
-    const int HbDefault = 71
-    const int HbIdentifier = 76
-    const int HbNumber = 73
-    const int HbStart = 70
-    const int HbString = 75
-    const int HbStringEol = 77
-    const int HbWord = 74
-    const int HbaCommentLine = 82
-    const int HbaDefault = 81
-    const int HbaIdentifier = 86
-    const int HbaNumber = 83
-    const int HbaStart = 80
-    const int HbaString = 85
-    const int HbaStringEol = 87
-    const int HbaWord = 84
+    const int Gui4CliAttribute = 5
+    const int Gui4CliCommand = 7
+    const int Gui4CliCommentBlock = 2
+    const int Gui4CliCommentLine = 1
+    const int Gui4CliControl = 6
+    const int Gui4CliDefault = 0
+    const int Gui4CliEvent = 4
+    const int Gui4CliGlobal = 3
+    const int Gui4CliOperator = 9
+    const int Gui4CliString = 8
+    const int HaskellCapital = 8
+    const int HaskellCharacter = 5
+    const int HaskellClass = 6
+    const int HaskellCommentBlock = 14
+    const int HaskellCommentBlock2 = 15
+    const int HaskellCommentBlock3 = 16
+    const int HaskellCommentLine = 13
+    const int HaskellData = 9
+    const int HaskellDefault = 0
+    const int HaskellIdentifier = 1
+    const int HaskellImport = 10
+    const int HaskellInstance = 12
+    const int HaskellKeyword = 2
+    const int HaskellLiterateCodeDelimiter = 22
+    const int HaskellLiterateComment = 21
+    const int HaskellModule = 7
+    const int HaskellNumber = 3
+    const int HaskellOperator = 11
+    const int HaskellPragma = 17
+    const int HaskellPreprocessor = 18
+    const int HaskellReservedOperator = 20
+    const int HaskellString = 4
+    const int HaskellStringEol = 19
     const int HexAddressFieldUnknown = 10
     const int HexByteCount = 4
     const int HexByteCountWrong = 5
@@ -5932,34 +5881,6 @@ static class WxKit.StyledText
     const int HexRecType = 2
     const int HexRecTypeUnknown = 3
     const int HexStartAddress = 9
-    const int HjComment = 42
-    const int HjCommentDoc = 44
-    const int HjCommentLine = 43
-    const int HjDefault = 41
-    const int HjDoubleString = 48
-    const int HjKeyword = 47
-    const int HjNumber = 45
-    const int HjRegex = 52
-    const int HjSingleString = 49
-    const int HjStart = 40
-    const int HjStringEol = 51
-    const int HjSymbols = 50
-    const int HjTemplateLiteral = 53
-    const int HjWord = 46
-    const int HjaComment = 57
-    const int HjaCommentDoc = 59
-    const int HjaCommentLine = 58
-    const int HjaDefault = 56
-    const int HjaDoubleString = 63
-    const int HjaKeyword = 62
-    const int HjaNumber = 60
-    const int HjaRegex = 67
-    const int HjaSingleString = 64
-    const int HjaStart = 55
-    const int HjaStringEol = 66
-    const int HjaSymbols = 65
-    const int HjaTemplateLiteral = 68
-    const int HjaWord = 61
     const int HollywoodComment = 1
     const int HollywoodCommentBlock = 2
     const int HollywoodConstant = 13
@@ -5975,62 +5896,138 @@ static class WxKit.StyledText
     const int HollywoodStdApi = 5
     const int HollywoodString = 8
     const int HollywoodStringBlock = 9
-    const int HpCharacter = 95
-    const int HpClassName = 99
-    const int HpCommentLine = 92
-    const int HpDefName = 100
-    const int HpDefault = 91
-    const int HpIdentifier = 102
-    const int HpNumber = 93
-    const int HpOperator = 101
-    const int HpStart = 90
-    const int HpString = 94
-    const int HpTriple = 97
-    const int HpTripleDouble = 98
-    const int HpWord = 96
-    const int HpaCharacter = 110
-    const int HpaClassName = 114
-    const int HpaCommentLine = 107
-    const int HpaDefName = 115
-    const int HpaDefault = 106
-    const int HpaIdentifier = 117
-    const int HpaNumber = 108
-    const int HpaOperator = 116
-    const int HpaStart = 105
-    const int HpaString = 109
-    const int HpaTriple = 112
-    const int HpaTripleDouble = 113
-    const int HpaWord = 111
-    const int HphpComment = 124
-    const int HphpCommentLine = 125
-    const int HphpComplexVariable = 104
-    const int HphpDefault = 118
-    const int HphpHString = 119
-    const int HphpHStringVariable = 126
-    const int HphpNumber = 122
-    const int HphpOperator = 127
-    const int HphpSimpleString = 120
-    const int HphpVariable = 123
-    const int HphpWord = 121
+    const int HtmlAsp = 15
+    const int HtmlAspJavaScriptComment = 57
+    const int HtmlAspJavaScriptCommentDoc = 59
+    const int HtmlAspJavaScriptCommentLine = 58
+    const int HtmlAspJavaScriptDefault = 56
+    const int HtmlAspJavaScriptDoubleString = 63
+    const int HtmlAspJavaScriptKeyword = 62
+    const int HtmlAspJavaScriptNumber = 60
+    const int HtmlAspJavaScriptRegex = 67
+    const int HtmlAspJavaScriptSingleString = 64
+    const int HtmlAspJavaScriptStart = 55
+    const int HtmlAspJavaScriptStringEol = 66
+    const int HtmlAspJavaScriptSymbols = 65
+    const int HtmlAspJavaScriptTemplateLiteral = 68
+    const int HtmlAspJavaScriptWord = 61
+    const int HtmlAspPythonCharacter = 110
+    const int HtmlAspPythonClassName = 114
+    const int HtmlAspPythonCommentLine = 107
+    const int HtmlAspPythonDefName = 115
+    const int HtmlAspPythonDefault = 106
+    const int HtmlAspPythonIdentifier = 117
+    const int HtmlAspPythonNumber = 108
+    const int HtmlAspPythonOperator = 116
+    const int HtmlAspPythonStart = 105
+    const int HtmlAspPythonString = 109
+    const int HtmlAspPythonTriple = 112
+    const int HtmlAspPythonTripleDouble = 113
+    const int HtmlAspPythonWord = 111
+    const int HtmlAspVBScriptCommentLine = 82
+    const int HtmlAspVBScriptDefault = 81
+    const int HtmlAspVBScriptIdentifier = 86
+    const int HtmlAspVBScriptNumber = 83
+    const int HtmlAspVBScriptStart = 80
+    const int HtmlAspVBScriptString = 85
+    const int HtmlAspVBScriptStringEol = 87
+    const int HtmlAspVBScriptWord = 84
+    const int HtmlAspat = 16
+    const int HtmlAttribute = 3
+    const int HtmlAttributeUnknown = 4
+    const int HtmlCdata = 17
+    const int HtmlComment = 9
+    const int HtmlDefault = 0
+    const int HtmlDoubleString = 6
+    const int HtmlEntity = 10
+    const int HtmlJavaScriptComment = 42
+    const int HtmlJavaScriptCommentDoc = 44
+    const int HtmlJavaScriptCommentLine = 43
+    const int HtmlJavaScriptDefault = 41
+    const int HtmlJavaScriptDoubleString = 48
+    const int HtmlJavaScriptKeyword = 47
+    const int HtmlJavaScriptNumber = 45
+    const int HtmlJavaScriptRegex = 52
+    const int HtmlJavaScriptSingleString = 49
+    const int HtmlJavaScriptStart = 40
+    const int HtmlJavaScriptStringEol = 51
+    const int HtmlJavaScriptSymbols = 50
+    const int HtmlJavaScriptTemplateLiteral = 53
+    const int HtmlJavaScriptWord = 46
+    const int HtmlNumber = 5
+    const int HtmlOther = 8
+    const int HtmlPhpComment = 124
+    const int HtmlPhpCommentLine = 125
+    const int HtmlPhpComplexVariable = 104
+    const int HtmlPhpDefault = 118
+    const int HtmlPhpHString = 119
+    const int HtmlPhpHStringVariable = 126
+    const int HtmlPhpNumber = 122
+    const int HtmlPhpOperator = 127
+    const int HtmlPhpSimpleString = 120
+    const int HtmlPhpVariable = 123
+    const int HtmlPhpWord = 121
+    const int HtmlPythonCharacter = 95
+    const int HtmlPythonClassName = 99
+    const int HtmlPythonCommentLine = 92
+    const int HtmlPythonDefName = 100
+    const int HtmlPythonDefault = 91
+    const int HtmlPythonIdentifier = 102
+    const int HtmlPythonNumber = 93
+    const int HtmlPythonOperator = 101
+    const int HtmlPythonStart = 90
+    const int HtmlPythonString = 94
+    const int HtmlPythonTriple = 97
+    const int HtmlPythonTripleDouble = 98
+    const int HtmlPythonWord = 96
+    const int HtmlQuestion = 18
+    const int HtmlScript = 14
+    const int HtmlSgmlBlockDefault = 31
+    const int HtmlSgmlCommand = 22
+    const int HtmlSgmlComment = 29
+    const int HtmlSgmlDefault = 21
+    const int HtmlSgmlDoubleString = 24
+    const int HtmlSgmlEntity = 28
+    const int HtmlSgmlError = 26
+    const int HtmlSgmlFirstParameter = 23
+    const int HtmlSgmlFirstParameterComment = 30
+    const int HtmlSgmlSimpleString = 25
+    const int HtmlSgmlSpecial = 27
+    const int HtmlSingleString = 7
+    const int HtmlTag = 1
+    const int HtmlTagEnd = 11
+    const int HtmlTagUnknown = 2
+    const int HtmlVBScriptCommentLine = 72
+    const int HtmlVBScriptDefault = 71
+    const int HtmlVBScriptIdentifier = 76
+    const int HtmlVBScriptNumber = 73
+    const int HtmlVBScriptStart = 70
+    const int HtmlVBScriptString = 75
+    const int HtmlVBScriptStringEol = 77
+    const int HtmlVBScriptWord = 74
+    const int HtmlValue = 19
+    const int HtmlXccomment = 20
+    const int HtmlXmlEnd = 13
+    const int HtmlXmlStart = 12
     const int IndicatorContainer = 8
     const int IndicatorIme = 32
     const int IndicatorImeMax = 35
     const int IndicatorMax = 35
     const int IndicatorValueBit = 16777216
     const int IndicatorValueMask = 16777215
-    const int InnoComment = 1
-    const int InnoCommentPascal = 7
-    const int InnoDefault = 0
-    const int InnoIdentifier = 12
-    const int InnoInlineExpansion = 6
-    const int InnoKeyword = 2
-    const int InnoKeywordPascal = 8
-    const int InnoKeywordUser = 9
-    const int InnoParameter = 3
-    const int InnoPreproc = 5
-    const int InnoSection = 4
-    const int InnoStringDouble = 10
-    const int InnoStringSingle = 11
+    const int InnoSetupComment = 1
+    const int InnoSetupCommentPascal = 7
+    const int InnoSetupDefault = 0
+    const int InnoSetupIdentifier = 12
+    const int InnoSetupInlineExpansion = 6
+    const int InnoSetupKeyword = 2
+    const int InnoSetupKeywordPascal = 8
+    const int InnoSetupKeywordUser = 9
+    const int InnoSetupParameter = 3
+    const int InnoSetupPreprocessor = 5
+    const int InnoSetupSection = 4
+    const int InnoSetupStringDouble = 10
+    const int InnoSetupStringSingle = 11
     const int InvalidPosition = -1
     const int JsonBlockComment = 7
     const int JsonCompactIri = 10
@@ -6068,26 +6065,6 @@ static class WxKit.StyledText
     const int JuliaSymbol = 11
     const int JuliaTypeAnnot = 18
     const int JuliaTypeOperator = 21
-    const int KeyAdd = 310
-    const int KeyBack = 8
-    const int KeyDelete = 308
-    const int KeyDivide = 312
-    const int KeyDown = 300
-    const int KeyEnd = 305
-    const int KeyEscape = 7
-    const int KeyHome = 304
-    const int KeyInsert = 309
-    const int KeyLeft = 302
-    const int KeyMenu = 315
-    const int KeyNext = 307
-    const int KeyPrior = 306
-    const int KeyReturn = 13
-    const int KeyRight = 303
-    const int KeyRightWin = 314
-    const int KeySubtract = 311
-    const int KeyTab = 9
-    const int KeyUp = 301
-    const int KeyWin = 313
     const int KeywordSetMax = 8
     const int KixComment = 1
     const int KixCommentStream = 10
@@ -6114,25 +6091,24 @@ static class WxKit.StyledText
     const int KvircStringVariable = 12
     const int KvircVariable = 8
     const int KvircWord = 4
-    const int LCmdOpt = 11
-    const int LCommand = 1
-    const int LComment = 4
-    const int LComment2 = 7
-    const int LDefault = 0
-    const int LError = 12
-    const int LMath = 3
-    const int LMath2 = 6
-    const int LShortCmd = 9
-    const int LSpecial = 10
-    const int LTag = 2
-    const int LTag2 = 5
-    const int LVerbatim = 8
-    const int LexerStart = 4000
+    const int LatexCommand = 1
+    const int LatexCommandOption = 11
+    const int LatexComment = 4
+    const int LatexComment2 = 7
+    const int LatexDefault = 0
+    const int LatexError = 12
+    const int LatexMath = 3
+    const int LatexMath2 = 6
+    const int LatexShortCommand = 9
+    const int LatexSpecial = 10
+    const int LatexTag = 2
+    const int LatexTag2 = 5
+    const int LatexVerbatim = 8
     const int LispComment = 1
     const int LispDefault = 0
     const int LispIdentifier = 9
     const int LispKeyword = 3
-    const int LispKeywordKw = 4
+    const int LispKeywordKeyword = 4
     const int LispMultiComment = 12
     const int LispNumber = 2
     const int LispOperator = 10
@@ -6192,21 +6168,21 @@ static class WxKit.StyledText
     const int MagikNumber = 4
     const int MagikOperator = 6
     const int MagikPragma = 14
-    const int MagikSqBracketBlock = 11
+    const int MagikSquareBracketBlock = 11
     const int MagikString = 2
     const int MagikSymbol = 15
     const int MagikUnknownKeyword = 12
-    const int MakeComment = 1
-    const int MakeDefault = 0
-    const int MakeIdEol = 9
-    const int MakeIdentifier = 3
-    const int MakeOperator = 4
-    const int MakePreprocessor = 2
-    const int MakeTarget = 5
+    const int MakefileComment = 1
+    const int MakefileDefault = 0
+    const int MakefileIdEol = 9
+    const int MakefileIdentifier = 3
+    const int MakefileOperator = 4
+    const int MakefilePreprocessor = 2
+    const int MakefileTarget = 5
     const int MarkdownBlockQuote = 15
     const int MarkdownCode = 19
     const int MarkdownCode2 = 20
-    const int MarkdownCodeBk = 21
+    const int MarkdownCodeBlock = 21
     const int MarkdownDefault = 0
     const int MarkdownEm1 = 4
     const int MarkdownEm2 = 5
@@ -6277,8 +6253,8 @@ static class WxKit.StyledText
     const int MmixalRegister = 13
     const int MmixalString = 12
     const int MmixalSymbol = 16
-    const int ModulaBadStr = 17
-    const int ModulaBaseNum = 7
+    const int ModulaBadString = 17
+    const int ModulaBaseNumber = 7
     const int ModulaChar = 11
     const int ModulaCharSpec = 12
     const int ModulaComment = 1
@@ -6293,8 +6269,8 @@ static class WxKit.StyledText
     const int ModulaPrgKey = 15
     const int ModulaProc = 13
     const int ModulaReserved = 5
-    const int ModulaStrSpec = 10
     const int ModulaString = 9
+    const int ModulaStringSpecial = 10
     const int MsSqlColumnName = 8
     const int MsSqlColumnName2 = 16
     const int MsSqlComment = 1
@@ -6316,7 +6292,7 @@ static class WxKit.StyledText
     const int MySqlCommentLine = 2
     const int MySqlDatabaseObject = 9
     const int MySqlDefault = 0
-    const int MySqlDqString = 13
+    const int MySqlDoubleQuotedString = 13
     const int MySqlFunction = 15
     const int MySqlHiddenCommand = 21
     const int MySqlIdentifier = 16
@@ -6328,7 +6304,7 @@ static class WxKit.StyledText
     const int MySqlPlaceholder = 22
     const int MySqlProcedureKeyword = 10
     const int MySqlQuotedIdentifier = 17
-    const int MySqlSqString = 12
+    const int MySqlSingleQuotedString = 12
     const int MySqlString = 11
     const int MySqlSystemVariable = 4
     const int MySqlUser1 = 18
@@ -6342,10 +6318,10 @@ static class WxKit.StyledText
     const int NimCommentLine = 3
     const int NimCommentLineDoc = 4
     const int NimDefault = 0
-    const int NimFuncName = 12
+    const int NimFunctionName = 12
     const int NimIdentifier = 16
     const int NimNumber = 5
-    const int NimNumerror = 14
+    const int NimNumberError = 14
     const int NimOperator = 15
     const int NimString = 6
     const int NimStringEol = 13
@@ -6392,10 +6368,10 @@ static class WxKit.StyledText
     const int NsisPageEx = 16
     const int NsisSectionDef = 9
     const int NsisSectionGroup = 15
-    const int NsisStringDq = 2
-    const int NsisStringLq = 3
-    const int NsisStringRq = 4
-    const int NsisStringVar = 13
+    const int NsisStringDoubleQuoted = 2
+    const int NsisStringLeftQuoted = 3
+    const int NsisStringRightQuoted = 4
+    const int NsisStringVariable = 13
     const int NsisSubSectionDef = 10
     const int NsisUserDefined = 8
     const int NsisVariable = 6
@@ -6409,7 +6385,6 @@ static class WxKit.StyledText
     const int OpalSort = 5
     const int OpalSpace = 0
     const int OpalString = 6
-    const int OptionalStart = 3000
     const int OscriptBlockComment = 2
     const int OscriptConstant = 8
     const int OscriptDefault = 0
@@ -6429,88 +6404,67 @@ static class WxKit.StyledText
     const int OscriptProperty = 17
     const int OscriptSingleQuoteString = 6
     const int OscriptType = 14
-    const int PAttribute = 20
-    const int PCharacter = 4
-    const int PClassName = 8
-    const int PCommentBlock = 12
-    const int PCommentLine = 1
-    const int PDecorator = 15
-    const int PDefName = 9
-    const int PDefault = 0
-    const int PFCharacter = 17
-    const int PFString = 16
-    const int PFTriple = 18
-    const int PFTripleDouble = 19
-    const int PIdentifier = 11
-    const int PNumber = 2
-    const int POperator = 10
-    const int PString = 3
-    const int PStringEol = 13
-    const int PTriple = 6
-    const int PTripleDouble = 7
-    const int PWord = 5
-    const int PWord2 = 14
-    const int PasAsm = 14
-    const int PasCharacter = 12
-    const int PasComment = 2
-    const int PasComment2 = 3
-    const int PasCommentLine = 4
-    const int PasDefault = 0
-    const int PasHexNumber = 8
-    const int PasIdentifier = 1
-    const int PasMultiLineString = 15
-    const int PasNumber = 7
-    const int PasOperator = 13
-    const int PasPreprocessor = 5
-    const int PasPreprocessor2 = 6
-    const int PasString = 10
-    const int PasStringEol = 11
-    const int PasWord = 9
-    const int PlArray = 13
-    const int PlBackticks = 20
-    const int PlBackticksVariable = 57
-    const int PlCharacter = 7
-    const int PlCommentLine = 2
-    const int PlDataSection = 21
-    const int PlDefault = 0
-    const int PlError = 1
-    const int PlFormat = 42
-    const int PlFormatIdent = 41
-    const int PlHash = 14
-    const int PlHereDelim = 22
-    const int PlHereQ = 23
-    const int PlHereQq = 24
-    const int PlHereQqVariable = 61
-    const int PlHereQx = 25
-    const int PlHereQxVariable = 62
-    const int PlIdentifier = 11
-    const int PlLongQuote = 19
-    const int PlNumber = 4
-    const int PlOperator = 10
-    const int PlPod = 3
-    const int PlPodVerb = 31
-    const int PlPreprocessor = 9
-    const int PlPunctuation = 8
-    const int PlRegSubst = 18
-    const int PlRegSubstVariable = 55
-    const int PlRegex = 17
-    const int PlRegexVariable = 54
-    const int PlScalar = 12
-    const int PlString = 6
-    const int PlStringQ = 26
-    const int PlStringQq = 27
-    const int PlStringQqVariable = 64
-    const int PlStringQr = 29
-    const int PlStringQrVariable = 66
-    const int PlStringQw = 30
-    const int PlStringQx = 28
-    const int PlStringQxVariable = 65
-    const int PlStringVariable = 43
-    const int PlSubPrototype = 40
-    const int PlSymbolTable = 15
-    const int PlVariableIndexer = 16
-    const int PlWord = 5
-    const int PlXlat = 44
+    const int PascalAsm = 14
+    const int PascalCharacter = 12
+    const int PascalComment = 2
+    const int PascalComment2 = 3
+    const int PascalCommentLine = 4
+    const int PascalDefault = 0
+    const int PascalHexNumber = 8
+    const int PascalIdentifier = 1
+    const int PascalMultiLineString = 15
+    const int PascalNumber = 7
+    const int PascalOperator = 13
+    const int PascalPreprocessor = 5
+    const int PascalPreprocessor2 = 6
+    const int PascalString = 10
+    const int PascalStringEol = 11
+    const int PascalWord = 9
+    const int PerlArray = 13
+    const int PerlBackticks = 20
+    const int PerlBackticksVariable = 57
+    const int PerlCharacter = 7
+    const int PerlCommentLine = 2
+    const int PerlDataSection = 21
+    const int PerlDefault = 0
+    const int PerlError = 1
+    const int PerlFormat = 42
+    const int PerlFormatIdentifier = 41
+    const int PerlHash = 14
+    const int PerlHereDelimiter = 22
+    const int PerlHereQ = 23
+    const int PerlHereQq = 24
+    const int PerlHereQqVariable = 61
+    const int PerlHereQx = 25
+    const int PerlHereQxVariable = 62
+    const int PerlIdentifier = 11
+    const int PerlLongQuote = 19
+    const int PerlNumber = 4
+    const int PerlOperator = 10
+    const int PerlPod = 3
+    const int PerlPodVerb = 31
+    const int PerlPreprocessor = 9
+    const int PerlPunctuation = 8
+    const int PerlRegSubst = 18
+    const int PerlRegSubstVariable = 55
+    const int PerlRegex = 17
+    const int PerlRegexVariable = 54
+    const int PerlScalar = 12
+    const int PerlString = 6
+    const int PerlStringQ = 26
+    const int PerlStringQq = 27
+    const int PerlStringQqVariable = 64
+    const int PerlStringQr = 29
+    const int PerlStringQrVariable = 66
+    const int PerlStringQw = 30
+    const int PerlStringQx = 28
+    const int PerlStringQxVariable = 65
+    const int PerlStringVariable = 43
+    const int PerlSubPrototype = 40
+    const int PerlSymbolTable = 15
+    const int PerlVariableIndexer = 16
+    const int PerlWord = 5
+    const int PerlXlat = 44
     const int PlmComment = 1
     const int PlmControl = 6
     const int PlmDefault = 0
@@ -6586,12 +6540,27 @@ static class WxKit.StyledText
     const int PowerShellString = 2
     const int PowerShellUser1 = 12
     const int PowerShellVariable = 5
-    const int PropsAssignment = 3
-    const int PropsComment = 1
-    const int PropsDefVal = 4
-    const int PropsDefault = 0
-    const int PropsKey = 5
-    const int PropsSection = 2
+    const int ProgressAnnotation = 13
+    const int ProgressBlock = 8
+    const int ProgressCharacter = 4
+    const int ProgressComment = 10
+    const int ProgressDefault = 0
+    const int ProgressEnd = 9
+    const int ProgressIdentifier = 7
+    const int ProgressLineComment = 12
+    const int ProgressNumber = 1
+    const int ProgressOperator = 6
+    const int ProgressPreprocessor = 5
+    const int ProgressString = 3
+    const int ProgressTaskMarker = 11
+    const int ProgressTypedAnnotation = 14
+    const int ProgressWord = 2
+    const int PropertiesAssignment = 3
+    const int PropertiesComment = 1
+    const int PropertiesDefVal = 4
+    const int PropertiesDefault = 0
+    const int PropertiesKey = 5
+    const int PropertiesSection = 2
     const int PsBadStringChar = 15
     const int PsBase85String = 14
     const int PsComment = 1
@@ -6608,18 +6577,39 @@ static class WxKit.StyledText
     const int PsParenDict = 10
     const int PsParenProc = 11
     const int PsText = 12
+    const int PythonAttribute = 20
+    const int PythonCharacter = 4
+    const int PythonClassName = 8
+    const int PythonCommentBlock = 12
+    const int PythonCommentLine = 1
+    const int PythonDecorator = 15
+    const int PythonDefName = 9
+    const int PythonDefault = 0
+    const int PythonFCharacter = 17
+    const int PythonFString = 16
+    const int PythonFTriple = 18
+    const int PythonFTripleDouble = 19
+    const int PythonIdentifier = 11
+    const int PythonNumber = 2
+    const int PythonOperator = 10
+    const int PythonString = 3
+    const int PythonStringEol = 13
+    const int PythonTriple = 6
+    const int PythonTripleDouble = 7
+    const int PythonWord = 5
+    const int PythonWord2 = 14
     const int RBackticks = 12
-    const int RBaseKword = 3
+    const int RBaseKeyword = 3
     const int RComment = 1
     const int RDefault = 0
     const int REscapeSequence = 15
     const int RIdentifier = 9
     const int RInfix = 10
     const int RInfixEol = 11
-    const int RKword = 2
+    const int RKeyword = 2
     const int RNumber = 5
     const int ROperator = 8
-    const int ROtherKword = 4
+    const int ROtherKeyword = 4
     const int RRawString = 13
     const int RRawString2 = 14
     const int RString = 6
@@ -6653,44 +6643,6 @@ static class WxKit.StyledText
     const int RakuStringVariable = 12
     const int RakuTypeDef = 22
     const int RakuWord = 19
-    const int RbBackticks = 18
-    const int RbCharacter = 7
-    const int RbClassName = 8
-    const int RbClassVariable = 17
-    const int RbCommentLine = 2
-    const int RbDataSection = 19
-    const int RbDefName = 9
-    const int RbDefault = 0
-    const int RbError = 1
-    const int RbGlobal = 13
-    const int RbHereDelim = 20
-    const int RbHereQ = 21
-    const int RbHereQq = 22
-    const int RbHereQx = 23
-    const int RbIdentifier = 11
-    const int RbInstanceVariable = 16
-    const int RbModuleName = 15
-    const int RbNumber = 4
-    const int RbOperator = 10
-    const int RbPod = 3
-    const int RbRegex = 12
-    const int RbStderr = 40
-    const int RbStdin = 30
-    const int RbStdout = 31
-    const int RbString = 6
-    const int RbStringI = 42
-    const int RbStringQ = 24
-    const int RbStringQi = 43
-    const int RbStringQq = 25
-    const int RbStringQr = 27
-    const int RbStringQs = 44
-    const int RbStringQw = 28
-    const int RbStringQx = 26
-    const int RbStringW = 41
-    const int RbSymbol = 14
-    const int RbUpperBound = 45
-    const int RbWord = 5
-    const int RbWordDemoted = 29
     const int RebolBinary = 11
     const int RebolBracedString = 7
     const int RebolCharacter = 5
@@ -6720,19 +6672,57 @@ static class WxKit.StyledText
     const int RebolWord6 = 26
     const int RebolWord7 = 27
     const int RebolWord8 = 28
-    const int RegAddedKey = 6
-    const int RegComment = 1
-    const int RegDefault = 0
-    const int RegDeletedKey = 7
-    const int RegEscaped = 8
-    const int RegHexDigit = 4
-    const int RegKeyPathGuid = 9
-    const int RegOperator = 12
-    const int RegParameter = 11
-    const int RegString = 3
-    const int RegStringGuid = 10
-    const int RegValueName = 2
-    const int RegValueType = 5
+    const int RegistryAddedKey = 6
+    const int RegistryComment = 1
+    const int RegistryDefault = 0
+    const int RegistryDeletedKey = 7
+    const int RegistryEscaped = 8
+    const int RegistryHexDigit = 4
+    const int RegistryKeyPathGuid = 9
+    const int RegistryOperator = 12
+    const int RegistryParameter = 11
+    const int RegistryString = 3
+    const int RegistryStringGuid = 10
+    const int RegistryValueName = 2
+    const int RegistryValueType = 5
+    const int RubyBackticks = 18
+    const int RubyCharacter = 7
+    const int RubyClassName = 8
+    const int RubyClassVariable = 17
+    const int RubyCommentLine = 2
+    const int RubyDataSection = 19
+    const int RubyDefName = 9
+    const int RubyDefault = 0
+    const int RubyError = 1
+    const int RubyGlobal = 13
+    const int RubyHereDelimiter = 20
+    const int RubyHereQ = 21
+    const int RubyHereQq = 22
+    const int RubyHereQx = 23
+    const int RubyIdentifier = 11
+    const int RubyInstanceVariable = 16
+    const int RubyModuleName = 15
+    const int RubyNumber = 4
+    const int RubyOperator = 10
+    const int RubyPod = 3
+    const int RubyRegex = 12
+    const int RubyStderr = 40
+    const int RubyStdin = 30
+    const int RubyStdout = 31
+    const int RubyString = 6
+    const int RubyStringI = 42
+    const int RubyStringQ = 24
+    const int RubyStringQi = 43
+    const int RubyStringQq = 25
+    const int RubyStringQr = 27
+    const int RubyStringQs = 44
+    const int RubyStringQw = 28
+    const int RubyStringQx = 26
+    const int RubyStringW = 41
+    const int RubySymbol = 14
+    const int RubyUpperBound = 45
+    const int RubyWord = 5
+    const int RubyWordDemoted = 29
     const int RustByteCharacter = 23
     const int RustByteString = 21
     const int RustByteStringR = 22
@@ -6791,26 +6781,29 @@ static class WxKit.StyledText
     const int ScriptolStringEol = 9
     const int ScriptolTriple = 13
     const int ScriptolWhite = 1
-    const int ShBackticks = 11
-    const int ShCharacter = 6
-    const int ShCommentLine = 2
-    const int ShDefault = 0
-    const int ShError = 1
-    const int ShHereDelim = 12
-    const int ShHereQ = 13
-    const int ShIdentifier = 8
-    const int ShNumber = 3
-    const int ShOperator = 7
-    const int ShParam = 10
-    const int ShScalar = 9
-    const int ShString = 5
-    const int ShWord = 4
     const int SinexBlockEnd = 3
     const int SinexBlockStart = 2
     const int SinexCommentLine = 1
     const int SinexDate = 4
     const int SinexDefault = 0
     const int SinexNumber = 5
+    const int SmalltalkAssign = 14
+    const int SmalltalkBinary = 5
+    const int SmalltalkBool = 6
+    const int SmalltalkCharacter = 15
+    const int SmalltalkComment = 3
+    const int SmalltalkDefault = 0
+    const int SmalltalkGlobal = 10
+    const int SmalltalkKeywordSend = 13
+    const int SmalltalkNil = 9
+    const int SmalltalkNumber = 2
+    const int SmalltalkReturn = 11
+    const int SmalltalkSelf = 7
+    const int SmalltalkSpecSelection = 16
+    const int SmalltalkSpecial = 12
+    const int SmalltalkString = 1
+    const int SmalltalkSuper = 8
+    const int SmalltalkSymbol = 4
     const int SmlChar = 9
     const int SmlComment = 12
     const int SmlComment1 = 13
@@ -6821,27 +6814,11 @@ static class WxKit.StyledText
     const int SmlKeyword = 3
     const int SmlKeyword2 = 4
     const int SmlKeyword3 = 5
-    const int SmlLineNum = 6
+    const int SmlLineNumber = 6
     const int SmlNumber = 8
     const int SmlOperator = 7
     const int SmlString = 11
     const int SmlTagName = 2
-    const int SnCode = 1
-    const int SnCommentLine = 2
-    const int SnCommentLineBang = 3
-    const int SnDefault = 0
-    const int SnIdentifier = 11
-    const int SnNumber = 4
-    const int SnOperator = 10
-    const int SnPreprocessor = 9
-    const int SnRegexTag = 13
-    const int SnSignal = 14
-    const int SnString = 6
-    const int SnStringEol = 12
-    const int SnUser = 19
-    const int SnWord = 5
-    const int SnWord2 = 7
-    const int SnWord3 = 8
     const int SorcusCommand = 1
     const int SorcusCommentLine = 3
     const int SorcusConstant = 9
@@ -6852,6 +6829,22 @@ static class WxKit.StyledText
     const int SorcusParameter = 2
     const int SorcusString = 4
     const int SorcusStringEol = 5
+    const int SpecmanCode = 1
+    const int SpecmanCommentLine = 2
+    const int SpecmanCommentLineBang = 3
+    const int SpecmanDefault = 0
+    const int SpecmanIdentifier = 11
+    const int SpecmanNumber = 4
+    const int SpecmanOperator = 10
+    const int SpecmanPreprocessor = 9
+    const int SpecmanRegexTag = 13
+    const int SpecmanSignal = 14
+    const int SpecmanString = 6
+    const int SpecmanStringEol = 12
+    const int SpecmanUser = 19
+    const int SpecmanWord = 5
+    const int SpecmanWord2 = 7
+    const int SpecmanWord3 = 8
     const int SpiceCommentLine = 8
     const int SpiceDefault = 0
     const int SpiceDelimiter = 6
@@ -6884,24 +6877,6 @@ static class WxKit.StyledText
     const int SqlUser4 = 22
     const int SqlWord = 5
     const int SqlWord2 = 16
-    const int StAssign = 14
-    const int StBinary = 5
-    const int StBool = 6
-    const int StCharacter = 15
-    const int StComment = 3
-    const int StDefault = 0
-    const int StGlobal = 10
-    const int StKwsEnd = 13
-    const int StNil = 9
-    const int StNumber = 2
-    const int StReturn = 11
-    const int StSelf = 7
-    const int StSpecSelection = 16
-    const int StSpecial = 12
-    const int StString = 1
-    const int StSuper = 8
-    const int StSymbol = 4
-    const int Start = 2000
     const int StataComment = 1
     const int StataCommentBlock = 3
     const int StataCommentLine = 2
@@ -6932,7 +6907,7 @@ static class WxKit.StyledText
     const int SttxtString2 = 13
     const int SttxtStringEol = 14
     const int SttxtType = 4
-    const int SttxtVars = 17
+    const int SttxtVariables = 17
     const int StyleBraceBad = 35
     const int StyleBraceLight = 34
     const int StyleCallTip = 38
@@ -6943,27 +6918,27 @@ static class WxKit.StyledText
     const int StyleLastPredefined = 39
     const int StyleLineNumber = 33
     const int StyleMax = 255
-    const int T3BlockComment = 3
-    const int T3Brace = 20
-    const int T3DString = 10
-    const int T3Default = 0
-    const int T3HtmlDefault = 15
-    const int T3HtmlString = 16
-    const int T3HtmlTag = 14
-    const int T3Identifier = 8
-    const int T3Keyword = 6
-    const int T3LibDirective = 12
-    const int T3LineComment = 4
-    const int T3MsgParam = 13
-    const int T3Number = 7
-    const int T3Operator = 5
-    const int T3Preprocessor = 2
-    const int T3SString = 9
-    const int T3User1 = 17
-    const int T3User2 = 18
-    const int T3User3 = 19
-    const int T3XDefault = 1
-    const int T3XString = 11
+    const int Tads3BlockComment = 3
+    const int Tads3Brace = 20
+    const int Tads3DString = 10
+    const int Tads3Default = 0
+    const int Tads3HtmlDefault = 15
+    const int Tads3HtmlString = 16
+    const int Tads3HtmlTag = 14
+    const int Tads3Identifier = 8
+    const int Tads3Keyword = 6
+    const int Tads3LibDirective = 12
+    const int Tads3LineComment = 4
+    const int Tads3MessageParameter = 13
+    const int Tads3Number = 7
+    const int Tads3Operator = 5
+    const int Tads3Preprocessor = 2
+    const int Tads3SString = 9
+    const int Tads3User1 = 17
+    const int Tads3User2 = 18
+    const int Tads3User3 = 19
+    const int Tads3XDefault = 1
+    const int Tads3XString = 11
     const int TclBlockComment = 21
     const int TclComment = 1
     const int TclCommentBox = 20
@@ -7003,7 +6978,6 @@ static class WxKit.StyledText
     const int TexSpecial = 1
     const int TexSymbol = 3
     const int TexText = 5
-    const int TimeForever = 10000000
     const int TomlComment = 1
     const int TomlDateTime = 14
     const int TomlDefault = 0
@@ -7014,12 +6988,12 @@ static class WxKit.StyledText
     const int TomlKeyword = 3
     const int TomlNumber = 4
     const int TomlOperator = 8
-    const int TomlStringDq = 10
+    const int TomlStringDoubleQuoted = 10
     const int TomlStringEol = 15
-    const int TomlStringSq = 9
+    const int TomlStringSingleQuoted = 9
     const int TomlTable = 5
-    const int TomlTripleStringDq = 12
-    const int TomlTripleStringSq = 11
+    const int TomlTripleStringDoubleQuoted = 12
+    const int TomlTripleStringSingleQuoted = 11
     const int TroffCommand = 2
     const int TroffComment = 6
     const int TroffDefault = 0
@@ -7051,7 +7025,7 @@ static class WxKit.StyledText
     const int Txt2TagsBlockQuote = 15
     const int Txt2TagsCode = 19
     const int Txt2TagsCode2 = 20
-    const int Txt2TagsCodeBk = 21
+    const int Txt2TagsCodeBlock = 21
     const int Txt2TagsComment = 22
     const int Txt2TagsDefault = 0
     const int Txt2TagsEm1 = 4
@@ -7067,32 +7041,32 @@ static class WxKit.StyledText
     const int Txt2TagsLink = 18
     const int Txt2TagsOlistItem = 14
     const int Txt2TagsOption = 23
-    const int Txt2TagsPostProc = 25
+    const int Txt2TagsPostProcessor = 25
     const int Txt2TagsPreChar = 12
-    const int Txt2TagsPreproc = 24
+    const int Txt2TagsPreprocessor = 24
     const int Txt2TagsStrikeout = 16
     const int Txt2TagsStrong1 = 2
     const int Txt2TagsStrong2 = 3
     const int Txt2TagsUlistItem = 13
-    const int VComment = 1
-    const int VCommentLine = 2
-    const int VCommentLineBang = 3
-    const int VCommentWord = 20
-    const int VDefault = 0
-    const int VIdentifier = 11
-    const int VInOut = 23
-    const int VInput = 21
-    const int VNumber = 4
-    const int VOperator = 10
-    const int VOutput = 22
-    const int VPortConnect = 24
-    const int VPreprocessor = 9
-    const int VString = 6
-    const int VStringEol = 12
-    const int VUser = 19
-    const int VWord = 5
-    const int VWord2 = 7
-    const int VWord3 = 8
+    const int VerilogComment = 1
+    const int VerilogCommentLine = 2
+    const int VerilogCommentLineBang = 3
+    const int VerilogCommentWord = 20
+    const int VerilogDefault = 0
+    const int VerilogIdentifier = 11
+    const int VerilogInOut = 23
+    const int VerilogInput = 21
+    const int VerilogNumber = 4
+    const int VerilogOperator = 10
+    const int VerilogOutput = 22
+    const int VerilogPortConnect = 24
+    const int VerilogPreprocessor = 9
+    const int VerilogString = 6
+    const int VerilogStringEol = 12
+    const int VerilogUser = 19
+    const int VerilogWord = 5
+    const int VerilogWord2 = 7
+    const int VerilogWord3 = 8
     const int VhdlAttribute = 10
     const int VhdlBlockComment = 15
     const int VhdlComment = 1
@@ -7134,9 +7108,6 @@ static class WxKit.StyledText
     const int VisualPrologUnused4 = 19
     const int VisualPrologUnused5 = 21
     const int VisualPrologVariable = 9
-    const int WeightBold = 700
-    const int WeightNormal = 400
-    const int WeightSemiBold = 600
     const int X12Bad = 1
     const int X12Default = 0
     const int X12Envelope = 2
@@ -7166,10 +7137,10 @@ static class WxKit.StyledText
     const int ZigFunction = 11
     const int ZigIdentifier = 10
     const int ZigIdentifierString = 17
-    const int ZigKwPrimary = 13
-    const int ZigKwSecondary = 14
-    const int ZigKwTertiary = 15
-    const int ZigKwType = 16
+    const int ZigKeywordPrimary = 13
+    const int ZigKeywordSecondary = 14
+    const int ZigKeywordTertiary = 15
+    const int ZigKeywordType = 16
     const int ZigMultiString = 8
     const int ZigNumber = 4
     const int ZigOperator = 5
@@ -7357,13 +7328,14 @@ class WxKit.StyledTextCtrl : Control
     Color? CaretLineBackground { get; set; }
     Color? EdgeColor { get; set; }
     Color? GetMarginBackground(int margin)
-    Color? HotspotActiveBackground { get; }
-    Color? HotspotActiveForeground { get; }
+    Color? HotSpotActiveBackground { get; set; }
+    Color? HotSpotActiveForeground { get; set; }
     Color? IndicatorGetForeground(int indicator)
     Color? IndicatorGetHoverForeground(int indicator)
     Color? StyleGetBackground(int style)
     Color? StyleGetForeground(int style)
     Font? StyleGetFont(int style)
+    FontWeight StyleGetWeight(int style)
     Point PointFromPosition(int position)
     StyledTextAccessibility Accessibility { get; set; }
     StyledTextAnnotationVisible AnnotationVisible { get; set; }
@@ -7375,7 +7347,8 @@ class WxKit.StyledTextCtrl : Control
     StyledTextCaseInsensitiveBehavior AutoCompCaseInsensitiveBehavior { get; set; }
     StyledTextCharacterSet StyleGetCharacterSet(int style)
     StyledTextCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    StyledTextCursor StcCursor { get; set; }
+    StyledTextCursor GetMarginCursor(int margin)
+    StyledTextCursor StyledTextCursor { get; set; }
     StyledTextDocumentOptions DocumentOptions { get; }
     StyledTextEdgeMode EdgeMode { get; set; }
     StyledTextEolAnnotationVisible EolAnnotationVisible { get; set; }
@@ -7411,10 +7384,13 @@ class WxKit.StyledTextCtrl : Control
     StyledTextVirtualSpace VirtualSpaceOptions { get; set; }
     StyledTextWhiteSpace ViewWhiteSpace { get; set; }
     StyledTextWrapIndentMode WrapIndentMode { get; set; }
+    StyledTextWrapMode PrintWrapMode { get; set; }
     StyledTextWrapMode WrapMode { get; set; }
     StyledTextWrapVisualFlags WrapVisualFlags { get; set; }
     StyledTextWrapVisualLocation WrapVisualFlagsLocation { get; set; }
     TextCtrlHitTestResult HitTest(Point point, out int position)
+    TimeSpan CaretPeriod { get; set; }
+    TimeSpan MouseDwellTime { get; set; }
     bool AdditionalCaretsBlink { get; set; }
     bool AdditionalCaretsVisible { get; set; }
     bool AdditionalSelectionTyping { get; set; }
@@ -7424,7 +7400,7 @@ class WxKit.StyledTextCtrl : Control
     bool AutoCompChooseSingle { get; set; }
     bool AutoCompDropRestOfWord { get; set; }
     bool AutoCompIgnoreCase { get; set; }
-    bool BackSpaceUnIndents { get; set; }
+    bool BackspaceUnindents { get; set; }
     bool BufferedDraw { get; set; }
     bool CanCopy { get; }
     bool CanCut { get; }
@@ -7438,8 +7414,8 @@ class WxKit.StyledTextCtrl : Control
     bool GetFoldExpanded(int line)
     bool GetLineVisible(int line)
     bool GetMarginSensitive(int margin)
-    bool HotspotActiveUnderline { get; set; }
-    bool HotspotSingleLine { get; set; }
+    bool HotSpotActiveUnderline { get; set; }
+    bool HotSpotSingleLine { get; set; }
     bool IndicatorGetUnder(int indicator)
     bool IsAutoCompActive { get; }
     bool IsCallTipActive { get; }
@@ -7450,7 +7426,7 @@ class WxKit.StyledTextCtrl : Control
     bool IsRangeWord(int start, int end)
     bool IsSelectionEmpty { get; }
     bool IsSelectionRectangle { get; }
-    bool LastKeydownProcessed { get; set; }
+    bool LastKeyDownProcessed { get; set; }
     bool LoadFile(string fileName)
     bool MouseDownCaptures { get; set; }
     bool MouseSelectionRectangularSwitch { get; set; }
@@ -7460,8 +7436,7 @@ class WxKit.StyledTextCtrl : Control
     bool PasteConvertEndings { get; set; }
     bool SaveFile(string fileName)
     bool ScrollWidthTracking { get; set; }
-    bool SelEolFilled { get; set; }
-    bool StcFocus { get; set; }
+    bool SelectionEolFilled { get; set; }
     bool StyleGetBold(int style)
     bool StyleGetChangeable(int style)
     bool StyleGetEolFilled(int style)
@@ -7469,6 +7444,7 @@ class WxKit.StyledTextCtrl : Control
     bool StyleGetItalic(int style)
     bool StyleGetUnderline(int style)
     bool StyleGetVisible(int style)
+    bool StyledTextFocus { get; set; }
     bool TabIndents { get; set; }
     bool TryGetColumnAndLine(int position, out int column, out int line)
     bool UndoCollection { get; set; }
@@ -7477,6 +7453,7 @@ class WxKit.StyledTextCtrl : Control
     bool UseTabs { get; set; }
     bool UseVerticalScrollBar { get; set; }
     bool ViewEol { get; set; }
+    double StyleGetSizeFractional(int style)
     event EventHandler<StyledTextEvent>? AutoCompleteCanceled
     event EventHandler<StyledTextEvent>? AutoCompleteCharDeleted
     event EventHandler<StyledTextEvent>? AutoCompleteCompleted
@@ -7485,33 +7462,33 @@ class WxKit.StyledTextCtrl : Control
     event EventHandler<StyledTextEvent>? CallTipClick
     event EventHandler<StyledTextEvent>? Changed
     event EventHandler<StyledTextEvent>? CharAdded
-    event EventHandler<StyledTextEvent>? ClipboardCopy
-    event EventHandler<StyledTextEvent>? ClipboardPaste
+    event EventHandler<StyledTextEvent>? ClipboardCopying
+    event EventHandler<StyledTextEvent>? ClipboardPasting
     event EventHandler<StyledTextEvent>? DoubleClick
     event EventHandler<StyledTextEvent>? DragOver
-    event EventHandler<StyledTextEvent>? DwellEnd
-    event EventHandler<StyledTextEvent>? DwellStart
-    event EventHandler<StyledTextEvent>? HotspotClick
-    event EventHandler<StyledTextEvent>? HotspotDoubleClick
-    event EventHandler<StyledTextEvent>? HotspotReleaseClick
+    event EventHandler<StyledTextEvent>? DragStarting
+    event EventHandler<StyledTextEvent>? DwellEnded
+    event EventHandler<StyledTextEvent>? DwellStarted
+    event EventHandler<StyledTextEvent>? HotSpotClick
+    event EventHandler<StyledTextEvent>? HotSpotDoubleClick
+    event EventHandler<StyledTextEvent>? HotSpotReleaseClick
     event EventHandler<StyledTextEvent>? IndicatorClick
-    event EventHandler<StyledTextEvent>? IndicatorRelease
-    event EventHandler<StyledTextEvent>? MacroRecord
+    event EventHandler<StyledTextEvent>? IndicatorReleased
+    event EventHandler<StyledTextEvent>? MacroRecorded
     event EventHandler<StyledTextEvent>? MarginClick
     event EventHandler<StyledTextEvent>? MarginRightClick
     event EventHandler<StyledTextEvent>? Modified
-    event EventHandler<StyledTextEvent>? NeedShown
     event EventHandler<StyledTextEvent>? Painted
     event EventHandler<StyledTextEvent>? ReadOnlyModifyAttempt
     event EventHandler<StyledTextEvent>? SavePointLeft
     event EventHandler<StyledTextEvent>? SavePointReached
-    event EventHandler<StyledTextEvent>? StartDrag
+    event EventHandler<StyledTextEvent>? ShowNeeded
     event EventHandler<StyledTextEvent>? StyleNeeded
     event EventHandler<StyledTextEvent>? TextDropping
     event EventHandler<StyledTextEvent>? UIUpdated
     event EventHandler<StyledTextEvent>? UserListSelected
     event EventHandler<StyledTextEvent>? Zoomed
-    int AdditionalSelAlpha { get; set; }
+    int AdditionalSelectionAlpha { get; set; }
     int AllocateExtendedStyles(int numberStyles)
     int AllocateSubStyles(int styleBase, int numberStyles)
     int Anchor { get; set; }
@@ -7521,15 +7498,14 @@ class WxKit.StyledTextCtrl : Control
     int AutoCompCurrent { get; }
     int AutoCompMaxHeight { get; set; }
     int AutoCompMaxWidth { get; set; }
-    int AutoCompPosStart()
+    int AutoCompPositionStart()
     int AutoCompSeparator { get; set; }
     int AutoCompTypeSeparator { get; set; }
     int BraceMatch(int position, int maxReStyle = 0)
     int BraceMatchNext(int position, int startPosition)
-    int CallTipPosAtStart { get; set; }
-    int CaretLineBackAlpha { get; set; }
+    int CallTipPositionAtStart { get; set; }
+    int CaretLineBackgroundAlpha { get; set; }
     int CaretLineFrame { get; set; }
-    int CaretPeriod { get; set; }
     int CaretWidth { get; set; }
     int ChangeLexerState(int start, int end)
     int CharPositionFromPoint(Point point)
@@ -7543,7 +7519,7 @@ class WxKit.StyledTextCtrl : Control
     int CurrentLine { get; }
     int DisplayLineCount { get; }
     int DistanceToSecondaryStyles()
-    int DocLineFromVisible(int displayLine)
+    int DocumentLineFromVisible(int displayLine)
     int EdgeColumn { get; set; }
     int EndStyled { get; }
     int EolAnnotationGetStyle(int line)
@@ -7564,10 +7540,9 @@ class WxKit.StyledTextCtrl : Control
     int GetLineIndentPosition(int line)
     int GetLineIndentation(int line)
     int GetLineLength(int lineNumber)
-    int GetLineSelEndPosition(int line)
-    int GetLineSelStartPosition(int line)
+    int GetLineSelectionEndPosition(int line)
+    int GetLineSelectionStartPosition(int line)
     int GetLineState(int line)
-    int GetMarginCursor(int margin)
     int GetMarginMask(int margin)
     int GetMarginWidth(int margin)
     int GetMultiEdgeColumn(int which)
@@ -7617,7 +7592,6 @@ class WxKit.StyledTextCtrl : Control
     int MarkerNumberFromLine(int line, int which)
     int MarkerPrevious(int lineStart, int markerMask)
     int MaxLineState { get; }
-    int MouseDwellTime { get; set; }
     int NamedStyles { get; }
     int PositionAfter(int position)
     int PositionBefore(int position)
@@ -7629,7 +7603,6 @@ class WxKit.StyledTextCtrl : Control
     int PositionRelative(int position, int relative)
     int PositionRelativeCodeUnits(int position, int relative)
     int PrintMagnification { get; set; }
-    int PrintWrapMode { get; set; }
     int RectangularSelectionAnchor { get; set; }
     int RectangularSelectionAnchorVirtualSpace { get; set; }
     int RectangularSelectionCaret { get; set; }
@@ -7640,13 +7613,11 @@ class WxKit.StyledTextCtrl : Control
     int SearchInTarget(string text)
     int SearchNext(StyledTextFindFlags searchFlags, string text)
     int SearchPrevious(StyledTextFindFlags searchFlags, string text)
-    int SelAlpha { get; set; }
+    int SelectionAlpha { get; set; }
     int SelectionCount { get; }
     int SelectionEnd { get; set; }
     int SelectionStart { get; set; }
     int StyleGetSize(int style)
-    int StyleGetSizeFractional(int style)
-    int StyleGetWeight(int style)
     int TabMinimumWidth { get; set; }
     int TabWidth { get; set; }
     int TargetEnd { get; set; }
@@ -7655,18 +7626,18 @@ class WxKit.StyledTextCtrl : Control
     int TargetStartVirtualSpace { get; set; }
     int TextHeight(int line)
     int TextWidth(int style, string text)
-    int VisibleFromDocLine(int docLine)
+    int VisibleFromDocumentLine(int documentLine)
     int WhitespaceSize { get; set; }
     int WordEndPosition(int position, bool onlyWordCharacters)
     int WordStartPosition(int position, bool onlyWordCharacters)
-    int WrapCount(int docLine)
+    int WrapCount(int documentLine)
     int WrapStartIndent { get; set; }
     int XOffset { get; set; }
     int Zoom { get; set; }
     string AnnotationGetStyles(int line)
     string AnnotationGetText(int line)
     string AutoCompCurrentText { get; }
-    string CurLine { get; }
+    string CurrentLineText { get; }
     string DefaultFoldDisplayText { get; set; }
     string DescribeKeyWordSets()
     string DescribeProperty(string name)
@@ -7712,13 +7683,13 @@ class WxKit.StyledTextCtrl : Control
     void BackTab()
     void BeginUndoAction()
     void BraceBadLight(int position)
-    void BraceBadLightIndicator(bool useSetting, int indicator)
-    void BraceHighlight(int posA, int posB)
-    void BraceHighlightIndicator(bool useSetting, int indicator)
+    void BraceBadLightIndicator(int? indicator)
+    void BraceHighlight(int positionA, int positionB)
+    void BraceHighlightIndicator(int? indicator)
     void CallTipCancel()
-    void CallTipSetBackground(Color? back)
-    void CallTipSetForeground(Color? fore)
-    void CallTipSetForegroundHighlight(Color? fore)
+    void CallTipSetBackground(Color? background)
+    void CallTipSetForeground(Color? foreground)
+    void CallTipSetForegroundHighlight(Color? foreground)
     void CallTipSetHighlight(int highlightStart, int highlightEnd)
     void CallTipSetPosition(bool above)
     void CallTipShow(int position, string definition)
@@ -7739,8 +7710,8 @@ class WxKit.StyledTextCtrl : Control
     void ClearRepresentation(string encodedCharacter)
     void ClearSelections()
     void ClearTabStops(int line)
-    void CmdKeyAssign(int key, StyledTextKeyModifiers modifiers, StyledTextCommand command)
-    void CmdKeyClear(int key, StyledTextKeyModifiers modifiers)
+    void CmdKeyAssign(StyledTextKey key, StyledTextKeyModifiers modifiers, StyledTextCommand command)
+    void CmdKeyClear(StyledTextKey key, StyledTextKeyModifiers modifiers)
     void CmdKeyClearAll()
     void CmdKeyExecute(StyledTextCommand command)
     void Colorize(int start, int end)
@@ -7780,8 +7751,8 @@ class WxKit.StyledTextCtrl : Control
     void FoldLine(int line, StyledTextFoldAction action)
     void FormFeed()
     void FreeSubStyles()
-    void GotoLine(int line)
-    void GotoPos(int caret)
+    void GoToLine(int line)
+    void GoToPosition(int caret)
     void HideLines(int lineStart, int lineEnd)
     void HideSelection(bool hide)
     void Home()
@@ -7795,8 +7766,8 @@ class WxKit.StyledTextCtrl : Control
     void IndicatorFillRange(int start, int lengthFill)
     void IndicatorSetAlpha(int indicator, int alpha)
     void IndicatorSetFlags(int indicator, StyledTextIndicatorFlags flags)
-    void IndicatorSetForeground(int indicator, Color? fore)
-    void IndicatorSetHoverForeground(int indicator, Color? fore)
+    void IndicatorSetForeground(int indicator, Color? foreground)
+    void IndicatorSetHoverForeground(int indicator, Color? foreground)
     void IndicatorSetHoverStyle(int indicator, StyledTextIndicatorStyle indicatorStyle)
     void IndicatorSetOutlineAlpha(int indicator, int alpha)
     void IndicatorSetStyle(int indicator, StyledTextIndicatorStyle indicatorStyle)
@@ -7839,9 +7810,9 @@ class WxKit.StyledTextCtrl : Control
     void MarkerDeleteHandle(int markerHandle)
     void MarkerEnableHighlight(bool enabled)
     void MarkerSetAlpha(int markerNumber, int alpha)
-    void MarkerSetBackground(int markerNumber, Color? back)
-    void MarkerSetBackgroundSelected(int markerNumber, Color? back)
-    void MarkerSetForeground(int markerNumber, Color? fore)
+    void MarkerSetBackground(int markerNumber, Color? background)
+    void MarkerSetBackgroundSelected(int markerNumber, Color? background)
+    void MarkerSetForeground(int markerNumber, Color? foreground)
     void MoveCaretInsideView()
     void MoveSelectedLinesDown()
     void MoveSelectedLinesUp()
@@ -7878,26 +7849,24 @@ class WxKit.StyledTextCtrl : Control
     void SelectAll()
     void SelectNone()
     void SelectionDuplicate()
-    void SetAdditionalSelBackground(Color? back)
-    void SetAdditionalSelForeground(Color? fore)
+    void SetAdditionalSelectionBackground(Color? background)
+    void SetAdditionalSelectionForeground(Color? foreground)
     void SetCharsDefault()
     void SetCustomDrawn(bool customDrawn)
     void SetEmptySelection(int caret)
     void SetFoldExpanded(int line, bool expanded)
     void SetFoldFlags(StyledTextFoldFlags flags)
     void SetFoldLevel(int line, int level)
-    void SetFoldMarginColor(bool useSetting, Color? back)
-    void SetFoldMarginHiColor(bool useSetting, Color? fore)
-    void SetHScrollBar(ScrollBar bar)
-    void SetHotspotActiveBackground(bool useSetting, Color? back)
-    void SetHotspotActiveForeground(bool useSetting, Color? fore)
+    void SetFoldMarginColor(Color? background)
+    void SetFoldMarginHighlightColor(Color? foreground)
+    void SetHorizontalScrollBar(ScrollBar bar)
     void SetIdentifiers(int style, string identifiers)
     void SetInsertionPointEnd()
     void SetKeyWords(int keywordSet, string keywords)
     void SetLineIndentation(int line, int indentation)
     void SetLineState(int line, int state)
-    void SetMarginBackground(int margin, Color? back)
-    void SetMarginCursor(int margin, int cursor)
+    void SetMarginBackground(int margin, Color? background)
+    void SetMarginCursor(int margin, StyledTextCursor cursor)
     void SetMarginMask(int margin, int mask)
     void SetMarginSensitive(int margin, bool sensitive)
     void SetMarginType(int margin, StyledTextMarginType marginType)
@@ -7907,9 +7876,9 @@ class WxKit.StyledTextCtrl : Control
     void SetProperty(string key, string value)
     void SetRepresentation(string encodedCharacter, string representation)
     void SetSavePoint()
-    void SetSelBackground(bool useSetting, Color? back)
-    void SetSelForeground(bool useSetting, Color? fore)
     void SetSelection(int from, int to)
+    void SetSelectionBackground(Color? background)
+    void SetSelectionForeground(Color? foreground)
     void SetSelectionNAnchor(int selection, int anchor)
     void SetSelectionNAnchorVirtualSpace(int selection, int space)
     void SetSelectionNCaret(int selection, int caret)
@@ -7918,10 +7887,10 @@ class WxKit.StyledTextCtrl : Control
     void SetSelectionNStart(int selection, int anchor)
     void SetStyling(int length, int style)
     void SetTargetRange(int start, int end)
-    void SetVScrollBar(ScrollBar bar)
+    void SetVerticalScrollBar(ScrollBar bar)
     void SetVisiblePolicy(StyledTextVisiblePolicy visiblePolicy, int visibleSlop)
-    void SetWhitespaceBackground(bool useSetting, Color? back)
-    void SetWhitespaceForeground(bool useSetting, Color? fore)
+    void SetWhitespaceBackground(Color? background)
+    void SetWhitespaceForeground(Color? foreground)
     void SetXCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
     void SetYCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
     void ShowLines(int lineStart, int lineEnd)
@@ -7935,7 +7904,7 @@ class WxKit.StyledTextCtrl : Control
     void StutteredPageUpExtend()
     void StyleClearAll()
     void StyleResetDefault()
-    void StyleSetBackground(int style, Color? back)
+    void StyleSetBackground(int style, Color? background)
     void StyleSetBold(int style, bool bold)
     void StyleSetCase(int style, StyledTextCase caseVisible)
     void StyleSetChangeable(int style, bool changeable)
@@ -7945,15 +7914,15 @@ class WxKit.StyledTextCtrl : Control
     void StyleSetFont(int styleNumber, Font font)
     void StyleSetFontAttr(int styleNumber, int size, string faceName, bool bold, bool italic, bool underline, FontEncoding encoding = FontEncoding.Default)
     void StyleSetFontEncoding(int style, FontEncoding encoding)
-    void StyleSetForeground(int style, Color? fore)
+    void StyleSetForeground(int style, Color? foreground)
     void StyleSetHotSpot(int style, bool hotSpot)
     void StyleSetItalic(int style, bool italic)
     void StyleSetSize(int style, int sizePoints)
-    void StyleSetSizeFractional(int style, int sizeHundredthPoints)
+    void StyleSetSizeFractional(int style, double size)
     void StyleSetSpec(int styleNumber, string spec)
     void StyleSetUnderline(int style, bool underline)
     void StyleSetVisible(int style, bool visible)
-    void StyleSetWeight(int style, int weight)
+    void StyleSetWeight(int style, FontWeight weight)
     void SwapMainAnchorCaret()
     void Tab()
     void TargetFromSelection()
@@ -8018,9 +7987,6 @@ class WxKit.StyledTextEvent : CommandEvent
     StyledTextCompletionMethod ListCompletionMethod { get; }
     StyledTextModificationFlags ModificationType { get; }
     StyledTextUpdateFlags Updated { get; }
-    bool IsAltDown { get; }
-    bool IsControlDown { get; }
-    bool IsShiftDown { get; }
     int AnnotationsLinesAdded { get; }
     int FoldLevelNow { get; }
     int FoldLevelPrevious { get; }
@@ -8075,7 +8041,7 @@ enum WxKit.StyledTextIndentGuides : int
     Real = 1
 [Flags] enum WxKit.StyledTextIndicatorFlags : int
     None = 0
-    ValueFore = 1
+    ValueForeground = 1
 enum WxKit.StyledTextIndicatorStyle : int
     Box = 6
     CompositionThick = 14
@@ -8097,8 +8063,29 @@ enum WxKit.StyledTextIndicatorStyle : int
     SquigglePixmap = 13
     StraightBox = 8
     Strike = 4
-    TextFore = 17
+    TextForeground = 17
     Tt = 2
+enum WxKit.StyledTextKey : int
+    Add = 310
+    Back = 8
+    Delete = 308
+    Divide = 312
+    Down = 300
+    End = 305
+    Escape = 7
+    Home = 304
+    Insert = 309
+    Left = 302
+    Menu = 315
+    PageDown = 307
+    PageUp = 306
+    Return = 13
+    Right = 303
+    Subtract = 311
+    Tab = 9
+    Up = 301
+    WindowsLeft = 313
+    WindowsRight = 314
 [Flags] enum WxKit.StyledTextKeyModifiers : int
     Alt = 4
     Control = 2
@@ -8166,7 +8153,7 @@ enum WxKit.StyledTextLexer : int
     FreeBasic = 75
     GDScript = 135
     Gap = 81
-    Gui4cli = 58
+    Gui4Cli = 58
     Haskell = 68
     Hollywood = 130
     Html = 4
@@ -8261,9 +8248,9 @@ enum WxKit.StyledTextLexer : int
     None = 0
     SublineSelect = 1
 enum WxKit.StyledTextMarginType : int
-    Back = 2
+    Background = 2
     Color = 6
-    Fore = 3
+    Foreground = 3
     Number = 1
     RightText = 5
     Symbol = 0
@@ -8376,10 +8363,10 @@ enum WxKit.StyledTextTechnology : int
     None = 0
 [Flags] enum WxKit.StyledTextUpdateFlags : int
     Content = 1
-    HScroll = 8
+    HorizontalScroll = 8
     None = 0
     Selection = 2
-    VScroll = 4
+    VerticalScroll = 4
 [Flags] enum WxKit.StyledTextVirtualSpace : int
     NoWrapLineStart = 4
     None = 0

@@ -193,6 +193,14 @@ internal sealed partial class Binder {
 			} else {
 				conversion = Map(CppType.Parse(parameter.Type), owner, member.Name, parameter.Name, isReturn: false);
 			}
+			// A value after whether to use it, as in Scintilla's SetSelBackground(bool useSetting,
+			// const wxColour& back), is null when it isn't used, and takes the flag with it.
+			if (conversion is ColorConversion || conversion == NumberConversion.Int) {
+				if (parameters.Count > 0 && parameters[^1] is { CppName: "useSetting", Conversion: BoolConversion }) {
+					parameters.RemoveAt(parameters.Count - 1);
+					conversion = new UseSettingConversion(conversion);
+				}
+			}
 			// A number that defaults to wxBOTH, wxHORIZONTAL, or wxVERTICAL is an orientation.
 			if (conversion == NumberConversion.Int && parameter.Default is string orientation && OrientationPattern().IsMatch(orientation)) conversion = new EnumConversion("Orientation", NumberConversion.Int);
 			bool nullable = (parameter.Name == "parent" && isConstructor && owner.IsTopLevel) || owner.Tweak.NullableParameters.Contains((member.Name, parameter.Name));
@@ -250,7 +258,7 @@ internal sealed partial class Binder {
 				nullable = true;
 			}
 			// wxWidgets abbreviates both a column and a color as col, and only a number is a column.
-			string managedName = owner.Tweak.ParameterNames.GetValueOrDefault((member.Name, parameter.Name)) ?? (parameter.Name == "col" && parameter.Type.Contains("wxColour", StringComparison.Ordinal) ? "color" : Naming.Parameter(parameter.Name));
+			string managedName = owner.Tweak.ParameterNames.GetValueOrDefault((member.Name, parameter.Name)) ?? (parameter.Name == "col" && parameter.Type.Contains("wxColour", StringComparison.Ordinal) ? "color" : Naming.Respell(Naming.Respell(Naming.Parameter(parameter.Name), owner.Tweak.MemberWords), owner.Tweak.ParameterWords));
 			parameters.Add(new BoundParameter(parameter.Name, managedName, conversion, nullable, managedDefault));
 		}
 		// A function that fills one list, as GetSelections(wxArrayInt&) and GetPaths(wxArrayString&)
@@ -351,7 +359,7 @@ internal sealed partial class Binder {
 			BoundFunction? setter = setterName is null ? null : Find(setterName) ?? throw new InvalidOperationException($"The setter {bound.CppName}::{setterName} of property {propertyName} could not be bound.");
 			used.Add(getter);
 			if (setter is not null) used.Add(setter);
-			bound.Properties.Add(new BoundProperty(propertyName, getter, setter));
+			bound.Properties.Add(new BoundProperty(Naming.Respell(propertyName, tweak.MemberWords), getter, setter));
 		}
 		foreach (BoundFunction getter in functions.Where(static function => function.Parameters.Count == 0 && function.Returns is not VoidConversion)) {
 			if (used.Contains(getter)) continue;
@@ -363,10 +371,10 @@ internal sealed partial class Binder {
 			BoundFunction? setter = functions.FirstOrDefault(function => !used.Contains(function) && function.IsStatic == getter.IsStatic && function.Source.Name == "Set" + (name.StartsWith("Get", StringComparison.Ordinal) ? propertyName : name[2..]) && function.Parameters.Count == 1 && function.Parameters[0].Conversion.Suffix == getter.Returns.Suffix);
 			used.Add(getter);
 			if (setter is not null) used.Add(setter);
-			bound.Properties.Add(new BoundProperty(tweak.Renames.GetValueOrDefault(name) ?? Naming.Member(propertyName), getter, setter));
+			bound.Properties.Add(new BoundProperty(tweak.Renames.GetValueOrDefault(name) ?? Naming.Respell(Naming.Member(propertyName), tweak.MemberWords), getter, setter));
 		}
 		foreach (BoundFunction function in functions.Where(function => !used.Contains(function))) {
-			bound.Methods.Add(new BoundMethod(tweak.Renames.GetValueOrDefault(function.Source.Name) ?? Naming.Member(function.Source.Name), function));
+			bound.Methods.Add(new BoundMethod(tweak.Renames.GetValueOrDefault(function.Source.Name) ?? Naming.Respell(Naming.Member(function.Source.Name), tweak.MemberWords), function));
 		}
 	}
 

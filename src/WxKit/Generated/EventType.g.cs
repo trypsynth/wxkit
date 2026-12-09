@@ -1420,16 +1420,16 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_STC_CLIPBOARD_COPY.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlClipboardCopy => StyledTextCtrlClipboardCopyType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlClipboardCopying => StyledTextCtrlClipboardCopyingType.Value;
 
-	private static class StyledTextCtrlClipboardCopyType {
+	private static class StyledTextCtrlClipboardCopyingType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextClipboardCopy, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_CLIPBOARD_PASTE.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlClipboardPaste => StyledTextCtrlClipboardPasteType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlClipboardPasting => StyledTextCtrlClipboardPastingType.Value;
 
-	private static class StyledTextCtrlClipboardPasteType {
+	private static class StyledTextCtrlClipboardPastingType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextClipboardPaste, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
@@ -1447,38 +1447,45 @@ public static unsafe partial class EventType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextDragOver, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_STC_DWELLEND.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlDwellEnd => StyledTextCtrlDwellEndType.Value;
+	/// <summary>Wraps wxEVT_STC_START_DRAG.</summary>
+	public static EventType<StyledTextEvent> StyledTextCtrlDragStarting => StyledTextCtrlDragStartingType.Value;
 
-	private static class StyledTextCtrlDwellEndType {
+	private static class StyledTextCtrlDragStartingType {
+		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextStartDrag, static native => new StyledTextEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_STC_DWELLEND.</summary>
+	public static EventType<StyledTextEvent> StyledTextCtrlDwellEnded => StyledTextCtrlDwellEndedType.Value;
+
+	private static class StyledTextCtrlDwellEndedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextDwellEnd, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_DWELLSTART.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlDwellStart => StyledTextCtrlDwellStartType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlDwellStarted => StyledTextCtrlDwellStartedType.Value;
 
-	private static class StyledTextCtrlDwellStartType {
+	private static class StyledTextCtrlDwellStartedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextDwellStart, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_HOTSPOT_CLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlHotspotClick => StyledTextCtrlHotspotClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlHotSpotClick => StyledTextCtrlHotSpotClickType.Value;
 
-	private static class StyledTextCtrlHotspotClickType {
+	private static class StyledTextCtrlHotSpotClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextHotspotClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_HOTSPOT_DCLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlHotspotDoubleClick => StyledTextCtrlHotspotDoubleClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlHotSpotDoubleClick => StyledTextCtrlHotSpotDoubleClickType.Value;
 
-	private static class StyledTextCtrlHotspotDoubleClickType {
+	private static class StyledTextCtrlHotSpotDoubleClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextHotspotDoubleClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_HOTSPOT_RELEASE_CLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlHotspotReleaseClick => StyledTextCtrlHotspotReleaseClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlHotSpotReleaseClick => StyledTextCtrlHotSpotReleaseClickType.Value;
 
-	private static class StyledTextCtrlHotspotReleaseClickType {
+	private static class StyledTextCtrlHotSpotReleaseClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextHotspotReleaseClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
@@ -1490,16 +1497,16 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_STC_INDICATOR_RELEASE.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlIndicatorRelease => StyledTextCtrlIndicatorReleaseType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlIndicatorReleased => StyledTextCtrlIndicatorReleasedType.Value;
 
-	private static class StyledTextCtrlIndicatorReleaseType {
+	private static class StyledTextCtrlIndicatorReleasedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextIndicatorRelease, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_MACRORECORD.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlMacroRecord => StyledTextCtrlMacroRecordType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlMacroRecorded => StyledTextCtrlMacroRecordedType.Value;
 
-	private static class StyledTextCtrlMacroRecordType {
+	private static class StyledTextCtrlMacroRecordedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextMacroRecord, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
@@ -1522,13 +1529,6 @@ public static unsafe partial class EventType {
 
 	private static class StyledTextCtrlModifiedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextModified, static native => new StyledTextEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_STC_NEEDSHOWN.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlNeedShown => StyledTextCtrlNeedShownType.Value;
-
-	private static class StyledTextCtrlNeedShownType {
-		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextNeedShown, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_PAINTED.</summary>
@@ -1559,11 +1559,11 @@ public static unsafe partial class EventType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextSavePointReached, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_STC_START_DRAG.</summary>
-	public static EventType<StyledTextEvent> StyledTextCtrlStartDrag => StyledTextCtrlStartDragType.Value;
+	/// <summary>Wraps wxEVT_STC_NEEDSHOWN.</summary>
+	public static EventType<StyledTextEvent> StyledTextCtrlShowNeeded => StyledTextCtrlShowNeededType.Value;
 
-	private static class StyledTextCtrlStartDragType {
-		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextStartDrag, static native => new StyledTextEvent((WxkEvent*)native));
+	private static class StyledTextCtrlShowNeededType {
+		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextNeedShown, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_STYLENEEDED.</summary>

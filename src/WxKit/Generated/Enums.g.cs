@@ -2819,7 +2819,7 @@ public enum StyledTextIndicatorFlags {
 	/// <summary>None of the flags. Wraps 0.</summary>
 	None = 0,
 	/// <summary>Wraps wxSTC_INDICFLAG_VALUEFORE.</summary>
-	ValueFore = 1,
+	ValueForeground = 1,
 }
 
 /// <summary>Wraps wxSTC_INDIC_*.</summary>
@@ -2859,7 +2859,7 @@ public enum StyledTextIndicatorStyle {
 	/// <summary>Wraps wxSTC_INDIC_FULLBOX.</summary>
 	FullBox = 16,
 	/// <summary>Wraps wxSTC_INDIC_TEXTFORE.</summary>
-	TextFore = 17,
+	TextForeground = 17,
 	/// <summary>Wraps wxSTC_INDIC_POINT.</summary>
 	Point = 18,
 	/// <summary>Wraps wxSTC_INDIC_POINTCHARACTER.</summary>
@@ -2868,6 +2868,50 @@ public enum StyledTextIndicatorStyle {
 	Gradient = 20,
 	/// <summary>Wraps wxSTC_INDIC_GRADIENTCENTRE.</summary>
 	GradientCenter = 21,
+}
+
+/// <summary>Wraps wxSTC_KEY_*.</summary>
+public enum StyledTextKey {
+	/// <summary>Wraps wxSTC_KEY_ESCAPE.</summary>
+	Escape = 7,
+	/// <summary>Wraps wxSTC_KEY_BACK.</summary>
+	Back = 8,
+	/// <summary>Wraps wxSTC_KEY_TAB.</summary>
+	Tab = 9,
+	/// <summary>Wraps wxSTC_KEY_RETURN.</summary>
+	Return = 13,
+	/// <summary>Wraps wxSTC_KEY_DOWN.</summary>
+	Down = 300,
+	/// <summary>Wraps wxSTC_KEY_UP.</summary>
+	Up = 301,
+	/// <summary>Wraps wxSTC_KEY_LEFT.</summary>
+	Left = 302,
+	/// <summary>Wraps wxSTC_KEY_RIGHT.</summary>
+	Right = 303,
+	/// <summary>Wraps wxSTC_KEY_HOME.</summary>
+	Home = 304,
+	/// <summary>Wraps wxSTC_KEY_END.</summary>
+	End = 305,
+	/// <summary>Wraps wxSTC_KEY_PRIOR.</summary>
+	PageUp = 306,
+	/// <summary>Wraps wxSTC_KEY_NEXT.</summary>
+	PageDown = 307,
+	/// <summary>Wraps wxSTC_KEY_DELETE.</summary>
+	Delete = 308,
+	/// <summary>Wraps wxSTC_KEY_INSERT.</summary>
+	Insert = 309,
+	/// <summary>Wraps wxSTC_KEY_ADD.</summary>
+	Add = 310,
+	/// <summary>Wraps wxSTC_KEY_SUBTRACT.</summary>
+	Subtract = 311,
+	/// <summary>Wraps wxSTC_KEY_DIVIDE.</summary>
+	Divide = 312,
+	/// <summary>Wraps wxSTC_KEY_WIN.</summary>
+	WindowsLeft = 313,
+	/// <summary>Wraps wxSTC_KEY_RWIN.</summary>
+	WindowsRight = 314,
+	/// <summary>Wraps wxSTC_KEY_MENU.</summary>
+	Menu = 315,
 }
 
 /// <summary>Wraps wxSTC_KEYMOD_*.</summary>
@@ -3014,7 +3058,7 @@ public enum StyledTextLexer {
 	/// <summary>Wraps wxSTC_LEX_KIX.</summary>
 	Kix = 57,
 	/// <summary>Wraps wxSTC_LEX_GUI4CLI.</summary>
-	Gui4cli = 58,
+	Gui4Cli = 58,
 	/// <summary>Wraps wxSTC_LEX_SPECMAN.</summary>
 	Specman = 59,
 	/// <summary>Wraps wxSTC_LEX_AU3.</summary>
@@ -3212,9 +3256,9 @@ public enum StyledTextMarginType {
 	/// <summary>Wraps wxSTC_MARGIN_NUMBER.</summary>
 	Number = 1,
 	/// <summary>Wraps wxSTC_MARGIN_BACK.</summary>
-	Back = 2,
+	Background = 2,
 	/// <summary>Wraps wxSTC_MARGIN_FORE.</summary>
-	Fore = 3,
+	Foreground = 3,
 	/// <summary>Wraps wxSTC_MARGIN_TEXT.</summary>
 	Text = 4,
 	/// <summary>Wraps wxSTC_MARGIN_RTEXT.</summary>
@@ -3473,9 +3517,9 @@ public enum StyledTextUpdateFlags {
 	/// <summary>Wraps wxSTC_UPDATE_SELECTION.</summary>
 	Selection = 2,
 	/// <summary>Wraps wxSTC_UPDATE_V_SCROLL.</summary>
-	VScroll = 4,
+	VerticalScroll = 4,
 	/// <summary>Wraps wxSTC_UPDATE_H_SCROLL.</summary>
-	HScroll = 8,
+	HorizontalScroll = 8,
 }
 
 /// <summary>Wraps wxSTC_VS_*.</summary>
