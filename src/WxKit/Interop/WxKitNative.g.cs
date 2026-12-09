@@ -172,11 +172,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ArtProvider_GetMessageBoxIconId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* ArtProviderGetMessageBoxIconId(int flags);
+	public static partial WxkString* ArtProviderGetMessageBoxIconId(int icon);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ArtProvider_GetMessageBoxIcon")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* ArtProviderGetMessageBoxIcon(int flags);
+	public static partial WxkObject* ArtProviderGetMessageBoxIcon(int icon);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ArtProvider_HasNativeProvider")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -230,6 +230,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* BitmapNewStringBitmapType(char* name, nuint nameLength, int type, byte typeGiven);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_CopyFromIcon")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte BitmapCopyFromIcon(WxkObject* self, WxkObject* icon);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_CreateWithDIPSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte BitmapCreateWithDIPSize(WxkObject* self, Size size, double scale, int depth);
@@ -246,6 +250,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte BitmapSaveFile(WxkObject* self, char* fileName, nuint fileNameLength, int type);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_Rescale")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void BitmapRescale(WxkObject* bitmap, Size sizeNeeded);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_MakeDisabled")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void BitmapMakeDisabled(WxkObject* bitmap);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_ConvertToDisabled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* BitmapConvertToDisabled(WxkObject* self, byte brightness);
@@ -254,10 +266,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* BitmapConvertToImage(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_CopyFromIcon")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BitmapCopyFromIcon(WxkObject* self, WxkObject* icon);
-
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_GetSubBitmap")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* BitmapGetSubBitmap(WxkObject* self, Rect rect);
@@ -265,14 +273,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_ResetAlpha")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void BitmapResetAlpha(WxkObject* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_Rescale")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void BitmapRescale(WxkObject* bitmap, Size sizeNeeded);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_MakeDisabled")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void BitmapMakeDisabled(WxkObject* bitmap);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_HasAlpha")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -902,6 +902,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ComboBoxGetSelectionOutLongOutLong(WxkWindow* self, long* from, long* to);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_SetMargins_Point")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte ComboBoxSetMarginsPoint(WxkWindow* self, Point point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_GetMargins")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point ComboBoxGetMargins(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_SetSelection_IntInt")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ComboBoxSetSelectionIntInt(WxkWindow* self, int from, int to);
@@ -1146,21 +1154,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ComboBoxSetHint(WxkWindow* self, char* hint, nuint hintLength);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_GetMargins")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Point ComboBoxGetMargins(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_SetMargins_Point")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ComboBoxSetMarginsPoint(WxkWindow* self, Point point);
-
 	[LibraryImport(Library, EntryPoint = "wxk_CommandEvent_GetClientObject")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nint CommandEventGetClientObject(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_CommandEvent_GetExtraLong")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial long CommandEventGetExtraLong(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_CommandEvent_GetInt")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1374,6 +1370,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DCDrawSpline(WxkObject* self, int x1, int y1, int x2, int y2, int x3, int y3);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DC_GetBackgroundMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int DCGetBackgroundMode(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DC_SetBackgroundMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void DCSetBackgroundMode(WxkObject* self, int mode);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DC_CalcBoundingBox")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DCCalcBoundingBox(WxkObject* self, int x, int y);
@@ -1401,6 +1405,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DC_StretchBlit")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte DCStretchBlit(WxkObject* self, int xDestination, int yDestination, int destinationWidth, int destinationHeight, WxkObject* source, int xSource, int ySource, int sourceWidth, int sourceHeight, int logicalFunction, byte useMask, int xSourceMask, int ySourceMask);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DC_GetAsBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* DCGetAsBitmap(WxkObject* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DC_SetDeviceOrigin")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1662,14 +1670,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte DCAreAutomaticBoundingBoxUpdatesEnabled(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_DC_GetBackgroundMode")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int DCGetBackgroundMode(WxkObject* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DC_SetBackgroundMode")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DCSetBackgroundMode(WxkObject* self, int mode);
-
 	[LibraryImport(Library, EntryPoint = "wxk_DC_GetTextBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkColor DCGetTextBackground(WxkObject* self);
@@ -1717,10 +1717,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DC_SetLogicalFunction")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DCSetLogicalFunction(WxkObject* self, int function);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DC_GetAsBitmap")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* DCGetAsBitmap(WxkObject* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DC_CanDrawBitmap")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2242,17 +2238,13 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* DataViewIconTextNew(char* text, nuint textLength, WxkObject* bitmap);
 
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewIconText_SetBitmapBundle")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewIconTextSetBitmapBundle(WxkObject* self, WxkObject* bitmap);
-
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewIconText_GetIcon")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* DataViewIconTextGetIcon(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewIconText_SetIcon")]
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewIconText_SetBitmapBundle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewIconTextSetIcon(WxkObject* self, WxkObject* icon);
+	public static partial void DataViewIconTextSetBitmapBundle(WxkObject* self, WxkObject* bitmap);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewIconText_GetText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2390,6 +2382,22 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* DataViewTreeCtrlNew(WxkWindow* parent, int id, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_GetItemExpandedIcon")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* DataViewTreeCtrlGetItemExpandedIcon(WxkWindow* self, nint item);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_GetItemIcon")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* DataViewTreeCtrlGetItemIcon(WxkWindow* self, nint item);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_SetItemExpandedIcon")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void DataViewTreeCtrlSetItemExpandedIcon(WxkWindow* self, nint item, WxkObject* icon);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_SetItemIcon")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void DataViewTreeCtrlSetItemIcon(WxkWindow* self, nint item, WxkObject* icon);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_AppendContainer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nint DataViewTreeCtrlAppendContainer(WxkWindow* self, nint parent, char* text, nuint textLength, int icon, int expandedIcon, nint data);
@@ -2417,14 +2425,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_GetItemData")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nint DataViewTreeCtrlGetItemData(WxkWindow* self, nint item);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_GetItemExpandedIcon")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* DataViewTreeCtrlGetItemExpandedIcon(WxkWindow* self, nint item);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_GetItemIcon")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* DataViewTreeCtrlGetItemIcon(WxkWindow* self, nint item);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_GetItemParent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2461,14 +2461,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_SetItemData")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewTreeCtrlSetItemData(WxkWindow* self, nint item, nint data);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_SetItemExpandedIcon")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewTreeCtrlSetItemExpandedIcon(WxkWindow* self, nint item, WxkObject* icon);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_SetItemIcon")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewTreeCtrlSetItemIcon(WxkWindow* self, nint item, WxkObject* icon);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_SetItemText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5942,6 +5934,30 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void PrintDialogDataEnableCurrentPage(WxkObject* self, byte flag);
 
+	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetAllPages")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte PrintDialogDataGetAllPages(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetSelection")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte PrintDialogDataGetSelection(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetCurrentPage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte PrintDialogDataGetCurrentPage(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetAllPages")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PrintDialogDataSetAllPages(WxkObject* self, byte flag);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetSelection")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PrintDialogDataSetSelection(WxkObject* self, byte flag);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetCurrentPage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PrintDialogDataSetCurrentPage(WxkObject* self, byte flag);
+
 	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetNoCopies")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int PrintDialogDataGetNoCopies(WxkObject* self);
@@ -5949,14 +5965,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetNoCopies")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void PrintDialogDataSetNoCopies(WxkObject* self, int index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetAllPages")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte PrintDialogDataGetAllPages(WxkObject* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetAllPages")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void PrintDialogDataSetAllPages(WxkObject* self, byte flag);
 
 	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetCollate")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6005,26 +6013,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetPrintToFile")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void PrintDialogDataSetPrintToFile(WxkObject* self, byte flag);
-
-	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetSelection")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte PrintDialogDataGetSelection(WxkObject* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetSelection")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void PrintDialogDataSetSelection(WxkObject* self, byte flag);
-
-	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetCurrentPage")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte PrintDialogDataGetCurrentPage(WxkObject* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_SetCurrentPage")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void PrintDialogDataSetCurrentPage(WxkObject* self, byte flag);
-
-	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetSpecifiedPages")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte PrintDialogDataGetSpecifiedPages(WxkObject* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_PrintDialogData_GetToPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6242,13 +6230,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void PropertySheetDialogSetSheetInnerBorder(WxkWindow* self, int border);
 
-	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_new_WindowIntStringPointSize")]
+	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* RadioBoxNewWindowIntStringPointSize(WxkWindow* parent, int id, char* label, nuint labelLength, Point position, Size size);
-
-	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_new_WindowIntStringPointSizeStringsIntRadioBoxStyle")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* RadioBoxNewWindowIntStringPointSizeStringsIntRadioBoxStyle(WxkWindow* parent, int id, char* label, nuint labelLength, Point position, Size size, WxkStringArray* choices, int majorDimension, long style);
+	public static partial WxkWindow* RadioBoxNew(WxkWindow* parent, int id, char* label, nuint labelLength, Point position, Size size, WxkStringArray* choices, int majorDimension, long style);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_Enable")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6714,9 +6698,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* SearchCtrlNew(WxkWindow* parent, int id, char* value, nuint valueLength, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_SearchCtrl_SetMargins_Point")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SearchCtrlSetMarginsPoint(WxkWindow* self, Point point);
+
 	[LibraryImport(Library, EntryPoint = "wxk_SearchCtrl_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SearchCtrlGetSelection(WxkWindow* self, long* from, long* to);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SearchCtrl_GetMargins")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point SearchCtrlGetMargins(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SearchCtrl_SetMargins_IntInt")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6894,14 +6886,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte SearchCtrlSetHint(WxkWindow* self, char* hint, nuint hintLength);
 
-	[LibraryImport(Library, EntryPoint = "wxk_SearchCtrl_GetMargins")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Point SearchCtrlGetMargins(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SearchCtrl_SetMargins_Point")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte SearchCtrlSetMarginsPoint(WxkWindow* self, Point point);
-
 	[LibraryImport(Library, EntryPoint = "wxk_SetCursorEvent_GetCursor")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* SetCursorEventGetCursor(WxkEvent* self);
@@ -7020,7 +7004,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Slider_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* SliderNew(WxkWindow* parent, int id, int value, int minValue, int maxValue, Point position, Size size, long style);
+	public static partial WxkWindow* SliderNew(WxkWindow* parent, int id, int value, int min, int max, Point position, Size size, long style);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Slider_ClearSel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7032,7 +7016,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Slider_SetRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void SliderSetRange(WxkWindow* self, int minValue, int maxValue);
+	public static partial void SliderSetRange(WxkWindow* self, int min, int max);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Slider_SetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7122,6 +7106,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* SpinButtonNew(WxkWindow* parent, int id, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_SpinButton_GetMax")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int SpinButtonGetMax(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SpinButton_GetMin")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int SpinButtonGetMin(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_SpinButton_SetRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SpinButtonSetRange(WxkWindow* self, int min, int max);
@@ -7133,14 +7125,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_SpinButton_SetIncrement")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SpinButtonSetIncrement(WxkWindow* self, int value);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinButton_GetMax")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int SpinButtonGetMax(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinButton_GetMin")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int SpinButtonGetMin(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SpinButton_GetValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7154,13 +7138,25 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* SpinCtrlNew(WxkWindow* parent, int id, char* value, nuint valueLength, Point position, Size size, long style, int min, int max, int initial);
 
+	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_GetMax")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int SpinCtrlGetMax(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_GetMin")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int SpinCtrlGetMin(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_SetRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void SpinCtrlSetRange(WxkWindow* self, int minValue, int maxValue);
+	public static partial void SpinCtrlSetRange(WxkWindow* self, int min, int max);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_SetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SpinCtrlSetSelection(WxkWindow* self, int from, int to);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_GetTextValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* SpinCtrlGetTextValue(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_SetValue_String")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7173,18 +7169,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_SetBase")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte SpinCtrlSetBase(WxkWindow* self, int @base);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_GetMax")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int SpinCtrlGetMax(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_GetMin")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int SpinCtrlGetMin(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_GetTextValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* SpinCtrlGetTextValue(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrl_GetValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7206,9 +7190,21 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* SpinCtrlDoubleNew(WxkWindow* parent, int id, char* value, nuint valueLength, Point position, Size size, long style, double min, double max, double initial, double increment);
 
+	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_GetMax")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial double SpinCtrlDoubleGetMax(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_GetMin")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial double SpinCtrlDoubleGetMin(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_SetRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void SpinCtrlDoubleSetRange(WxkWindow* self, double minValue, double maxValue);
+	public static partial void SpinCtrlDoubleSetRange(WxkWindow* self, double min, double max);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_GetTextValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* SpinCtrlDoubleGetTextValue(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_SetValue_String")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7230,18 +7226,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SpinCtrlDoubleSetIncrement(WxkWindow* self, double increment);
 
-	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_GetMax")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial double SpinCtrlDoubleGetMax(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_GetMin")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial double SpinCtrlDoubleGetMin(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_GetTextValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* SpinCtrlDoubleGetTextValue(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_SpinCtrlDouble_GetValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial double SpinCtrlDoubleGetValue(WxkWindow* self);
@@ -7253,10 +7237,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_SpinDoubleEvent_GetValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial double SpinDoubleEventGetValue(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_SpinEvent_GetPosition")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int SpinEventGetPosition(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SplitterEvent_GetX")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -10650,9 +10630,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* TextCtrlNew(WxkWindow* parent, int id, char* value, nuint valueLength, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetMargins_Point")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextCtrlSetMarginsPoint(WxkWindow* self, Point point);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TextCtrlGetSelection(WxkWindow* self, long* from, long* to);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetMargins")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point TextCtrlGetMargins(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_OSXEnableNewLineReplacement")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -10910,14 +10898,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlSetHint(WxkWindow* self, char* hint, nuint hintLength);
 
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetMargins")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Point TextCtrlGetMargins(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetMargins_Point")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TextCtrlSetMarginsPoint(WxkWindow* self, Point point);
-
 	[LibraryImport(Library, EntryPoint = "wxk_TextEntryDialog_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* TextEntryDialogNew(WxkWindow* parent, char* message, nuint messageLength, char* caption, nuint captionLength, char* value, nuint valueLength, long style, Point position, Size size);
@@ -11016,15 +10996,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_TimePickerCtrl_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* TimePickerCtrlNew(WxkWindow* parent, int id, WxkDateTime time, Point position, Size size, long style);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TimePickerCtrl_SetTime")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TimePickerCtrlSetTime(WxkWindow* self, int hour, int minute, int second);
+	public static partial WxkWindow* TimePickerCtrlNew(WxkWindow* parent, int id, WxkDateTime dt, Point position, Size size, long style);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TimePickerCtrl_GetValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkDateTime TimePickerCtrlGetValue(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TimePickerCtrl_SetTime")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TimePickerCtrlSetTime(WxkWindow* self, int hour, int minute, int second);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TimePickerCtrl_SetValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12154,6 +12134,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ValidatorGetWindow(WxkObject* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_WebView_GetZoomFactor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial float WebViewGetZoomFactor(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_WebView_SetZoomFactor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void WebViewSetZoomFactor(WxkWindow* self, float zoom);
+
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_AddScriptMessageHandler")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WebViewAddScriptMessageHandler(WxkWindow* self, char* name, nuint nameLength);
@@ -12240,11 +12228,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_PrintToPDF_String")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte WebViewPrintToPDFString(WxkWindow* self, char* filePath, nuint filePathLength);
+	public static partial byte WebViewPrintToPDFString(WxkWindow* self, char* fileName, nuint fileNameLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_PrintToPDF_StringPrintData")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte WebViewPrintToPDFStringPrintData(WxkWindow* self, char* filePath, nuint filePathLength, WxkObject* printData);
+	public static partial byte WebViewPrintToPDFStringPrintData(WxkWindow* self, char* fileName, nuint fileNameLength, WxkObject* printData);
 
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_Reload")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12337,14 +12325,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_SetZoom")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WebViewSetZoom(WxkWindow* self, int zoom);
-
-	[LibraryImport(Library, EntryPoint = "wxk_WebView_GetZoomFactor")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial float WebViewGetZoomFactor(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_WebView_SetZoomFactor")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void WebViewSetZoomFactor(WxkWindow* self, float zoom);
 
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_GetZoomType")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

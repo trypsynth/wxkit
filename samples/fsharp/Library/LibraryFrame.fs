@@ -116,14 +116,14 @@ type LibraryFrame() as this =
         panel.Sizer <-
             column {
                 row {
-                    item searchLabel |> center
-                    item search |> grow |> center
-                    item orderLabel |> center
-                    item order |> center
+                    searchLabel |> center
+                    search |> grow |> center
+                    orderLabel |> center
+                    order |> center
                 }
                 |> fill
-                item listLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item list |> grow
+                listLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                list |> grow
                 row {
                     add
                     remove

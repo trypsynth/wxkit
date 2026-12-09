@@ -7,6 +7,14 @@ internal static class Events {
 		tweaks.Class("wxEvent", e => e.NoConstructors().Rename("GetSkipped", "IsSkipped"));
 		// An event does not delete the item data it is given, so only the item's data comes out.
 		tweaks.Class("wxCommandEvent").Ignore("SetClientObject").Property("ItemData", "GetClientObject");
+		// A command's number and text are named for what they are, not their types: the number is a
+		// slider's value, an item's index, or whether something is checked. The extra long only
+		// repeats what IsSelection, IsChecked, or a scroll event's Orientation give.
+		tweaks.Class("wxCommandEvent").Rename("GetInt", "Value").Rename("GetString", "Text").Ignore("GetExtraLong");
+		// Events whose own Value or Text is another's than the command's.
+		tweaks.Class("wxSpinDoubleEvent").HidesInherited("Value");
+		tweaks.Class("wxDataViewEvent").HidesInherited("Value");
+		tweaks.Class("wxListEvent").HidesInherited("Text");
 		// Veto is written by hand, since it refuses when the close cannot be vetoed.
 		tweaks.Class("wxCloseEvent", e => e.Ignore("Veto").Rename("GetVeto", "IsVetoed").Property("IsLoggingOff", "GetLoggingOff"));
 		// Booleans are named as IsChecked is, and whether a handler set a state as IsCheckedSet is,

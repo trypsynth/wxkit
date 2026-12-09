@@ -184,7 +184,7 @@ internal static class Internals {
 		tweaks.Class("wxMenuBar").Property("MacCommonMenuBar", "MacGetCommonMenuBar", "MacSetCommonMenuBar").Property("OsxAppleMenu", "OSXGetAppleMenu");
 		tweaks.Class("wxUpdateUIEvent").Property("IsThreeState", "Is3State").Property("IsChecked", "GetChecked", "Check").Property("IsEnabled", "GetEnabled", "Enable").Property("IsShown", "GetShown", "Show")
 			// Whether the item is to be checked, which a command event's IsChecked, whether it was, says nothing of here.
-			.HidesInherited("IsChecked");
+			.HidesInherited("IsChecked", "Text");
 		// What a DC drew within is one rectangle, in Points.cs.
 		tweaks.Class("wxDC").Internal("MinX", "MaxX", "MinY", "MaxY");
 		// Numbers that are an enum, flags, or a time.
@@ -220,7 +220,8 @@ internal static class Internals {
 		foreach (string text in (string[])["wxTextCtrl", "wxSearchCtrl", "wxStyledTextCtrl"]) tweaks.Class(text).Property("SelectedText", "GetStringSelection");
 		tweaks.Class("wxListEvent").Property("Position", "GetPoint");
 		tweaks.Class("wxTreeEvent").Property("Position", "GetPoint");
-		tweaks.Class("wxSpinEvent").Property("Value", "GetPosition");
+		// A spin event's position is the command's Value, which it inherits.
+		tweaks.Class("wxSpinEvent").Ignore("GetPosition");
 		tweaks.Class("wxListItem").Property("Index", "GetId", "SetId").Property("Alignment", "GetAlign", "SetAlign");
 		tweaks.Class("wxFileCtrlEvent").Property("FileName", "GetFile").Property("FileNames", "GetFiles");
 		tweaks.Class("wxTextCtrl").Property("LineCount", "GetNumberOfLines");
@@ -329,6 +330,10 @@ internal static class Internals {
 		// not be read was an object that was not usable. FromFile and FromStream give null instead.
 		// SaveFile is written by hand, so that a format without a handler leaves the file alone.
 		tweaks.Class("wxBitmap").InternalEmptyConstructor().InternalOverload("wxBitmap", "name", "const wxString &").Internal("LoadFile", "SaveFile");
+		// A bitmap from an icon is made by FromIcon, as an icon from a bitmap is by Icon.FromBitmap,
+		// and MakeDisabled and Rescale, which wxWidgets gives a bitmap to change, are the bitmap's
+		// own, in BitmapFactories.cs.
+		tweaks.Class("wxBitmap").Internal("CopyFromIcon", "MakeDisabled", "Rescale");
 		tweaks.Class("wxImage").InternalEmptyConstructor().InternalOverload("wxImage", "name", "const wxString &").Internal("LoadFile", "SaveFile");
 		tweaks.Class("wxIcon").InternalEmptyConstructor().InternalOverload("wxIcon", "name", "const wxString &").Internal("LoadFile", "CopyFromBitmap");
 		// A cursor from a bitmap takes its hot spot as a Point, so the overload with two numbers goes too.

@@ -37,6 +37,10 @@ public class BinderTests {
 					Overridable("OnGetText", "bool", Parameter("long", "index"), Parameter("wxString *", "text"), Parameter("long *", "flags")),
 					Overridable("OnFill", "unsigned int", Parameter("wxVariant &", "value"), Parameter("unsigned int", "column")),
 					Function("Press"),
+					Function("GetNote", "wxString"),
+					Function("SetNote", "void", Parameter("int", "number")),
+					Function("SetNote", "void", Parameter("const wxString &", "text")),
+					Function("SetColumnWidth", "void", Parameter("int", "width", "wxCOL_WIDTH_AUTOSIZE")),
 				],
 				[new DoxygenStyle("wxBU_LEFT", "Left-justifies the label."), new DoxygenStyle("wxBU_TOP", "Aligns the label to the top.")],
 				[new DoxygenEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Clicked.")]),
@@ -112,6 +116,22 @@ public class BinderTests {
 		Assert.Equal("SetLabel", label.Setter?.Source.Name);
 		BoundProperty enabled = window.Properties.Single(static property => property.Name == "IsEnabled");
 		Assert.Equal("Enable", enabled.Setter?.Source.Name);
+	}
+
+	// Of overloaded setters, a tweak's property takes the one that takes what its getter gives.
+	[Fact]
+	public void PairsAGetterWithTheSetterOfItsType() {
+		BoundClass button = Bound(Bind(static tweaks => tweaks.Class("wxButton").Property("NoteText", "GetNote", "SetNote")), "wxButton");
+		BoundProperty note = button.Properties.Single(static property => property.Name == "NoteText");
+		Assert.Equal("text", Assert.Single(note.Setter!.Parameters).CppName);
+		Assert.Contains(button.Methods, static method => method.Name == "SetNote" && method.Function.Parameters.Single().CppName == "number");
+	}
+
+	// A header column's special widths are written as ColumnWidth's constants.
+	[Fact]
+	public void WritesAColumnsWidthAsColumnWidth() {
+		BoundMethod width = Bound(Bind(), "wxButton").Methods.Single(static method => method.Name == "SetColumnWidth");
+		Assert.Equal("ColumnWidth.AutoSize", Assert.Single(width.Function.ManagedParameters).Default);
 	}
 
 	[Fact]

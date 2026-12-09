@@ -92,12 +92,6 @@ public unsafe partial class WebView : Control {
 		set => WxKitNative.WebViewSetZoom(Native, (int)value);
 	}
 
-	/// <summary>Get the zoom factor of the page.</summary>
-	public float ZoomFactor {
-		get => WxKitNative.WebViewGetZoomFactor(Native);
-		set => WxKitNative.WebViewSetZoomFactor(Native, value);
-	}
-
 	/// <summary>Get how the zoom factor is currently interpreted.</summary>
 	public WebViewZoomType ZoomType {
 		get => (WebViewZoomType)WxKitNative.WebViewGetZoomType(Native);
@@ -168,12 +162,6 @@ public unsafe partial class WebView : Control {
 	public event EventHandler<WebViewEvent>? ScriptMessageReceived {
 		add => AddHandler(EventType.WebViewScriptMessageReceived, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewScriptMessageReceived, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process a wxEVT_WEBVIEW_SCRIPT_RESULT event. Available only in wxWidgets 3.1.6 or later. For usage details see RunScriptAsync().</summary>
-	public event EventHandler<WebViewEvent>? ScriptResult {
-		add => AddHandler(EventType.WebViewScriptResult, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.WebViewScriptResult, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_TITLE_CHANGED event, generated when the page title changes. Use GetString to get the title.</summary>
@@ -255,19 +243,19 @@ public unsafe partial class WebView : Control {
 	}
 
 	/// <summary>Saves the currently displayed page as a PDF file to filePath.</summary>
-	public bool PrintToPdf(string filePath) {
-		ArgumentNullException.ThrowIfNull(filePath);
-		fixed (char* filePathText = filePath) {
-			return WxKitNative.WebViewPrintToPDFString(Native, filePathText, NativeString.Length(filePath)) != 0;
+	public bool PrintToPdf(string fileName) {
+		ArgumentNullException.ThrowIfNull(fileName);
+		fixed (char* fileNameText = fileName) {
+			return WxKitNative.WebViewPrintToPDFString(Native, fileNameText, NativeString.Length(fileName)) != 0;
 		}
 	}
 
 	/// <summary>Saves the currently displayed page as a PDF file using the given print settings.</summary>
-	public bool PrintToPdf(string filePath, PrintData printData) {
-		ArgumentNullException.ThrowIfNull(filePath);
+	public bool PrintToPdf(string fileName, PrintData printData) {
+		ArgumentNullException.ThrowIfNull(fileName);
 		ArgumentNullException.ThrowIfNull(printData);
-		fixed (char* filePathText = filePath) {
-			return WxKitNative.WebViewPrintToPDFStringPrintData(Native, filePathText, NativeString.Length(filePath), printData.Native) != 0;
+		fixed (char* fileNameText = fileName) {
+			return WxKitNative.WebViewPrintToPDFStringPrintData(Native, fileNameText, NativeString.Length(fileName), printData.Native) != 0;
 		}
 	}
 

@@ -40,7 +40,8 @@ public unsafe partial class ListCtrl {
 /// <summary>
 /// The widths <see cref="ListCtrl.AppendColumn"/>, <see cref="ListCtrl.InsertColumn(int, string, ListColumnAlignment, int)"/>,
 /// and <see cref="ListCtrl.SetColumnWidth"/> take besides a number of pixels, which size a column
-/// to what it shows.
+/// to what it shows. A data view's and a tree list's columns take <see cref="ColumnWidth"/>'s,
+/// where -1 is the default width and -2 sizes the column.
 /// </summary>
 public static class ListColumnWidth {
 	/// <summary>

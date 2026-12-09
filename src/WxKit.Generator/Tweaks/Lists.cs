@@ -106,6 +106,10 @@ internal static class Lists {
 			.ParameterEnum("SetDragFlags", "flags", "DragFlags")
 			.ParameterEnum("GetDragFlags", "return", "DragFlags"));
 		tweaks.Class("wxDataViewIconText").ValueObject();
+		// An icon is a Bitmap, both ways, where wxWidgets takes a bitmap and gives back an icon. The
+		// properties and methods are written by hand in DataViewIcons.cs, from the icon wxWidgets gives.
+		tweaks.Class("wxDataViewIconText").Ignore("SetIcon").Internal("GetIcon", "SetBitmapBundle");
+		tweaks.Class("wxDataViewTreeCtrl").Internal("GetItemIcon", "GetItemExpandedIcon", "SetItemIcon", "SetItemExpandedIcon");
 		// The hand-written DataViewModel and VirtualListModel make directors, whose callbacks they
 		// give. A model is reference counted, so .NET releases its reference with DecRef. The
 		// virtual list model's base, wxDataViewListModel, answers the tree model's questions from

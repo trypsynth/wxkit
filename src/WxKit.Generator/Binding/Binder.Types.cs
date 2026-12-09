@@ -179,6 +179,10 @@ internal sealed partial class Binder {
 			case NumberConversion number when number == NumberConversion.Int && value == "wxID_ANY":
 				managed = "StandardId.Any";
 				return true;
+			// A header column's special widths are written as the hand-written ColumnWidth's.
+			case NumberConversion number when number == NumberConversion.Int && value is "wxCOL_WIDTH_DEFAULT" or "wxCOL_WIDTH_AUTOSIZE":
+				managed = value == "wxCOL_WIDTH_DEFAULT" ? "ColumnWidth.Default" : "ColumnWidth.AutoSize";
+				return true;
 			case NumberConversion number when number == NumberConversion.Double || number == NumberConversion.Float:
 				if (!double.TryParse(value.TrimEnd('f'), NumberStyles.Float, CultureInfo.InvariantCulture, out double floating)) return false;
 				managed = number == NumberConversion.Float ? $"{floating.ToString(CultureInfo.InvariantCulture)}f" : floating.ToString(CultureInfo.InvariantCulture);

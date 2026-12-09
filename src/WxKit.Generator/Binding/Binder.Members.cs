@@ -356,7 +356,9 @@ internal sealed partial class Binder {
 		BoundFunction? Find(string name) => functions.FirstOrDefault(function => function.Source.Name == name && !used.Contains(function));
 		foreach ((string propertyName, (string getterName, string? setterName)) in tweak.PropertyPairs) {
 			BoundFunction getter = Find(getterName) ?? throw new InvalidOperationException($"The getter {bound.CppName}::{getterName} of property {propertyName} could not be bound.");
-			BoundFunction? setter = setterName is null ? null : Find(setterName) ?? throw new InvalidOperationException($"The setter {bound.CppName}::{setterName} of property {propertyName} could not be bound.");
+			// Of overloaded setters, such as wxSpinCtrl's SetValue of a number and of text, the one
+			// that takes what the getter gives.
+			BoundFunction? setter = setterName is null ? null : functions.FirstOrDefault(function => function.Source.Name == setterName && !used.Contains(function) && function.Parameters.Count == 1 && function.Parameters[0].Conversion.Suffix == getter.Returns.Suffix) ?? Find(setterName) ?? throw new InvalidOperationException($"The setter {bound.CppName}::{setterName} of property {propertyName} could not be bound.");
 			used.Add(getter);
 			if (setter is not null) used.Add(setter);
 			bound.Properties.Add(new BoundProperty(Naming.Respell(propertyName, tweak.MemberWords), getter, setter));

@@ -12,19 +12,10 @@ public unsafe partial class DC : NativeObject {
 	/// <summary>Check if automatic bounding box updates are performed.</summary>
 	public bool AreAutomaticBoundingBoxUpdatesEnabled => WxKitNative.DCAreAutomaticBoundingBoxUpdatesEnabled(Native) != 0;
 
-	/// <summary>If supported by the platform and the type of DC, fetch the contents of the DC, or a subset of it, as a bitmap.</summary>
-	public Bitmap? AsBitmap => global::WxKit.Bitmap.Take(WxKitNative.DCGetAsBitmap(Native));
-
 	/// <summary>Gets the brush used for painting the background.</summary>
 	public Brush? Background {
 		get => global::WxKit.Brush.Take(WxKitNative.DCGetBackground(Native));
 		set => WxKitNative.DCSetBackground(Native, value is null ? null : value.Native);
-	}
-
-	/// <summary>Returns the current background mode: wxBRUSHSTYLE_SOLID or wxBRUSHSTYLE_TRANSPARENT.</summary>
-	public BrushStyle BackgroundMode {
-		get => (BrushStyle)WxKitNative.DCGetBackgroundMode(Native);
-		set => WxKitNative.DCSetBackgroundMode(Native, (int)value);
 	}
 
 	/// <summary>Gets the current brush.</summary>

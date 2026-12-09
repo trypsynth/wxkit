@@ -75,12 +75,6 @@ public unsafe partial class TextCtrl : Control {
 	/// <summary>Returns the number of lines in the text control buffer.</summary>
 	public int LineCount => WxKitNative.TextCtrlGetNumberOfLines(Native);
 
-	/// <summary>Returns the margins used by the control.</summary>
-	public Point Margins {
-		get => WxKitNative.TextCtrlGetMargins(Native);
-		set => WxKitNative.TextCtrlSetMarginsPoint(Native, value);
-	}
-
 	/// <summary>Returns the content of a multiline text control as RTF (Rich Text Formatted) text.</summary>
 	public string RtfValue {
 		get => NativeString.Take(WxKitNative.TextCtrlGetRTFValue(Native));
@@ -212,10 +206,10 @@ public unsafe partial class TextCtrl : Control {
 	}
 
 	/// <summary>Loads and displays the named file, if it exists.</summary>
-	public bool LoadFile(string fileName, int fileType = 0) {
+	public bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any) {
 		ArgumentNullException.ThrowIfNull(fileName);
 		fixed (char* fileNameText = fileName) {
-			return WxKitNative.TextCtrlLoadFile(Native, fileNameText, NativeString.Length(fileName), fileType) != 0;
+			return WxKitNative.TextCtrlLoadFile(Native, fileNameText, NativeString.Length(fileName), (int)fileType) != 0;
 		}
 	}
 
@@ -258,10 +252,10 @@ public unsafe partial class TextCtrl : Control {
 	}
 
 	/// <summary>Saves the contents of the control in a text file.</summary>
-	public bool SaveFile(string fileName = "", int fileType = 0) {
+	public bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any) {
 		ArgumentNullException.ThrowIfNull(fileName);
 		fixed (char* fileNameText = fileName) {
-			return WxKitNative.TextCtrlSaveFile(Native, fileNameText, NativeString.Length(fileName), fileType) != 0;
+			return WxKitNative.TextCtrlSaveFile(Native, fileNameText, NativeString.Length(fileName), (int)fileType) != 0;
 		}
 	}
 
