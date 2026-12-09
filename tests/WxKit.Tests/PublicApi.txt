@@ -418,6 +418,7 @@ class WxKit.Bitmap : NativeObject
     int Depth { get; }
     int Height { get; }
     int Width { get; }
+    nint NativeHandle { get; }
     static Bitmap FromDipSize(Size size, double scale, int depth = -1)
     static Bitmap FromLogicalSize(Size size, double scale, int depth = -1)
     static Bitmap? FromFile(string fileName, BitmapType? type = null)
@@ -2605,6 +2606,7 @@ class WxKit.Icon : NativeObject
     int Depth { get; }
     int Height { get; }
     int Width { get; }
+    nint NativeHandle { get; }
     static Icon FromBitmap(Bitmap bitmap)
     static Icon? FromFile(string fileName, BitmapType? type = null, Size? desiredSize = null)
 class WxKit.IconizeEvent : Event
@@ -2620,6 +2622,7 @@ class WxKit.Image : NativeObject
     BitmapType Type { get; set; }
     Color GetRgb(Point pixel)
     Color? MaskColor { get; set; }
+    Image(Size size, ReadOnlySpan<byte> rgb, ReadOnlySpan<byte> alpha = null)
     Image(Size size, bool clear = true)
     Image(int width, int height, bool clear = true)
     Image? Blur(int blurRadius)
@@ -2653,6 +2656,8 @@ class WxKit.Image : NativeObject
     bool SaveFile(string fileName, string mimeType)
     bool SetMaskFromImage(Image mask, Color color)
     byte GetAlpha(Point pixel)
+    byte[] GetRgbData()
+    byte[]? GetAlphaData()
     int GetOptionInt(string name)
     int Height { get; }
     int Width { get; }
@@ -2688,10 +2693,12 @@ class WxKit.Image : NativeObject
     void Resize(Size size, Point position, Color? border = null)
     void RotateHue(double angle)
     void SetAlpha(Point pixel, byte alpha)
+    void SetAlphaData(ReadOnlySpan<byte> alpha)
     void SetOption(string name, int value)
     void SetOption(string name, string value)
     void SetRgb(Point pixel, Color color)
     void SetRgb(Rect rect, Color color)
+    void SetRgbData(ReadOnlySpan<byte> rgb)
 enum WxKit.ImageAlphaBlendMode : int
     Compose = 1
     Over = 0
@@ -3275,10 +3282,14 @@ class WxKit.MemoryDC : DC
     MemoryDC(DC dc)
     void SelectObjectAsSource(Bitmap bitmap)
 sealed class WxKit.Menu : EvtHandler, IDisposable
+    IReadOnlyList<MenuItem> Items { get; }
     Menu()
     MenuItem Append(int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal)
     MenuItem AppendSeparator()
     MenuItem AppendSubMenu(Menu submenu, string text, string help = "")
+    MenuItem? FindItem(int id)
+    MenuItem? FindItem(string label)
+    int ItemCount { get; }
     void Dispose()
 class WxKit.MenuBar : Window
     Frame? Frame { get; }
@@ -8883,6 +8894,7 @@ sealed class WxKit.Translations : IDisposable
     bool AddCatalog(string domain)
     bool AddStdCatalog()
     bool IsLoaded(string domain)
+    static Translations Use(Assembly assembly, string domain, string? language = null)
     static Translations Use(string domain, string? language = null)
     static Translations? Current { get; set; }
     static string Translate(string text)
@@ -8890,6 +8902,7 @@ sealed class WxKit.Translations : IDisposable
     static string TranslatePlural(string singular, string plural, long n)
     static string TranslatePluralInContext(string context, string singular, string plural, long n)
     static void AddCatalogLookupPathPrefix(string folder)
+    string? Domain { get; set; }
     string? GetBestTranslation(string domain)
     string? GetHeaderValue(string header, string domain = "")
     string? Language { get; set; }

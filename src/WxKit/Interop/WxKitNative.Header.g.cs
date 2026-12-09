@@ -224,6 +224,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ToolBarToolGetToolBar(WxkToolBarTool* tool);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Menu_FindItemByLabel")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenuItem* MenuFindItemByLabel(WxkMenu* menu, char* label, nuint labelLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_CredentialEntryDialog_GetUserName")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* CredentialEntryDialogGetUserName(WxkWindow* dialog);
@@ -476,6 +480,26 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ImageAddAllHandlers();
 
+	[LibraryImport(Library, EntryPoint = "wxk_Image_NewData")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* ImageNewData(int width, int height, byte* rgb, byte* alpha);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Image_GetData")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte* ImageGetData(WxkObject* image);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Image_SetData")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ImageSetData(WxkObject* image, byte* rgb);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Image_GetAlphaData")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte* ImageGetAlphaData(WxkObject* image);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Image_SetAlphaData")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ImageSetAlphaData(WxkObject* image, byte* alpha);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Image_LoadData")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ImageLoadData(WxkObject* image, byte* data, nuint length, int type, int index);
@@ -487,6 +511,22 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Log_Enable")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte LogEnable(byte enable);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_GetHandle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void* BitmapGetHandle(WxkObject* bitmap);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Icon_GetHandle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void* IconGetHandle(WxkObject* icon);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Image_CanSave")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte ImageCanSave(int type, char* mimeType, nuint mimeTypeLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_CanSave")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte BitmapCanSave(int type);
 
 	[LibraryImport(Library, EntryPoint = "wxk_App_SetAppearance")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -606,11 +646,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Translations_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* TranslationsGetString(char* text, nuint textLength, char* context, nuint contextLength);
+	public static partial WxkString* TranslationsGetString(char* text, nuint textLength, char* context, nuint contextLength, char* domain, nuint domainLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Translations_GetPluralString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* TranslationsGetPluralString(char* singular, nuint singularLength, uint n, char* context, nuint contextLength);
+	public static partial WxkString* TranslationsGetPluralString(char* singular, nuint singularLength, uint n, char* context, nuint contextLength, char* domain, nuint domainLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_UILocale_UseDefault")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

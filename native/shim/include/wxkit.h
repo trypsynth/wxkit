@@ -268,6 +268,10 @@ WXK_FUNCTION(void) wxk_Window_SetValidator(wxk_Window* window, wxk_Object* valid
 // isn't generated, as the toolbar's other members are.
 WXK_FUNCTION(wxk_Window*) wxk_ToolBarTool_GetToolBar(wxk_ToolBarTool* tool) WXK_NOEXCEPT;
 
+// The item with a label, in a menu or its submenus, compared and searched for as wxMenu::FindItem
+// does, or null when there is none. wxMenu::FindItem gives the item's id, which other items can share.
+WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_FindItemByLabel(wxk_Menu* menu, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
+
 // A credential dialog's user name and password, as strings.
 WXK_FUNCTION(wxk_String*) wxk_CredentialEntryDialog_GetUserName(wxk_Window* dialog) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CredentialEntryDialog_SetUserName(wxk_Window* dialog, const char16_t* user, size_t userLength) WXK_NOEXCEPT;
@@ -447,6 +451,15 @@ WXK_FUNCTION(void) wxk_Image_AddXpmHandler(void) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Image_AddIconHandler(void) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Image_AddAllHandlers(void) WXK_NOEXCEPT;
 
+// An image's pixels as bytes: three for each pixel's color, red, green, and blue, and one for its
+// alpha, row by row from the top left. The image copies what it is given, and the bytes it gives
+// are its own, for as long as it is not changed.
+WXK_FUNCTION(wxk_Object*) wxk_Image_NewData(int32_t width, int32_t height, const uint8_t* rgb, const uint8_t* alpha) WXK_NOEXCEPT;
+WXK_FUNCTION(const uint8_t*) wxk_Image_GetData(wxk_Object* image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Image_SetData(wxk_Object* image, const uint8_t* rgb) WXK_NOEXCEPT;
+WXK_FUNCTION(const uint8_t*) wxk_Image_GetAlphaData(wxk_Object* image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Image_SetAlphaData(wxk_Object* image, const uint8_t* alpha) WXK_NOEXCEPT;
+
 // Loads an image from the bytes of a file in a format whose handler was added, and returns whether
 // it could. A failure is not logged.
 WXK_FUNCTION(uint8_t) wxk_Image_LoadData(wxk_Object* image, const uint8_t* data, size_t length, int32_t type, int32_t index) WXK_NOEXCEPT;
@@ -456,6 +469,14 @@ WXK_FUNCTION(uint8_t*) wxk_Image_SaveData(wxk_Object* image, int32_t type, size_
 // Turns wxWidgets' logging on or off, and returns whether it was on, so that a file whose failure
 // to load the caller is told of doesn't show the user an error dialog.
 WXK_FUNCTION(uint8_t) wxk_Log_Enable(uint8_t enable) WXK_NOEXCEPT;
+// A bitmap's own handle: an HBITMAP on Windows, the CGContextRef its pixels are in on macOS, and a
+// GdkPixbuf* on Linux, or null when the bitmap has none. The bitmap keeps it.
+WXK_FUNCTION(void*) wxk_Bitmap_GetHandle(wxk_Object* bitmap) WXK_NOEXCEPT;
+// An icon's own handle: an HICON on Windows, and elsewhere, where an icon is a bitmap, what
+// wxk_Bitmap_GetHandle gives. The icon keeps it.
+WXK_FUNCTION(void*) wxk_Icon_GetHandle(wxk_Object* icon) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Image_CanSave(int32_t type, const char16_t* mimeType, size_t mimeTypeLength) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Bitmap_CanSave(int32_t type) WXK_NOEXCEPT;
 
 // The desktop. Its free functions, such as wxBell, are generated, as wxk_Desktop_Bell, and so
 // are wxDisplay's and the other classes' that aren't wxObjects, each a handle of its own type.
@@ -541,11 +562,11 @@ WXK_FUNCTION(wxk_StringArray*) wxk_Translations_GetAvailableTranslations(wxk_Tra
 WXK_FUNCTION(wxk_String*) wxk_Translations_GetBestTranslation(wxk_Translations* translations, const char16_t* domain, size_t domainLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_Translations_GetHeaderValue(wxk_Translations* translations, const char16_t* header, size_t headerLength, const char16_t* domain, size_t domainLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Translations_AddCatalogLookupPathPrefix(const char16_t* prefix, size_t prefixLength) WXK_NOEXCEPT;
-// The global translations' translation of text, in context when it is not empty, from any catalog,
-// or null when there is none.
-WXK_FUNCTION(wxk_String*) wxk_Translations_GetString(const char16_t* text, size_t textLength, const char16_t* context, size_t contextLength) WXK_NOEXCEPT;
+// The global translations' translation of text, in context when it is not empty, from the domain's
+// catalog, or from any catalog when the domain is empty, or null when there is none.
+WXK_FUNCTION(wxk_String*) wxk_Translations_GetString(const char16_t* text, size_t textLength, const char16_t* context, size_t contextLength, const char16_t* domain, size_t domainLength) WXK_NOEXCEPT;
 // The same for the plural form for n of the string whose singular is singular.
-WXK_FUNCTION(wxk_String*) wxk_Translations_GetPluralString(const char16_t* singular, size_t singularLength, uint32_t n, const char16_t* context, size_t contextLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_Translations_GetPluralString(const char16_t* singular, size_t singularLength, uint32_t n, const char16_t* context, size_t contextLength, const char16_t* domain, size_t domainLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_UILocale_UseDefault(void) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_UILocale_GetCurrentName(void) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_StringArray*) wxk_UILocale_GetPreferredUILanguages(void) WXK_NOEXCEPT;
