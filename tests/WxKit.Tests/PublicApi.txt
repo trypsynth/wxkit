@@ -1230,7 +1230,7 @@ class WxKit.DataViewCtrl : Control
     int CountPerPage { get; }
     int GetColumnPosition(DataViewColumn column)
     int Indent { get; set; }
-    int SelectedItemsCount { get; }
+    int SelectedItemCount { get; }
     void Collapse(DataViewItem item)
     void EditItem(DataViewItem item, DataViewColumn column)
     void EnsureVisible(DataViewItem item, DataViewColumn? column = null)
@@ -2506,8 +2506,8 @@ readonly record struct WxKit.GridPosition : IEquatable<GridPosition>
 class WxKit.GridSizer : Sizer
     GridSizer(int columns, Size gap = null)
     int Columns { get; set; }
-    int EffectiveColumnsCount { get; }
-    int EffectiveRowsCount { get; }
+    int EffectiveColumnCount { get; }
+    int EffectiveRowCount { get; }
     int HorizontalGap { get; set; }
     int Rows { get; set; }
     int VerticalGap { get; set; }
@@ -3034,7 +3034,7 @@ class WxKit.ListCtrl : Control
     Color? GetItemTextColor(int item)
     Color? TextColor { get; set; }
     Font? GetItemFont(int item)
-    IReadOnlyList<int> ColumnsOrder { get; set; }
+    IReadOnlyList<int> ColumnOrder { get; set; }
     ListCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, ListCtrlStyle style = ListCtrlStyle.Icon)
     ListCtrlStyle Style { get; set; }
     ListItem? GetColumn(int column)

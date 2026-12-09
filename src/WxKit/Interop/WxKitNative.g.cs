@@ -11266,10 +11266,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ToolBarToggleTool(WxkWindow* self, int toolId, byte toggle);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolsCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nuint ToolBarGetToolsCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetMargins")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size ToolBarGetMargins(WxkWindow* self);
@@ -11305,6 +11301,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size ToolBarGetToolSize(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolsCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint ToolBarGetToolsCount(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

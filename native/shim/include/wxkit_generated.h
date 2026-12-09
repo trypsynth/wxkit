@@ -3348,7 +3348,6 @@ WXK_FUNCTION(void) wxk_ToolBar_SetToolLongHelp(wxk_Window* self, int32_t toolId,
 WXK_FUNCTION(void) wxk_ToolBar_SetToolNormalBitmap(wxk_Window* self, int32_t id, const wxk_Object* bitmap) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolShortHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_ToggleTool(wxk_Window* self, int32_t toolId, uint8_t toggle) WXK_NOEXCEPT;
-WXK_FUNCTION(size_t) wxk_ToolBar_GetToolsCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetMargins(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetMargins(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetToolBitmapSize(wxk_Window* self) WXK_NOEXCEPT;
@@ -3358,6 +3357,7 @@ WXK_FUNCTION(void) wxk_ToolBar_SetToolPacking(wxk_Window* self, int32_t packing)
 WXK_FUNCTION(int32_t) wxk_ToolBar_GetToolSeparation(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolSeparation(wxk_Window* self, int32_t separation) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetToolSize(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(size_t) wxk_ToolBar_GetToolsCount(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxToolBarToolBase
 

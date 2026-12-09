@@ -56,7 +56,7 @@ public unsafe partial class DataViewCtrl : Control {
 	public Window? MainWindow => ObjectRegistry.Wrap<Window>(WxKitNative.DataViewCtrlGetMainWindow(Native));
 
 	/// <summary>Returns the number of currently selected items.</summary>
-	public int SelectedItemsCount => WxKitNative.DataViewCtrlGetSelectedItemsCount(Native);
+	public int SelectedItemCount => WxKitNative.DataViewCtrlGetSelectedItemsCount(Native);
 
 	/// <summary>Returns first selected item or an invalid item if none is selected.</summary>
 	public DataViewItem Selection => new global::WxKit.DataViewItem(WxKitNative.DataViewCtrlGetSelection(Native));

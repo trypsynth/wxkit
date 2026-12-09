@@ -57,7 +57,7 @@ public class SelectionTests {
 		list.InsertColumn(0, "Name");
 		list.InsertColumn(1, "Size");
 		list.InsertColumn(2, "Kind");
-		list.ColumnsOrder = [2, 0, 1];
-		Assert.Equal([2, 0, 1], list.ColumnsOrder);
+		list.ColumnOrder = [2, 0, 1];
+		Assert.Equal([2, 0, 1], list.ColumnOrder);
 	});
 }

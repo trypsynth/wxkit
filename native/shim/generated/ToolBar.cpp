@@ -132,10 +132,6 @@ WXK_FUNCTION(void) wxk_ToolBar_ToggleTool(wxk_Window* self, int32_t toolId, uint
 	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->ToggleTool(static_cast<int>(toolId), toggle != 0); });
 }
 
-WXK_FUNCTION(size_t) wxk_ToolBar_GetToolsCount(wxk_Window* self) noexcept {
-	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolsCount()); });
-}
-
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetMargins(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Size>(wxk_Size{-1, -1}, [&]() -> wxk_Size { return wxk::ToSize(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetMargins()); });
 }
@@ -170,5 +166,9 @@ WXK_FUNCTION(void) wxk_ToolBar_SetToolSeparation(wxk_Window* self, int32_t separ
 
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetToolSize(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Size>(wxk_Size{-1, -1}, [&]() -> wxk_Size { return wxk::ToSize(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolSize()); });
+}
+
+WXK_FUNCTION(size_t) wxk_ToolBar_GetToolsCount(wxk_Window* self) noexcept {
+	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolsCount()); });
 }
 

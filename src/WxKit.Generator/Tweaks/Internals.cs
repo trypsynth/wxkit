@@ -211,8 +211,6 @@ internal static class Internals {
 		tweaks.Class("wxSpinEvent").Property("Value", "GetPosition");
 		tweaks.Class("wxListItem").Property("Index", "GetId", "SetId").Property("Alignment", "GetAlign", "SetAlign");
 		tweaks.Class("wxFileCtrlEvent").Property("FileName", "GetFile").Property("FileNames", "GetFiles");
-		tweaks.Class("wxStatusBar").Property("FieldCount", "GetFieldsCount", "SetFieldsCount");
-		tweaks.Class("wxToolBar").Property("ToolCount", "GetToolsCount");
 		tweaks.Class("wxTextCtrl").Property("LineCount", "GetNumberOfLines");
 		tweaks.Class("wxStyledTextCtrl").Property("LineCount", "GetNumberOfLines");
 		tweaks.Class("wxRadioBox").Rename("Enable", "EnableItem").Rename("Show", "ShowItem");

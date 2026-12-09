@@ -24,7 +24,7 @@ public unsafe partial class ListCtrl : Control {
 	public int ColumnCount => WxKitNative.ListCtrlGetColumnCount(Native);
 
 	/// <summary>Returns the array containing the orders of all columns.</summary>
-	public IReadOnlyList<int> ColumnsOrder {
+	public IReadOnlyList<int> ColumnOrder {
 		get => NativeNumbers.TakeInts(WxKitNative.ListCtrlGetColumnsOrder(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);
