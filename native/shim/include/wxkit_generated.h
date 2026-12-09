@@ -1218,8 +1218,8 @@ WXK_FUNCTION(uint8_t) wxk_IconizeEvent_IsIconized(wxk_Event* self) WXK_NOEXCEPT;
 
 // wxIdleEvent
 
-WXK_FUNCTION(void) wxk_IdleEvent_RequestMore(wxk_Event* self, uint8_t needMore) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_IdleEvent_MoreRequested(wxk_Event* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_IdleEvent_RequestMore(wxk_Event* self, uint8_t needMore) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_IdleEvent_GetMode(void) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_IdleEvent_SetMode(int32_t mode) WXK_NOEXCEPT;
 
@@ -1303,6 +1303,8 @@ WXK_FUNCTION(wxk_String*) wxk_Image_GetImageExtWildcard(void) WXK_NOEXCEPT;
 
 WXK_FUNCTION(wxk_Window*) wxk_InfoBar_new(wxk_Window* parent, int32_t id, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_SetShowHideEffects(wxk_Window* self, int32_t showEffect, int32_t hideEffect) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_InfoBar_GetShowEffect(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_InfoBar_GetHideEffect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_ShowCheckBox(wxk_Window* self, const char16_t* checkBoxText, size_t checkBoxTextLength, uint8_t isChecked) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_AddButton(wxk_Window* self, int32_t buttonId, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_Dismiss(wxk_Window* self) WXK_NOEXCEPT;
@@ -1310,8 +1312,6 @@ WXK_FUNCTION(void) wxk_InfoBar_RemoveButton(wxk_Window* self, int32_t buttonId) 
 WXK_FUNCTION(void) wxk_InfoBar_ShowMessage(wxk_Window* self, const char16_t* message, size_t messageLength, int32_t icon) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetButtonId(wxk_Window* self, size_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_InfoBar_HasButtonId(wxk_Window* self, int32_t buttonId) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_InfoBar_GetShowEffect(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_InfoBar_GetHideEffect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetEffectDuration(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_SetEffectDuration(wxk_Window* self, int32_t duration) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_InfoBar_IsCheckBoxChecked(wxk_Window* self) WXK_NOEXCEPT;
@@ -1510,13 +1510,13 @@ WXK_FUNCTION(void) wxk_ListItem_SetWidth(wxk_Object* self, int32_t width) WXK_NO
 
 WXK_FUNCTION(wxk_Window*) wxk_ListView_new(void* userdata, wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListView_ClearColumnImage(wxk_Window* self, int32_t column) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ListView_Focus(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListView_GetNextSelected(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListView_IsSelected(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListView_Select(wxk_Window* self, int32_t index, uint8_t select) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListView_SetColumnImage(wxk_Window* self, int32_t column, int32_t image) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_ListView_GetFirstSelected(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListView_GetFocusedItem(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListView_Focus(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_ListView_GetFirstSelected(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxListbook
 
@@ -3703,7 +3703,6 @@ WXK_FUNCTION(void) wxk_Window_EnableFocusFromKeyboard(wxk_Window* self) WXK_NOEX
 WXK_FUNCTION(void) wxk_Window_SetCanFocus(wxk_Window* self, uint8_t canFocus) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_EnableVisibleFocus(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetFocus(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_EnableInputMethod(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_UpdateInputMethodCursorRect(wxk_Window* self, wxk_Rect rect) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_DestroyChildren(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_Window_FindWindow_Int(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
@@ -3820,11 +3819,12 @@ WXK_FUNCTION(uint8_t) wxk_Window_InheritsBackgroundColour(wxk_Window* self) WXK_
 WXK_FUNCTION(uint8_t) wxk_Window_InheritsForegroundColour(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_GetThemeEnabled(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetThemeEnabled(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Window_IsInputMethodEnabled(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Window_EnableInputMethod(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_IsFocusable(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_CanAcceptFocus(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_CanAcceptFocusFromKeyboard(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_HasFocus(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Window_IsInputMethodEnabled(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Rect) wxk_Window_GetInputMethodCursorRect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_WindowList*) wxk_Window_GetChildren(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_Window_GetGrandParent(wxk_Window* self) WXK_NOEXCEPT;

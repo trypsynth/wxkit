@@ -2610,9 +2610,8 @@ class WxKit.Icon : NativeObject
 class WxKit.IconizeEvent : Event
     bool IsIconized { get; }
 class WxKit.IdleEvent : Event
-    bool IsMoreRequested { get; }
+    bool IsMoreRequested { get; set; }
     static IdleMode Mode { get; set; }
-    void RequestMore(bool needMore = true)
 enum WxKit.IdleMode : int
     All = 0
     Specified = 1
@@ -2713,8 +2712,8 @@ enum WxKit.ImageResizeQuality : int
     Normal = 0
 class WxKit.InfoBar : Control
     InfoBar(Window parent, int id = -1, WindowStyle style = WindowStyle.None)
-    ShowEffect HideEffect { get; }
-    ShowEffect ShowEffect { get; }
+    ShowEffect HideEffect { get; set; }
+    ShowEffect ShowEffect { get; set; }
     TimeSpan EffectDuration { get; set; }
     bool HasButtonId(int buttonId)
     bool IsCheckBoxChecked { get; }
@@ -2723,7 +2722,6 @@ class WxKit.InfoBar : Control
     void AddButton(int buttonId, string label = "")
     void Dismiss()
     void RemoveButton(int buttonId)
-    void SetShowHideEffects(ShowEffect showEffect, ShowEffect hideEffect)
     void ShowCheckBox(string checkBoxText, bool isChecked)
     void ShowMessage(string message, MessageIcon icon = MessageIcon.Information)
 class WxKit.InitDialogEvent : Event
@@ -3228,10 +3226,9 @@ class WxKit.ListView : ListCtrl
     ListView(Window parent, int id = -1, Point? position = null, Size? size = null, ListCtrlStyle style = ListCtrlStyle.Report)
     bool IsSelected(int index)
     int FirstSelected { get; }
-    int FocusedItem { get; }
+    int FocusedItem { get; set; }
     int GetNextSelected(int item)
     void ClearColumnImage(int column)
-    void Focus(int index)
     void Select(int index, bool select = true)
     void SetColumnImage(int column, int image)
 class WxKit.Listbook : BookCtrlBase
@@ -9391,7 +9388,7 @@ class WxKit.Window : EvtHandler
     bool IsEnabled { get; set; }
     bool IsFocusable { get; }
     bool IsFrozen { get; }
-    bool IsInputMethodEnabled { get; }
+    bool IsInputMethodEnabled { get; set; }
     bool IsRetained { get; }
     bool IsScrollBarAlwaysShown(Orientation orientation)
     bool IsShown { get; }
@@ -9495,7 +9492,6 @@ class WxKit.Window : EvtHandler
     void DisableFocusFromKeyboard()
     void DragAcceptFiles(bool accept)
     void EnableFocusFromKeyboard()
-    void EnableInputMethod(bool enable = true)
     void EnableVisibleFocus(bool enable)
     void EndRepositioningChildren()
     void Fit()

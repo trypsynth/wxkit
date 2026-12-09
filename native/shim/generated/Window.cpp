@@ -45,10 +45,6 @@ WXK_FUNCTION(void) wxk_Window_SetFocus(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->SetFocus(); });
 }
 
-WXK_FUNCTION(void) wxk_Window_EnableInputMethod(wxk_Window* self, uint8_t enable) noexcept {
-	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->EnableInputMethod(enable != 0); });
-}
-
 WXK_FUNCTION(void) wxk_Window_UpdateInputMethodCursorRect(wxk_Window* self, wxk_Rect rect) noexcept {
 	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->UpdateInputMethodCursorRect(wxk::FromRect(rect)); });
 }
@@ -527,6 +523,14 @@ WXK_FUNCTION(void) wxk_Window_SetThemeEnabled(wxk_Window* self, uint8_t enable) 
 	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->SetThemeEnabled(enable != 0); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_Window_IsInputMethodEnabled(wxk_Window* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->IsInputMethodEnabled()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(void) wxk_Window_EnableInputMethod(wxk_Window* self, uint8_t enable) noexcept {
+	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->EnableInputMethod(enable != 0); });
+}
+
 WXK_FUNCTION(uint8_t) wxk_Window_IsFocusable(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->IsFocusable()) ? 1 : 0; });
 }
@@ -541,10 +545,6 @@ WXK_FUNCTION(uint8_t) wxk_Window_CanAcceptFocusFromKeyboard(wxk_Window* self) no
 
 WXK_FUNCTION(uint8_t) wxk_Window_HasFocus(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->HasFocus()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_Window_IsInputMethodEnabled(wxk_Window* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->IsInputMethodEnabled()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(wxk_Rect) wxk_Window_GetInputMethodCursorRect(wxk_Window* self) noexcept {

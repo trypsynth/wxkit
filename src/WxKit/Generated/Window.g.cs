@@ -173,7 +173,10 @@ public unsafe partial class Window : EvtHandler {
 	public bool IsFrozen => WxKitNative.WindowIsFrozen(Native) != 0;
 
 	/// <summary>Return true if input method is enabled for this window.</summary>
-	public bool IsInputMethodEnabled => WxKitNative.WindowIsInputMethodEnabled(Native) != 0;
+	public bool IsInputMethodEnabled {
+		get => WxKitNative.WindowIsInputMethodEnabled(Native) != 0;
+		set => WxKitNative.WindowEnableInputMethod(Native, value ? (byte)1 : (byte)0);
+	}
 
 	/// <summary>Returns true if the window is retained, false otherwise.</summary>
 	public bool IsRetained => WxKitNative.WindowIsRetained(Native) != 0;
@@ -577,9 +580,6 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Allow giving focus to this window using the keyboard navigation keys.</summary>
 	public void EnableFocusFromKeyboard() => WxKitNative.WindowEnableFocusFromKeyboard(Native);
-
-	/// <summary>Enable or disable input method for this window.</summary>
-	public void EnableInputMethod(bool enable = true) => WxKitNative.WindowEnableInputMethod(Native, enable ? (byte)1 : (byte)0);
 
 	/// <summary>Request generation of touch events for this window.</summary>
 	public bool EnableTouchEvents(TouchEvents eventsMask) => WxKitNative.WindowEnableTouchEvents(Native, (int)eventsMask) != 0;

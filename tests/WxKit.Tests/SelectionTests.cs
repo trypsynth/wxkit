@@ -60,4 +60,14 @@ public class SelectionTests {
 		list.ColumnOrder = [2, 0, 1];
 		Assert.Equal([2, 0, 1], list.ColumnOrder);
 	});
+
+	[Fact]
+	public Task FocusesAListItem() => Gui.WithFrame(frame => {
+		ListView list = new(frame);
+		list.InsertColumn(0, "Name");
+		list.InsertItem(0, "One");
+		list.InsertItem(1, "Two");
+		list.FocusedItem = 1;
+		Assert.Equal(1, list.FocusedItem);
+	});
 }

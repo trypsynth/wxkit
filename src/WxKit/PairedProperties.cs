@@ -24,6 +24,20 @@ public unsafe partial class BookCtrlBase {
 	}
 }
 
+public unsafe partial class InfoBar {
+	/// <summary>The effect the info bar shows with. Wraps GetShowEffect and SetShowHideEffects.</summary>
+	public ShowEffect ShowEffect {
+		get => (ShowEffect)WxKitNative.InfoBarGetShowEffect(Native);
+		set => WxKitNative.InfoBarSetShowHideEffects(Native, (int)value, WxKitNative.InfoBarGetHideEffect(Native));
+	}
+
+	/// <summary>The effect the info bar hides with. Wraps GetHideEffect and SetShowHideEffects.</summary>
+	public ShowEffect HideEffect {
+		get => (ShowEffect)WxKitNative.InfoBarGetHideEffect(Native);
+		set => WxKitNative.InfoBarSetShowHideEffects(Native, WxKitNative.InfoBarGetShowEffect(Native), (int)value);
+	}
+}
+
 public unsafe partial class Image {
 	/// <summary>
 	/// The color that is see-through where the image has no alpha, or null when it has no such

@@ -157,7 +157,7 @@ internal static class Internals {
 		// Booleans a method gave, which are properties named as IsChecked is.
 		tweaks.Class("wxCheckBox").Property("IsThreeState", "Is3State").Property("IsThirdStateAllowedForUser", "Is3rdStateAllowedForUser");
 		tweaks.Class("wxListCtrl").Property("IsInReportView", "InReportView");
-		tweaks.Class("wxIdleEvent").Property("IsMoreRequested", "MoreRequested");
+		tweaks.Class("wxIdleEvent").Property("IsMoreRequested", "MoreRequested", "RequestMore");
 		tweaks.Class("wxWindow").Property("InheritsBackgroundColor", "InheritsBackgroundColour").Property("InheritsForegroundColor", "InheritsForegroundColour").Property("IsThemeEnabled", "GetThemeEnabled", "SetThemeEnabled");
 		tweaks.Class("wxCollapsiblePaneEvent").Property("IsCollapsed", "GetCollapsed");
 		tweaks.Class("wxButton").Property("IsAuthenticationNeeded", "GetAuthNeeded", "SetAuthNeeded");
@@ -279,6 +279,10 @@ internal static class Internals {
 		// The origins are written by hand, since the setters take x and y.
 		tweaks.Class("wxDC").Internal("GetDeviceOrigin", "SetDeviceOrigin", "GetLogicalOrigin", "SetLogicalOrigin");
 		tweaks.Class("wxMemoryDC").Property("SelectedBitmap", "GetSelectedBitmap", "SelectObject");
+		tweaks.Class("wxListView").Property("FocusedItem", "GetFocusedItem", "Focus");
+		tweaks.Class("wxWindow").Property("IsInputMethodEnabled", "IsInputMethodEnabled", "EnableInputMethod");
+		// An info bar's effects are set together, so each setter is written by hand, in PairedProperties.cs.
+		tweaks.Class("wxInfoBar").Internal("GetShowEffect", "GetHideEffect", "SetShowHideEffects");
 	}
 
 	// Members that only repeat another, which is the one to use.

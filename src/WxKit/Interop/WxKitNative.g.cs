@@ -3802,13 +3802,13 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte IconizeEventIsIconized(WxkEvent* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_IdleEvent_RequestMore")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void IdleEventRequestMore(WxkEvent* self, byte needMore);
-
 	[LibraryImport(Library, EntryPoint = "wxk_IdleEvent_MoreRequested")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte IdleEventMoreRequested(WxkEvent* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_IdleEvent_RequestMore")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void IdleEventRequestMore(WxkEvent* self, byte needMore);
 
 	[LibraryImport(Library, EntryPoint = "wxk_IdleEvent_GetMode")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4118,6 +4118,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void InfoBarSetShowHideEffects(WxkWindow* self, int showEffect, int hideEffect);
 
+	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetShowEffect")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int InfoBarGetShowEffect(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetHideEffect")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int InfoBarGetHideEffect(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_ShowCheckBox")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void InfoBarShowCheckBox(WxkWindow* self, char* checkBoxText, nuint checkBoxTextLength, byte isChecked);
@@ -4145,14 +4153,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_HasButtonId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte InfoBarHasButtonId(WxkWindow* self, int buttonId);
-
-	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetShowEffect")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int InfoBarGetShowEffect(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetHideEffect")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int InfoBarGetHideEffect(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetEffectDuration")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4874,10 +4874,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListViewClearColumnImage(WxkWindow* self, int column);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListView_Focus")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListViewFocus(WxkWindow* self, int index);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListView_GetNextSelected")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ListViewGetNextSelected(WxkWindow* self, int item);
@@ -4894,13 +4890,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListViewSetColumnImage(WxkWindow* self, int column, int image);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListView_GetFirstSelected")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListViewGetFirstSelected(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListView_GetFocusedItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ListViewGetFocusedItem(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListView_Focus")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ListViewFocus(WxkWindow* self, int index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListView_GetFirstSelected")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int ListViewGetFirstSelected(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Listbook_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12518,10 +12518,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowSetFocus(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Window_EnableInputMethod")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void WindowEnableInputMethod(WxkWindow* self, byte enable);
-
 	[LibraryImport(Library, EntryPoint = "wxk_Window_UpdateInputMethodCursorRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowUpdateInputMethodCursorRect(WxkWindow* self, Rect rect);
@@ -12986,6 +12982,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowSetThemeEnabled(WxkWindow* self, byte enable);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Window_IsInputMethodEnabled")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte WindowIsInputMethodEnabled(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Window_EnableInputMethod")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void WindowEnableInputMethod(WxkWindow* self, byte enable);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Window_IsFocusable")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowIsFocusable(WxkWindow* self);
@@ -13001,10 +13005,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Window_HasFocus")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowHasFocus(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Window_IsInputMethodEnabled")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte WindowIsInputMethodEnabled(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_GetInputMethodCursorRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
