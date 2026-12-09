@@ -322,8 +322,8 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_ACTIVATE event. See wxActivateEvent.</summary>
 	public event EventHandler<ActivateEvent>? Activated {
-		add => AddHandler(EventType.Activate, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Activate, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Activated, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Activated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_CHAR_HOOK event. See wxKeyEvent.</summary>
@@ -334,14 +334,14 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_CHAR event. See wxKeyEvent.</summary>
 	public event EventHandler<KeyEvent>? CharTyped {
-		add => AddHandler(EventType.Char, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Char, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CharTyped, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CharTyped, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_CHILD_FOCUS event. See wxChildFocusEvent.</summary>
 	public event EventHandler<ChildFocusEvent>? ChildFocused {
-		add => AddHandler(EventType.ChildFocus, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ChildFocus, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ChildFocused, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ChildFocused, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A right click (or other context menu command depending on platform) has been detected. See wxContextMenuEvent.</summary>
@@ -376,14 +376,14 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_HELP event. See wxHelpEvent.</summary>
 	public event EventHandler<HelpEvent>? HelpRequested {
-		add => AddHandler(EventType.Help, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Help, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.HelpRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.HelpRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_HOTKEY event (a hot key RegisterHotKey registered has been pressed, anywhere on the system). The event's Id is the hot key's id. See wxKeyEvent.</summary>
 	public event EventHandler<KeyEvent>? HotKeyPressed {
-		add => AddHandler(EventType.HotKey, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.HotKey, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.HotKeyPressed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.HotKeyPressed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_IDLE event. See wxIdleEvent.</summary>
@@ -454,20 +454,20 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_ENTER_WINDOW event.</summary>
 	public event EventHandler<MouseEvent>? MouseEntered {
-		add => AddHandler(EventType.EnterWindow, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.EnterWindow, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MouseEntered, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MouseEntered, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LEAVE_WINDOW event.</summary>
 	public event EventHandler<MouseEvent>? MouseLeft {
-		add => AddHandler(EventType.LeaveWindow, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.LeaveWindow, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MouseLeft, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MouseLeft, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOTION event.</summary>
 	public event EventHandler<MouseEvent>? MouseMoved {
-		add => AddHandler(EventType.Motion, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Motion, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MouseMoved, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MouseMoved, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOUSEWHEEL event.</summary>
@@ -502,20 +502,20 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_SIZE event. See wxSizeEvent.</summary>
 	public event EventHandler<SizeEvent>? SizeChanged {
-		add => AddHandler(EventType.Size, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Size, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SizeChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SizeChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SYS_COLOUR_CHANGED event. See wxSysColourChangedEvent.</summary>
-	public event EventHandler<SysColorChangedEvent>? SystemColorsChanged {
-		add => AddHandler(EventType.SysColorChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SysColorChanged, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<SystemColorsChangedEvent>? SystemColorsChanged {
+		add => AddHandler(EventType.SystemColorsChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SystemColorsChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SYS_METRIC_CHANGED event (a system metric, which SystemSettings.GetMetric() gives, has changed). Only Windows sends it, when the cursor size changes. See wxSysMetricChangedEvent.</summary>
-	public event EventHandler<SysMetricChangedEvent>? SystemMetricChanged {
-		add => AddHandler(EventType.SysMetricChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SysMetricChanged, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<SystemMetricChangedEvent>? SystemMetricChanged {
+		add => AddHandler(EventType.SystemMetricChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SystemMetricChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Call this function to force one or both scrollbars to be always shown, even if the window is big enough to show its entire contents without scrolling.</summary>

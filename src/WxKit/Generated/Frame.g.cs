@@ -37,28 +37,28 @@ public unsafe partial class Frame : TopLevelWindow {
 		set => WxKitNative.WindowSetWindowStyleFlag((WxkWindow*)Native, (long)value);
 	}
 
-	/// <summary>Process a wxEVT_ICONIZE event. See wxIconizeEvent.</summary>
-	public event EventHandler<IconizeEvent>? Iconized {
-		add => AddHandler(EventType.Iconize, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Iconize, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>A menu has been just closed. See wxMenuEvent.</summary>
 	public event EventHandler<MenuEvent>? MenuClosed {
-		add => AddHandler(EventType.MenuClose, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.MenuClose, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.FrameMenuClosed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.FrameMenuClosed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The menu item with the specified id has been highlighted: used to show help prompts in the status bar by wxFrame. See wxMenuEvent.</summary>
 	public event EventHandler<MenuEvent>? MenuHighlighted {
-		add => AddHandler(EventType.MenuHighlight, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.MenuHighlight, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.FrameMenuHighlighted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.FrameMenuHighlighted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A menu is about to be opened. See wxMenuEvent.</summary>
 	public event EventHandler<MenuEvent>? MenuOpened {
-		add => AddHandler(EventType.MenuOpen, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.MenuOpen, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.FrameMenuOpened, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.FrameMenuOpened, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_ICONIZE event. See wxIconizeEvent.</summary>
+	public event EventHandler<MinimizeEvent>? Minimized {
+		add => AddHandler(EventType.FrameMinimized, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.FrameMinimized, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Creates a status bar at the bottom of the frame.</summary>

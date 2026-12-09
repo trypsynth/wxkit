@@ -11378,14 +11378,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TopLevelWindowEnableMinimizeButton(WxkWindow* self, byte enable);
 
-	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_Iconize")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void TopLevelWindowIconize(WxkWindow* self, byte iconize);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_Maximize")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void TopLevelWindowMaximize(WxkWindow* self, byte maximize);
-
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_MSWGetSystemMenu")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenu* TopLevelWindowMSWGetSystemMenu(WxkWindow* self);
@@ -11417,6 +11409,22 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_ShowFullScreen")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TopLevelWindowShowFullScreen(WxkWindow* self, byte show, long style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_IsIconized")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TopLevelWindowIsIconized(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_Iconize")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TopLevelWindowIconize(WxkWindow* self, byte iconize);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_IsMaximized")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TopLevelWindowIsMaximized(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_Maximize")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TopLevelWindowMaximize(WxkWindow* self, byte maximize);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_OSXIsModified")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11461,14 +11469,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_IsFullScreen")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TopLevelWindowIsFullScreen(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_IsIconized")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TopLevelWindowIsIconized(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_IsMaximized")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TopLevelWindowIsMaximized(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_GetContentProtection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

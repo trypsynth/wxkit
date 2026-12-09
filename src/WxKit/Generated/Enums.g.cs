@@ -502,6 +502,14 @@ public enum CalendarHitTestResult {
 	Week = 6,
 }
 
+/// <summary>Wraps wxSysMetric.</summary>
+public enum ChangedSystemMetric {
+	/// <summary>Undetermined or unknown system metric has changed. Wraps wxSysMetric::Other.</summary>
+	Other = 0,
+	/// <summary>The default system cursor size has changed. Wraps wxSysMetric::CursorSize.</summary>
+	CursorSize = 1,
+}
+
 /// <summary>Wraps wxCheckBoxState.</summary>
 public enum CheckBoxState {
 	/// <summary>Wraps wxCHK_UNCHECKED.</summary>
@@ -3554,14 +3562,6 @@ public enum StyledTextWrapVisualLocation {
 	StartByText = 2,
 }
 
-/// <summary>Wraps wxSysMetric.</summary>
-public enum SysMetric {
-	/// <summary>Undetermined or unknown system metric has changed. Wraps wxSysMetric::Other.</summary>
-	Other = 0,
-	/// <summary>The default system cursor size has changed. Wraps wxSysMetric::CursorSize.</summary>
-	CursorSize = 1,
-}
-
 /// <summary>Wraps wxSystemColour.</summary>
 public enum SystemColor {
 	/// <summary>The scrollbar grey area. Wraps wxSYS_COLOUR_SCROLLBAR.</summary>
@@ -3651,7 +3651,7 @@ public enum SystemFeature {
 	/// <summary>Wraps wxSYS_CAN_DRAW_FRAME_DECORATIONS.</summary>
 	CanDrawFrameDecorations = 1,
 	/// <summary>Wraps wxSYS_CAN_ICONIZE_FRAME.</summary>
-	CanIconizeFrame = 2,
+	CanMinimizeFrame = 2,
 	/// <summary>Wraps wxSYS_TABLET_PRESENT.</summary>
 	TabletPresent = 3,
 }

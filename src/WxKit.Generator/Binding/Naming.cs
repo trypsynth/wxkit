@@ -469,7 +469,7 @@ internal static class Naming {
 		{ "EVT_ENTER_WINDOW", "MouseEnter" },
 		{ "EVT_FULLSCREEN", "FullScreenChanged" },
 		{ "EVT_HELP", "HelpRequested" },
-		{ "EVT_ICONIZE", "Iconized" },
+		{ "EVT_ICONIZE", "Minimized" },
 		{ "EVT_KILL_FOCUS", "LostFocus" },
 		{ "EVT_LEAVE_WINDOW", "MouseLeave" },
 		{ "EVT_MAXIMIZE", "Maximized" },
@@ -637,11 +637,15 @@ internal static class Naming {
 	/// <summary>The name of the event a macro such as EVT_SIZE handles, such as SizeChanged.</summary>
 	public static string Event(string macro) => EventNames.TryGetValue(macro, out string? name) ? name : Words(macro["EVT_".Length..]);
 
-	/// <summary>wxEVT_CLOSE_WINDOW to CloseWindow, with abbreviations spelled out, so wxEVT_TREE_SEL_CHANGED is TreeSelectionChanged.</summary>
+	/// <summary>
+	/// wxEVT_CLOSE_WINDOW to CloseWindow, with abbreviations spelled out, so wxEVT_TREE_SEL_CHANGED is
+	/// TreeSelectionChanged: the name the shim exports an event type's function under, and the name on
+	/// EventType of a type no event is bound as. A bound type is named for its event.
+	/// </summary>
 	public static string EventType(string constant) => EventTypeNames.TryGetValue(constant, out string? name) ? name : Words(string.Join('_', constant["wxEVT_".Length..].Split('_').Select(static word => EventTypeWords.GetValueOrDefault(word, word))));
 
 	// Event types named for what wxWidgets does, rather than for what happened, named as their
-	// events are.
+	// events are. The shim's functions keep these names, so they stay as they are.
 	private static readonly Dictionary<string, string> EventTypeNames = new(StringComparer.Ordinal) {
 		{ "wxEVT_SET_FOCUS", "GotFocus" },
 		{ "wxEVT_KILL_FOCUS", "LostFocus" },

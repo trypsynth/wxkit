@@ -19,8 +19,8 @@ public unsafe partial class NotificationMessage : EvtHandler {
 
 	/// <summary>Process a wxEVT_NOTIFICATION_MESSAGE_ACTION event, when the user selects on of the actions added by AddAction()</summary>
 	public event EventHandler<CommandEvent>? ActionSelected {
-		add => AddHandler(EventType.NotificationMessageAction, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.NotificationMessageAction, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.NotificationMessageActionSelected, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.NotificationMessageActionSelected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_NOTIFICATION_MESSAGE_CLICK event, when a notification is clicked.</summary>

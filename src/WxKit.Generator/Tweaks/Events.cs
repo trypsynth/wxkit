@@ -79,6 +79,16 @@ internal static class Events {
 		]) {
 			tweaks.Class(eventClass);
 		}
+		// A window is minimized, as TopLevelWindow.IsMinimized says, rather than iconized.
+		tweaks.Class("wxIconizeEvent").Named("MinimizeEvent").Rename("IsIconized", "IsMinimized");
+		tweaks.NameEnumMember("wxID_ICONIZE_FRAME", "MinimizeFrame");
+		tweaks.NameEnumMember("wxSYS_CAN_ICONIZE_FRAME", "CanMinimizeFrame");
+		// The system's events are named in full, as Window's SystemColorsChanged and
+		// SystemMetricChanged are. The metric that changed is an enum of its own, since it names
+		// changes, not the metrics SystemSettings.GetMetric gives, which are SystemMetric.
+		tweaks.Class("wxSysColourChangedEvent").Named("SystemColorsChangedEvent");
+		tweaks.Class("wxSysMetricChangedEvent").Named("SystemMetricChangedEvent");
+		tweaks.Enum("wxSysMetric", "ChangedSystemMetric");
 		// A suspend is vetoed only from wxEVT_POWER_SUSPENDING, which no system WxKit runs on sends,
 		// as none sends wxEVT_POWER_SUSPEND_CANCEL.
 		tweaks.Class("wxPowerEvent", e => e.Ignore("Veto", "IsVetoed").IgnoreEvent("EVT_POWER_SUSPENDING", "EVT_POWER_SUSPEND_CANCEL"));
@@ -89,6 +99,8 @@ internal static class Events {
 		// Bound by hand-written classes: menu items' clicks and timers' ticks.
 		tweaks.EventType("wxEVT_MENU", "wxCommandEvent");
 		tweaks.EventType("wxEVT_TIMER", "wxTimerEvent");
+		tweaks.HandwrittenEvent("wxEVT_MENU", "wxMenuItem", "Click");
+		tweaks.HandwrittenEvent("wxEVT_TIMER", "wxTimer", "Tick");
 		// Times wxWidgets gives in milliseconds are TimeSpans. An update interval of -1 milliseconds,
 		// which stops the updates, is Timeout.InfiniteTimeSpan.
 		tweaks.Class("wxTimerEvent", e => e.ParameterMilliseconds("GetInterval", "return"));
