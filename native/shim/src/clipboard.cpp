@@ -2,6 +2,7 @@
 
 #include <wx/clipbrd.h>
 #include <wx/imagpng.h>
+#include <wx/log.h>
 
 #include <cstring>
 
@@ -26,6 +27,8 @@ public:
 	explicit operator bool() const { return _opened; }
 
 private:
+	// Its log would show a message box, besides what the call returns.
+	wxLogNull _noLog;
 	bool _opened;
 };
 
@@ -48,21 +51,21 @@ WXK_FUNCTION(uint8_t) wxk_Clipboard_SetText(const char16_t* text, size_t textLen
 	});
 }
 
-WXK_FUNCTION(void) wxk_Clipboard_Clear(void) noexcept {
-	wxk::Guard([] {
+WXK_FUNCTION(uint8_t) wxk_Clipboard_Clear(void) noexcept {
+	return wxk::Guard<uint8_t>(0, []() -> uint8_t {
 		ClipboardSession clipboard;
-		if (!clipboard) return;
+		if (!clipboard) return 0;
 		wxTheClipboard->Clear();
 		// wxWidgets leaves other applications' content, and on Windows what this one flushed.
 #ifdef __WXMSW__
-		const HRESULT result = ::OleSetClipboard(nullptr);
-		if (FAILED(result)) wxLogApiError("OleSetClipboard", result);
+		if (FAILED(::OleSetClipboard(nullptr))) return 0;
 #elif defined(__WXGTK__)
 		// GTK only clears a clipboard it owns, so it takes the clipboard first.
 		void* const native = gtk_clipboard_get_default(gdk_display_get_default());
 		gtk_clipboard_set_text(native, "", 0);
 		gtk_clipboard_clear(native);
 #endif
+		return 1;
 	});
 }
 

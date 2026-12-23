@@ -9,8 +9,9 @@ namespace WxKit;
 /// <remarks>
 /// Each setter replaces everything on the clipboard. To offer the same content in several formats,
 /// so that each application takes the one it understands, set a <see cref="ClipboardContent"/>.
-/// The setters return false when the clipboard could not be opened, which happens when another
-/// application has it open.
+/// When another application keeps the clipboard open, the setters, <see cref="Clear"/>, and
+/// <see cref="Flush"/> return false, and the getters return null, as they do when the clipboard
+/// doesn't have their format. Trying again a moment later usually works.
 /// </remarks>
 public static unsafe class Clipboard {
 	/// <summary>Whether the clipboard holds text.</summary>
@@ -127,9 +128,10 @@ public static unsafe class Clipboard {
 	}
 
 	/// <summary>Empties the clipboard, whichever application put its content there, and whether or not it was flushed.</summary>
-	public static void Clear() {
+	/// <returns>False when it could not be emptied, such as when another application has it open.</returns>
+	public static bool Clear() {
 		Application.VerifyAccess();
-		WxKitNative.ClipboardClear();
+		return WxKitNative.ClipboardClear() != 0;
 	}
 
 	/// <summary>

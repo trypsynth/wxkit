@@ -832,6 +832,7 @@ class WxKit.ClientDC : WindowDC
 static class WxKit.Clipboard
     static Bitmap? GetBitmap()
     static IReadOnlyList<string>? GetFiles()
+    static bool Clear()
     static bool Flush()
     static bool HasBitmap { get; }
     static bool HasData(DataFormat format)
@@ -847,7 +848,6 @@ static class WxKit.Clipboard
     static byte[]? GetData(DataFormat format)
     static string? GetHtml()
     static string? GetText()
-    static void Clear()
 sealed class WxKit.ClipboardContent
     Bitmap? Bitmap { get; set; }
     ClipboardContent()

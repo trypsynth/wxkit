@@ -692,7 +692,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Clipboard_Clear")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ClipboardClear();
+	public static partial byte ClipboardClear();
 
 	[LibraryImport(Library, EntryPoint = "wxk_ClipboardContent_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

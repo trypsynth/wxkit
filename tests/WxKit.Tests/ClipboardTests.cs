@@ -1,3 +1,5 @@
+using WxKit.Interop;
+
 namespace WxKit.Tests;
 
 public class ClipboardTests {
@@ -79,7 +81,7 @@ public class ClipboardTests {
 	[Fact]
 	public Task Empties() => Gui.Run(() => {
 		Assert.True(Clipboard.SetData(DataFormat.Named("WxKit.Tests.Only"), [1]));
-		Clipboard.Clear();
+		Assert.True(Clipboard.Clear());
 		Assert.False(Clipboard.HasData(DataFormat.Named("WxKit.Tests.Only")));
 	});
 
@@ -99,6 +101,44 @@ public class ClipboardTests {
 		Clipboard.Clear();
 		Assert.False(Clipboard.HasText);
 	});
+
+	[Fact]
+	public Task OnlyReturnsThatAnotherApplicationHasTheClipboardOpenOnWindows() => Gui.Run(() => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' clipboard is opened by one application at a time.");
+		using ManualResetEventSlim held = new();
+		using ManualResetEventSlim done = new();
+		bool opened = false;
+		Thread holder = new(() => {
+			opened = Win32.OpenClipboard();
+			held.Set();
+			done.Wait();
+			if (opened) Win32.CloseClipboard();
+		});
+		holder.Start();
+		held.Wait();
+		try {
+			Assert.True(opened);
+			Assert.Empty(LogOf(() => {
+				Assert.False(Clipboard.SetText("Refused"));
+				Assert.False(Clipboard.SetHtml("<b>Refused</b>"));
+				Assert.False(Clipboard.Clear());
+				Assert.Null(Clipboard.GetText());
+			}));
+		} finally {
+			done.Set();
+			holder.Join();
+		}
+	});
+
+	private static unsafe string LogOf(Action body) {
+		WxkLogCapture* log = WxKitNative.LogCaptureNew();
+		try {
+			body();
+			return NativeString.Take(WxKitNative.LogCaptureGetText(log));
+		} finally {
+			WxKitNative.LogCaptureDelete(log);
+		}
+	}
 
 	[Fact]
 	public Task RefusesEmptyContent() => Gui.Run(() => Assert.Throws<ArgumentException>(() => Clipboard.SetContent(new ClipboardContent())));

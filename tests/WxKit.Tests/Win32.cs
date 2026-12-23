@@ -24,6 +24,16 @@ internal static partial class Win32 {
 	// GWLP_HINSTANCE
 	public static nint ModuleOf(Window window) => GetWindowLongPtr(window.NativeHandle, -6);
 
+	public static bool OpenClipboard() => OpenClipboardNative(0) != 0;
+
+	[LibraryImport("user32.dll", EntryPoint = "OpenClipboard")]
+	private static partial int OpenClipboardNative(nint owner);
+
+	public static void CloseClipboard() => _ = CloseClipboardNative();
+
+	[LibraryImport("user32.dll", EntryPoint = "CloseClipboard")]
+	private static partial int CloseClipboardNative();
+
 	public static bool IsWindow(nint window) => IsWindowNative(window) != 0;
 
 	[LibraryImport("user32.dll", EntryPoint = "IsWindow")]
