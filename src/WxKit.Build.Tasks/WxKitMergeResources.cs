@@ -8,7 +8,6 @@ using Microsoft.Build.Utilities;
 
 // The linker takes one set of Win32 resources, so the application's and WxKit's are merged, the application's winning.
 public sealed class WxKitMergeResources : Task {
-	// The name the application's icon is copied under, which sorts before every name wxWidgets gives its own icons.
 	internal const string FirstIconName = "AAAA";
 
 	[Required]
@@ -82,17 +81,13 @@ public sealed class WxKitMergeResources : Task {
 		return resources;
 	}
 
-	// Windows takes an executable's icon from its first icon group, named groups coming before numbered ones. wxWidgets'
-	// are named, WXICON_AAA first, and .NET numbers the application's own, ApplicationIcon's, so wxWidgets' would be
-	// the executable's icon. As wxWidgets advises for an application's .rc, the application's icon is given the name
-	// AAAA too, which sorts before them all. The copy is only the group, which lists the same images.
+	// Windows shows an executable's first icon group, named before numbered, so wxWidgets' named ones would come before the application's.
 	private static List<Resource> FirstIconCopies(List<Resource> application) {
 		const ushort groupIcon = 14;
 		List<Resource> copies = new();
 		Resource? first = null;
 		foreach (Resource resource in application) {
 			if (resource.Type.Name is not null || resource.Type.Id != groupIcon) continue;
-			// An application that names its icon chose which comes first itself.
 			if (resource.Name.Name is not null) return copies;
 			if (first is null || resource.Name.Id < first.Name.Id) first = resource;
 		}
