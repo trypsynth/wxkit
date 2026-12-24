@@ -2,7 +2,7 @@
 
 WxKit is a set of .NET bindings to [wxWidgets](https://wxwidgets.org), the C++ library for native desktop user interfaces. This document covers what WxKit is for, how its layers fit together, and what is left to build. The other documents in this folder cover each part in detail.
 
-WxKit 0.1 is on nuget.org, for Windows, Linux, and macOS. The questions still open are in [Open questions](open-questions.md), and the changes that wait for 0.2.0 because they need code changes are in [Planned changes](planned-changes.md).
+WxKit is on nuget.org, for Windows, Linux, and macOS. The questions still open are in [Open questions](open-questions.md), and the changes that wait for the next minor release because they need code changes are in [Planned changes](planned-changes.md).
 
 ## Goals
 
@@ -45,7 +45,7 @@ A call goes down the layers: `button.Label = "Save"` pins the string and calls `
 - [Language support](languages.md): F#, and why Visual Basic isn't supported.
 - [Testing](testing.md): testing GUI code on three platforms.
 - [Open questions](open-questions.md): what is still undecided.
-- [Planned changes](planned-changes.md): changes that need code changes, which wait for 0.2.0.
+- [Planned changes](planned-changes.md): changes that need code changes, which wait for the next minor release, and ones decided against.
 - [Directors](directors.md): how .NET overrides wxWidgets' virtual members, and what is still written by hand.
 
 ## Conventions
