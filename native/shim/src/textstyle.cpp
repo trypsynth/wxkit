@@ -411,6 +411,38 @@ bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextSt
 	return ok;
 }
 
+// An empty default style is the control's own look, whose colors are automatic where they are Windows' own.
+wxCOMPtr<ITextFont> DefaultFormat(wxTextCtrl* control, ITextRange* range) {
+	wxCOMPtr<ITextFont> font = BlankFormat<ITextFont>([&](ITextFont** live) { return range->GetFont(live); });
+	if (!font) return font;
+	const wxTextAttr& style = control->GetDefaultStyle();
+	if (!style.IsDefault()) return SetCharFormat(font, style) ? font : wxCOMPtr<ITextFont>();
+	const wxColour foreground = control->GetForegroundColour();
+	const bool automatic = foreground.GetRGB() == ::GetSysColor(COLOR_WINDOWTEXT);
+	if (!SetCharFormat(font, wxTextAttr(foreground, wxNullColour, control->GetFont())) || FAILED(font->SetBackColor(tomAutoColor)) || (automatic && FAILED(font->SetForeColor(tomAutoColor)))) return wxCOMPtr<ITextFont>();
+	return font;
+}
+
+// RichEdit gives text typed in an empty last paragraph the format of the mark that ends it, and text typed at the caret the insertion point's, which it drops as the caret moves.
+bool TomApplyDefaultStyle(wxTextCtrl* control, ITextDocument* document) {
+	const long last = control->GetLastPosition();
+	wxCOMPtr<ITextRange> mark;
+	if (FAILED(document->Range(last, last + 1, &mark))) return false;
+	const wxCOMPtr<ITextFont> font = DefaultFormat(control, mark);
+	if (!font) return false;
+	const HWND window = WindowOf(control);
+	Unscrolled unscrolled(window);
+	Unrecorded unrecorded(document, window);
+	ChangesUnannounced unannounced(window);
+	Writable writable(window);
+	bool ok = SUCCEEDED(mark->SetFont(font));
+	wxCOMPtr<ITextSelection> selection;
+	long start = 0;
+	long end = 0;
+	if (SUCCEEDED(document->GetSelection(&selection)) && selection && SUCCEEDED(selection->GetStart(&start)) && SUCCEEDED(selection->GetEnd(&end)) && start == end) ok = SUCCEEDED(selection->SetFont(font)) && ok;
+	return ok;
+}
+
 int NumberAfter(std::string_view rtf, std::string_view word) {
 	for (size_t at = rtf.find(word); at != std::string_view::npos; at = rtf.find(word, at + 1)) {
 		const char* begin = rtf.data() + at + word.size();
@@ -536,6 +568,13 @@ bool SetStyles(wxTextCtrl* control, const wxk_TextStyleRange* ranges, size_t ran
 	return ok;
 }
 
+bool SetDefaultStyle(wxTextCtrl* control, const wxTextAttr& style) {
+#ifdef __WXMSW__
+	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return control->wxTextCtrlBase::SetDefaultStyle(style) && TomApplyDefaultStyle(control, document);
+#endif
+	return control->SetDefaultStyle(style);
+}
+
 bool SetDefaultTabInterval(wxTextCtrl* control, double millimeters) {
 	if (!control->IsMultiLine()) return false;
 #if defined(__WXMSW__)
@@ -597,7 +636,7 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetDefaultStyle(wxk_Window* control, const wx
 		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));
 		wxTextAttr attr = FromStyle(*style, faceName, faceNameLength, tabs, tabCount);
 		if (!attr.IsDefault()) attr = WithWholeFont(text, attr);
-		return static_cast<uint8_t>(text->SetDefaultStyle(attr) ? 1 : 0);
+		return static_cast<uint8_t>(SetDefaultStyle(text, attr) ? 1 : 0);
 	});
 }
 

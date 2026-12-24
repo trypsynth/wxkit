@@ -65,6 +65,85 @@ public class TextStyleTests {
 		Assert.Equal(new TextStyle(), text.DefaultStyle);
 	});
 
+	[Theory]
+	[InlineData("")]
+	[InlineData("abc\n")]
+	public Task TypesAtTheEndInTheDefaultStyleOnceTheCaretHasMovedOnWindows(string value) => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Types with a window message.");
+		TextCtrl text = RichText(frame, value);
+		Assert.True(text.SetDefaultStyle(new TextStyle { ForegroundColor = Red, FontWeight = FontWeight.Bold }));
+		text.InsertionPoint = 0;
+		text.SetInsertionPointEnd();
+		int start = text.LastPosition;
+		Win32.TypeCharacter(text, 'x');
+		AssertColor(Red, text.GetStyle(start)!.ForegroundColor);
+		Assert.Equal(FontWeight.Bold, text.GetStyle(start)!.FontWeight);
+		text.ChangeValue("abc\n");
+		text.SetInsertionPointEnd();
+		start = text.LastPosition;
+		Win32.TypeCharacter(text, 'x');
+		AssertColor(Red, text.GetStyle(start)!.ForegroundColor);
+	});
+
+	[Fact]
+	public Task TypesAtTheCaretInADefaultStyleJustSetOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Types with a window message.");
+		TextCtrl text = RichText(frame, "abcdef");
+		text.InsertionPoint = 3;
+		Assert.True(text.SetDefaultStyle(new TextStyle { ForegroundColor = Red }));
+		Assert.Equal(3, text.InsertionPoint);
+		Win32.TypeCharacter(text, 'x');
+		Assert.Equal("abcxdef", text.Value);
+		AssertColor(Red, text.GetStyle(3)!.ForegroundColor);
+		Assert.NotEqual(Red, text.GetStyle(2)!.ForegroundColor);
+		Assert.NotEqual(Red, text.GetStyle(4)!.ForegroundColor);
+	});
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public Task TypesInTheControlsOwnStyleOnceTheDefaultIsEmptyAgainOnWindows(bool colored) => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Types with a window message.");
+		TextCtrl text = RichText(frame, "abc\n");
+		if (colored) text.ForegroundColor = Blue;
+		TextStyle own = text.GetStyle(0)!;
+		Assert.True(text.SetDefaultStyle(new TextStyle { ForegroundColor = Red, BackgroundColor = Blue, FontWeight = FontWeight.Bold, Underline = TextUnderline.Solid, IsStrikethrough = true }));
+		Assert.True(text.SetDefaultStyle(new TextStyle()));
+		text.SetInsertionPointEnd();
+		int start = text.LastPosition;
+		Win32.TypeCharacter(text, 'x');
+		Assert.Equal(own, text.GetStyle(start));
+	});
+
+	[Fact]
+	public Task KeepsTheDefaultStyleOutOfTheUndoHistoryAndTheModifiedFlag() => Gui.WithFrame(frame => {
+		TextCtrl text = RichText(frame, "one two");
+		text.EmptyUndoBuffer();
+		text.IsModified = false;
+		int changes = 0;
+		text.TextChanged += (_, _) => changes++;
+		Assert.True(text.SetDefaultStyle(new TextStyle { ForegroundColor = Red }));
+		Assert.False(text.CanUndo);
+		Assert.False(text.IsModified);
+		text.IsModified = true;
+		Assert.True(text.SetDefaultStyle(new TextStyle()));
+		Assert.True(text.IsModified);
+		Assert.Equal(0, changes);
+	});
+
+	[Fact]
+	public Task TypesInTheDefaultStyleAReadOnlyControlWasGivenOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Types with a window message.");
+		TextCtrl text = new(frame, "abc\n", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ReadOnly);
+		Assert.True(text.SetDefaultStyle(new TextStyle { ForegroundColor = Red }));
+		Assert.False(text.IsEditable);
+		text.IsEditable = true;
+		text.SetInsertionPointEnd();
+		int start = text.LastPosition;
+		Win32.TypeCharacter(text, 'x');
+		AssertColor(Red, text.GetStyle(start)!.ForegroundColor);
+	});
+
 	[Fact]
 	public Task GivesBackParagraphsOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows reports a paragraph's tabs and indents.");
@@ -177,6 +256,7 @@ public class TextStyleTests {
 		Assert.Equal(text.PositionToCoords(lineTen)!.Value.Y, caret.Y);
 		Assert.True(text.SetStyle(lineFifty..(lineFifty + 7), new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Right }));
 		Assert.True(text.SetStyles([new(lineFiftyFive..(lineFiftyFive + 4), new TextStyle { ForegroundColor = Blue }), new((lineFiftyFive + 5)..(lineFiftyFive + 7), new TextStyle { Alignment = TextAlignment.Center })]));
+		Assert.True(text.SetDefaultStyle(new TextStyle { ForegroundColor = Red }));
 		Assert.True(text.SetDefaultTabInterval(8));
 		AssertColor(Red, text.GetStyle(lineFifty + 1)!.ForegroundColor);
 		AssertColor(Blue, text.GetStyle(lineFiftyFive + 1)!.ForegroundColor);

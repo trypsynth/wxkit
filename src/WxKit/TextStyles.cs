@@ -333,6 +333,18 @@ public unsafe partial class TextCtrl {
 	/// <see cref="SetStyle"/> does. Returns false when the control can't style its text. Wraps
 	/// SetDefaultStyle.
 	/// </summary>
+	/// <remarks>
+	/// <para>
+	/// The selection, the scroll position, and <see cref="IsModified"/> stay as they are, the undo
+	/// history doesn't record it, and <see cref="TextChanged"/> isn't raised.
+	/// </para>
+	/// <para>
+	/// <see cref="AppendText"/> and <see cref="WriteText"/> add text in the default style everywhere.
+	/// What the user types takes it wherever it is typed on Linux. On Windows, it does in an empty
+	/// control, on an empty last line, and at the caret until the caret moves, and elsewhere takes
+	/// the style of the character before it. On macOS, it does at the caret until the selection changes.
+	/// </para>
+	/// </remarks>
 	public bool SetDefaultStyle(TextStyle style) {
 		ArgumentNullException.ThrowIfNull(style);
 		WxkWindow* native = Native;
