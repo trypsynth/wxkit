@@ -37,6 +37,35 @@ public class SelectionTests {
 	});
 
 	[Fact]
+	public Task GivesNullForNoSelectedItem() => Gui.WithFrame(frame => {
+		string[] items = ["Milk", "", "Eggs"];
+		foreach (IItemContainer container in (IItemContainer[])[new ListBox(frame, items), new Choice(frame, items), new ComboBox(frame, choices: items), new CheckListBox(frame, items)]) {
+			container.SelectedIndex = -1;
+			Assert.Null(container.SelectedItem);
+			container.SelectedItem = "Eggs";
+			Assert.Equal((2, "Eggs"), (container.SelectedIndex, container.SelectedItem));
+			container.SelectedItem = "Tea";
+			Assert.Equal("Eggs", container.SelectedItem);
+			container.SelectedIndex = 1;
+			Assert.Equal("", container.SelectedItem);
+			container.SelectedItem = null;
+			Assert.Equal((-1, null), (container.SelectedIndex, container.SelectedItem));
+		}
+		using SingleChoiceDialog dialog = new(frame, "Which?", "Choose", items);
+		Assert.Null(dialog.SelectedItem);
+	});
+
+	[Fact]
+	public Task SelectsAndDeselectsAListBoxsItemByItsText() => Gui.WithFrame(frame => {
+		ListBox list = new(frame, ["Milk", "Bread", "Eggs"], style: ListBoxStyle.Multiple);
+		Assert.True(list.SetSelected("Milk", true));
+		Assert.True(list.SetSelected("Eggs", true));
+		Assert.True(list.SetSelected("Milk", false));
+		Assert.False(list.SetSelected("Tea", true));
+		Assert.Equal([2], list.SelectedIndices);
+	});
+
+	[Fact]
 	public Task GivesBackACheckListBoxsCheckedItems() => Gui.WithFrame(frame => {
 		CheckListBox list = new(frame, ["Milk", "Bread", "Eggs"]);
 		list.Check(0);

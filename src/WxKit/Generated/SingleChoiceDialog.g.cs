@@ -19,9 +19,6 @@ public unsafe partial class SingleChoiceDialog : Dialog {
 		set => WxKitNative.SingleChoiceDialogSetSelection(Native, value);
 	}
 
-	/// <summary>Returns the selected string.</summary>
-	public string SelectedItem => NativeString.Take(WxKitNative.SingleChoiceDialogGetStringSelection(Native));
-
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new SingleChoiceDialogStyle Style {
 		get => (SingleChoiceDialogStyle)WxKitNative.WindowGetWindowStyleFlag((WxkWindow*)Native);

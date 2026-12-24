@@ -72,17 +72,6 @@ public unsafe partial class ComboBox : Control {
 		set => WxKitNative.ComboBoxSetSelectionInt(Native, value);
 	}
 
-	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string SelectedItem {
-		get => NativeString.Take(WxKitNative.ComboBoxGetStringSelection(Native));
-		set {
-			ArgumentNullException.ThrowIfNull(value);
-			fixed (char* valueText = value) {
-				WxKitNative.ComboBoxSetStringSelection(Native, valueText, NativeString.Length(value));
-			}
-		}
-	}
-
 	/// <summary>Gets the contents of the control.</summary>
 	public string Value {
 		get => NativeString.Take(WxKitNative.ComboBoxGetValue(Native));

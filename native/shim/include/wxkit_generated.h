@@ -288,8 +288,6 @@ WXK_FUNCTION(uint8_t) wxk_Choice_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Choice_SetSelection(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Choice_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_Choice_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Choice_SetStringSelection(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
 // wxChoicebook
 
@@ -399,8 +397,6 @@ WXK_FUNCTION(uint8_t) wxk_ComboBox_IsListEmpty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_IsTextEmpty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ComboBox_GetSelection_Default(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ComboBox_SetSelection_Int(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ComboBox_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ComboBox_SetStringSelection(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_CanCopy(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_CanCut(wxk_Window* self) WXK_NOEXCEPT;
@@ -466,8 +462,6 @@ WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsSorted(wxk_Window* self) WXK_NOEXCE
 WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ControlWithItems_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ControlWithItems_SetSelection(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ControlWithItems_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ControlWithItems_SetStringSelection(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
 // wxCredentialEntryDialog
 
@@ -1499,7 +1493,6 @@ WXK_FUNCTION(uint8_t) wxk_KeyEvent_HasModifiers(wxk_Event* self) WXK_NOEXCEPT;
 
 WXK_FUNCTION(wxk_Window*) wxk_ListBox_new_WindowIntPointSizeStringsListBoxStyle(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, const wxk_StringArray* choices, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_Deselect(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_StringBool(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t select) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_HitTest(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSelected(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_EnsureVisible(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
@@ -1524,8 +1517,6 @@ WXK_FUNCTION(wxk_Numbers*) wxk_ListBox_GetSelections(wxk_Window* self) WXK_NOEXC
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_GetCountPerPage(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ListBox_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_String(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
 // wxListCtrl
 
@@ -2351,9 +2342,9 @@ WXK_FUNCTION(void) wxk_Simplebook_ShowNewPage(wxk_Window* self, wxk_Window* page
 // wxSingleChoiceDialog
 
 WXK_FUNCTION(wxk_Window*) wxk_SingleChoiceDialog_new(wxk_Window* parent, const char16_t* message, size_t messageLength, const char16_t* caption, size_t captionLength, const wxk_StringArray* choices, int64_t style, wxk_Point position) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_SingleChoiceDialog_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_SingleChoiceDialog_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_SingleChoiceDialog_SetSelection(wxk_Window* self, int32_t selection) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_SingleChoiceDialog_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxSingleInstanceChecker
 

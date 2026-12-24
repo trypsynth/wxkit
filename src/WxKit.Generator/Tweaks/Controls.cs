@@ -46,19 +46,18 @@ internal static class Controls {
 		foreach (string container in (string[])["wxControlWithItems", "wxChoice", "wxComboBox", "wxListBox"]) {
 			tweaks.Class(container)
 				.Rename("GetSelection", "SelectedIndex")
-				.Rename("GetStringSelection", "SelectedItem")
 				.Rename("GetClientObject", "GetItemData")
 				.Rename("SetClientObject", "SetItemData")
 				.ParameterName("Append", "clientData", "data")
 				.ParameterName("Insert", "clientData", "data")
-				.Ignore("HasClientData", "HasClientObjectData", "HasClientUntypedData", "GetCount", "GetString", "SetString", "GetStrings");
+				.Ignore("HasClientData", "HasClientObjectData", "HasClientUntypedData", "GetCount", "GetString", "SetString", "GetStrings", "GetStringSelection", "SetStringSelection");
 		}
 		tweaks.Class("wxBitmapComboBox").ParameterName("Append", "clientData", "data").ParameterName("Insert", "clientData", "data");
 		foreach (string items in (string[])["wxChoice", "wxComboBox", "wxListBox", "wxCheckListBox"]) tweaks.Class(items).OptionalItems();
 		tweaks.Class("wxRadioBox").Ignore("GetCount", "GetString", "GetStrings").Rename("GetSelection", "SelectedIndex").Rename("GetStringSelection", "SelectedItem");
-		tweaks.Class("wxListBox").IgnoreOverload("SetFirstItem", "string", "const wxString &").Property("TopItem", "GetTopItem", "SetFirstItem").Rename("GetSelections", "SelectedIndices").Rename("SetStringSelection", "SetSelected");
+		tweaks.Class("wxListBox").IgnoreOverload("SetFirstItem", "string", "const wxString &").Property("TopItem", "GetTopItem", "SetFirstItem").Rename("GetSelections", "SelectedIndices");
 		tweaks.Class("wxCheckListBox").Rename("GetCheckedItems", "CheckedIndices");
-		tweaks.Class("wxSingleChoiceDialog").Rename("GetSelection", "SelectedIndex").Rename("GetStringSelection", "SelectedItem");
+		tweaks.Class("wxSingleChoiceDialog").Rename("GetSelection", "SelectedIndex").Internal("GetStringSelection");
 		tweaks.Class("wxMultiChoiceDialog").Rename("GetSelections", "SelectedIndices");
 		// A radio box without items fails wxWidgets' check of its rows or columns.
 		tweaks.Class("wxRadioBox").IgnoreOverload("wxRadioBox", "n", "int");

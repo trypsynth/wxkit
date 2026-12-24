@@ -34,17 +34,6 @@ public unsafe partial class Choice : Control {
 		set => WxKitNative.ChoiceSetSelection(Native, value);
 	}
 
-	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string SelectedItem {
-		get => NativeString.Take(WxKitNative.ChoiceGetStringSelection(Native));
-		set {
-			ArgumentNullException.ThrowIfNull(value);
-			fixed (char* valueText = value) {
-				WxKitNative.ChoiceSetStringSelection(Native, valueText, NativeString.Length(value));
-			}
-		}
-	}
-
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new ChoiceStyle Style {
 		get => (ChoiceStyle)WxKitNative.WindowGetWindowStyleFlag((WxkWindow*)Native);

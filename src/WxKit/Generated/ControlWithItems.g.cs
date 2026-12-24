@@ -21,17 +21,6 @@ public unsafe partial class ControlWithItems : Control {
 		set => WxKitNative.ControlWithItemsSetSelection(Native, value);
 	}
 
-	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string SelectedItem {
-		get => NativeString.Take(WxKitNative.ControlWithItemsGetStringSelection(Native));
-		set {
-			ArgumentNullException.ThrowIfNull(value);
-			fixed (char* valueText = value) {
-				WxKitNative.ControlWithItemsSetStringSelection(Native, valueText, NativeString.Length(value));
-			}
-		}
-	}
-
 	/// <summary>Appends item into the control.</summary>
 	public int Append(string item) {
 		ArgumentNullException.ThrowIfNull(item);

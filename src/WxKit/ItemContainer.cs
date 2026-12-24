@@ -1,3 +1,5 @@
+using WxKit.Interop;
+
 namespace WxKit;
 
 /// <summary>
@@ -19,8 +21,8 @@ public interface IItemContainer {
 	/// <summary>The index of the selected item, or -1 for none. Setting it raises no event.</summary>
 	int SelectedIndex { get; set; }
 
-	/// <summary>The selected item's text, or an empty string for none. Setting it selects the item with that text.</summary>
-	string SelectedItem { get; set; }
+	/// <summary>The selected item's text, or null for none. Setting it selects the item with that text, or, with null, none.</summary>
+	string? SelectedItem { get; set; }
 
 	/// <summary>Adds an item at the end, and returns its index, which in a sorted control is where it sorted to.</summary>
 	int Append(string item);
@@ -64,6 +66,12 @@ public partial class Choice : IItemContainer {
 
 	/// <inheritdoc/>
 	public IList<string> Items => _items ??= new ItemList(this);
+
+	/// <inheritdoc/>
+	public string? SelectedItem {
+		get => ItemSelection.Get(this);
+		set => ItemSelection.Set(this, value);
+	}
 }
 
 public partial class ComboBox : IItemContainer {
@@ -71,6 +79,12 @@ public partial class ComboBox : IItemContainer {
 
 	/// <inheritdoc/>
 	public IList<string> Items => _items ??= new ItemList(this);
+
+	/// <inheritdoc/>
+	public string? SelectedItem {
+		get => ItemSelection.Get(this);
+		set => ItemSelection.Set(this, value);
+	}
 }
 
 public partial class ListBox : IItemContainer {
@@ -78,6 +92,21 @@ public partial class ListBox : IItemContainer {
 
 	/// <inheritdoc/>
 	public IList<string> Items => _items ??= new ItemList(this);
+
+	/// <inheritdoc/>
+	public string? SelectedItem {
+		get => ItemSelection.Get(this);
+		set => ItemSelection.Set(this, value);
+	}
+
+	/// <summary>Selects the item with the text, or with select false deselects it, and returns false when no item has the text.</summary>
+	public bool SetSelected(string text, bool select) {
+		int index = FindString(text);
+		if (index < 0) return false;
+		if (select) SelectedIndex = index;
+		else Deselect(index);
+		return true;
+	}
 }
 
 public partial class ControlWithItems : IItemContainer {
@@ -85,6 +114,12 @@ public partial class ControlWithItems : IItemContainer {
 
 	/// <inheritdoc/>
 	public IList<string> Items => _items ??= new ItemList(this);
+
+	/// <inheritdoc/>
+	public string? SelectedItem {
+		get => ItemSelection.Get(this);
+		set => ItemSelection.Set(this, value);
+	}
 }
 
 public partial class RadioBox {
@@ -92,4 +127,18 @@ public partial class RadioBox {
 
 	/// <summary>The buttons' labels, in order. Change one with <see cref="SetString"/>.</summary>
 	public IReadOnlyList<string> Items => _items ??= new ItemList(this);
+}
+
+public unsafe partial class SingleChoiceDialog {
+	/// <summary>The chosen item's text, or null until the user chooses OK.</summary>
+	public string? SelectedItem => NativeString.Take(WxKitNative.SingleChoiceDialogGetStringSelection(Native)) is { Length: > 0 } text ? text : null;
+}
+
+file static class ItemSelection {
+	public static string? Get(IItemContainer container) => container.SelectedIndex is >= 0 and int index ? container.Items[index] : null;
+
+	public static void Set(IItemContainer container, string? text) {
+		int index = text is null ? -1 : container.FindString(text);
+		if (index >= 0 || text is null) container.SelectedIndex = index;
+	}
 }

@@ -780,7 +780,7 @@ class WxKit.Choice : Control, IItemContainer
     int Insert(string item, int position, object? data)
     int SelectedIndex { get; set; }
     object? GetItemData(int index)
-    string SelectedItem { get; set; }
+    string? SelectedItem { get; set; }
     void Clear()
     void Delete(int index)
     void Set(IEnumerable<string> items)
@@ -982,8 +982,8 @@ class WxKit.ComboBox : Control, IItemContainer
     object? GetItemData(int index)
     string GetRange(Range range)
     string Hint { get; set; }
-    string SelectedItem { get; set; }
     string Value { get; set; }
+    string? SelectedItem { get; set; }
     void AppendText(string text)
     void ChangeValue(string value)
     void Clear()
@@ -1082,7 +1082,7 @@ class WxKit.ControlWithItems : Control, IItemContainer
     int Insert(string item, int position, object? data)
     int SelectedIndex { get; set; }
     object? GetItemData(int index)
-    string SelectedItem { get; set; }
+    string? SelectedItem { get; set; }
     void Clear()
     void Delete(int index)
     void Set(IEnumerable<string> items)
@@ -2863,7 +2863,7 @@ interface WxKit.IItemContainer
     abstract int Insert(string item, int position, object? data)
     abstract int SelectedIndex { get; set; }
     abstract object? GetItemData(int index)
-    abstract string SelectedItem { get; set; }
+    abstract string? SelectedItem { get; set; }
     abstract void Clear()
     abstract void Delete(int index)
     abstract void Set(IEnumerable<string> items)
@@ -3336,7 +3336,7 @@ class WxKit.ListBox : Control, IItemContainer
     int SelectedIndex { get; set; }
     int TopItem { get; set; }
     object? GetItemData(int index)
-    string SelectedItem { get; set; }
+    string? SelectedItem { get; set; }
     void Clear()
     void Delete(int index)
     void Deselect(int index)
@@ -4768,7 +4768,7 @@ class WxKit.SingleChoiceDialog : Dialog
     SingleChoiceDialog(Window? parent, string message, string caption, IEnumerable<string> choices, SingleChoiceDialogStyle style = SingleChoiceDialogStyle.Default, Point? position = null)
     SingleChoiceDialogStyle Style { get; set; }
     int SelectedIndex { get; set; }
-    string SelectedItem { get; }
+    string? SelectedItem { get; }
 [Flags] enum WxKit.SingleChoiceDialogStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152

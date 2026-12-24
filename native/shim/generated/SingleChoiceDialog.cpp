@@ -8,15 +8,15 @@ WXK_FUNCTION(wxk_Window*) wxk_SingleChoiceDialog_new(wxk_Window* parent, const c
 	});
 }
 
+WXK_FUNCTION(wxk_String*) wxk_SingleChoiceDialog_GetStringSelection(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSingleChoiceDialog*>(wxk::Unwrap(self))->GetStringSelection()); });
+}
+
 WXK_FUNCTION(int32_t) wxk_SingleChoiceDialog_GetSelection(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSingleChoiceDialog*>(wxk::Unwrap(self))->GetSelection()); });
 }
 
 WXK_FUNCTION(void) wxk_SingleChoiceDialog_SetSelection(wxk_Window* self, int32_t selection) noexcept {
 	wxk::Guard([&] { static_cast<wxSingleChoiceDialog*>(wxk::Unwrap(self))->SetSelection(static_cast<int>(selection)); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_SingleChoiceDialog_GetStringSelection(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSingleChoiceDialog*>(wxk::Unwrap(self))->GetStringSelection()); });
 }
 

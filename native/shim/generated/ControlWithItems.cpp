@@ -65,11 +65,3 @@ WXK_FUNCTION(void) wxk_ControlWithItems_SetSelection(wxk_Window* self, int32_t i
 	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->SetSelection(static_cast<int>(index)); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_ControlWithItems_GetStringSelection(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->GetStringSelection()); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ControlWithItems_SetStringSelection(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->SetStringSelection(wxk::FromUtf16(text, textLength))) ? 1 : 0; });
-}
-

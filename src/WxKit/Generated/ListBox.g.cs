@@ -34,17 +34,6 @@ public unsafe partial class ListBox : Control {
 	/// <summary>Fill an array of ints with the positions of the currently selected items.</summary>
 	public IReadOnlyList<int> SelectedIndices => NativeNumbers.TakeInts(WxKitNative.ListBoxGetSelections(Native));
 
-	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string SelectedItem {
-		get => NativeString.Take(WxKitNative.ListBoxGetStringSelection(Native));
-		set {
-			ArgumentNullException.ThrowIfNull(value);
-			fixed (char* valueText = value) {
-				WxKitNative.ListBoxSetStringSelectionString(Native, valueText, NativeString.Length(value));
-			}
-		}
-	}
-
 	/// <summary>Return the index of the topmost visible item.</summary>
 	public int TopItem {
 		get => WxKitNative.ListBoxGetTopItem(Native);
@@ -153,14 +142,6 @@ public unsafe partial class ListBox : Control {
 
 	/// <summary>Associates the given typed client data pointer with the given item: the data object will be deleted when the item is deleted (either explicitly by using Delete() or implicitly when the control itself is destroyed).</summary>
 	public void SetItemData(int index, object? data) => WxKitNative.ListBoxSetClientObject(Native, checked((uint)index), global::WxKit.ItemData.Alloc(data));
-
-	/// <summary>Selects the item with the text, or with select false deselects it, and returns false when no item has the text.</summary>
-	public bool SetSelected(string text, bool select) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			return WxKitNative.ListBoxSetStringSelectionStringBool(Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0) != 0;
-		}
-	}
 
 	private static WxkWindow* CreateNative(Window parent, IEnumerable<string>? choices, int id, Point? position, Size? size, ListBoxStyle style) {
 		Application.VerifyAccess();
