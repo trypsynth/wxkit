@@ -121,9 +121,11 @@ public abstract unsafe class DataViewModel {
 		public override bool IsInvalid => handle == 0;
 
 		protected override bool ReleaseHandle() {
-			GuiThreadRelease.DecRef((WxkDataViewModel*)handle);
+			GuiThreadRelease.Release(handle, DecRef);
 			return true;
 		}
+
+		private static void DecRef(nint native) => WxKitNative.DataViewModelDecRef((WxkDataViewModel*)native);
 	}
 }
 
