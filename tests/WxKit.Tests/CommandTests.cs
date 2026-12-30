@@ -291,6 +291,46 @@ public class CommandTests {
 		Assert.Equal(ids.Length, toolBar.Tools.Count);
 	});
 
+	[Fact]
+	public Task RunsFromAButton() => Gui.WithFrame(async frame => {
+		bool can = false;
+		List<string> ran = [];
+		Command greet = new("&Greet...\tCtrl+G", () => ran.Add("greet")) { CanExecute = () => can };
+		Command leave = new("&Leave", () => ran.Add("leave"));
+		Panel panel = new(frame);
+		Button button = new(panel, "Nothing") { Command = greet };
+		button.Click += (_, _) => ran.Add("click");
+		Assert.Same(greet, button.Command);
+		Assert.Equal("&Greet...", button.Label);
+		await Gui.WaitUntil(() => !button.IsEnabled);
+		can = true;
+		await Gui.WaitUntil(() => button.IsEnabled);
+		greet.Label = "&Hello\tCtrl+G";
+		Assert.Equal("&Hello", button.Label);
+		if (OperatingSystem.IsWindows()) {
+			Win32.Click(button);
+			Assert.Equal(["greet", "click"], ran);
+			ran.Clear();
+		}
+		button.Command = leave;
+		greet.Label = "&Other";
+		Assert.Equal("&Leave", button.Label);
+		if (OperatingSystem.IsWindows()) {
+			Win32.Click(button);
+			Assert.Equal(["click", "leave"], ran);
+			ran.Clear();
+		}
+		button.Command = null;
+		Assert.Null(button.Command);
+		Assert.Equal("&Leave", button.Label);
+		if (OperatingSystem.IsWindows()) {
+			Win32.Click(button);
+			Assert.Equal(["click"], ran);
+		}
+		button.Destroy();
+		leave.Label = "&Gone";
+	});
+
 	private static void Show(Frame frame, Menu menu) {
 		MenuBar bar = new();
 		bar.Append(menu, "&Menu");

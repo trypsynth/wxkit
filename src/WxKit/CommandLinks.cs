@@ -87,6 +87,17 @@ internal sealed class ToolLink(Command command, ToolBarTool tool) : CommandLink(
 	};
 }
 
+internal sealed class ButtonLink(Command command, Button button) : CommandLink(command) {
+	public override bool IsLive => !button.IsDisposed;
+
+	public override void Describe() {
+		string label = CommandLabel.WithoutShortcut(Command.Label);
+		if (button.Label != label) button.Label = label;
+	}
+
+	public override void SetState(bool isEnabled, bool? isChecked) => button.IsEnabled = isEnabled;
+}
+
 // Links die with their window or menu, not their command, which can outlive many of them.
 internal static unsafe class CommandLinks {
 	private static readonly List<CommandLink> Links = [];
@@ -99,6 +110,8 @@ internal static unsafe class CommandLinks {
 		WxKitNative.AppSetIdleCallback(&OnIdle);
 		Application.Ended += Links.Clear;
 	}
+
+	public static void Remove(CommandLink link) => Links.Remove(link);
 
 	public static void Describe(Command command) {
 		if (Links.Count == 0) return;

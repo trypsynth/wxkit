@@ -1,9 +1,9 @@
 namespace WxKit;
 
 /// <summary>
-/// Something the user can do, such as saving a file, defined once for every menu and
-/// toolbar it is on. It has the label, the shortcut, and the help, says when it can be used and
-/// whether it is checked, and runs the same code from all of them.
+/// Something the user can do, such as saving a file, defined once for every menu,
+/// toolbar, and button it is on. It has the label, the shortcut, and the help, says when it can be
+/// used and whether it is checked, and runs the same code from all of them.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -14,7 +14,7 @@ namespace WxKit;
 /// it works again.
 /// </para>
 /// <para>
-/// A command can be on any number of menus and toolbars. Make it on any thread, but use it on the GUI thread.
+/// A command can be on any number of menus, toolbars, and buttons. Make it on any thread, but use it on the GUI thread.
 /// </para>
 /// </remarks>
 /// <example>
@@ -23,6 +23,7 @@ namespace WxKit;
 /// Command wrap = new("&amp;Word Wrap\tCtrl+W", ToggleWrap) { IsChecked = () => wraps };
 /// edit.Append(undo);
 /// toolBar.AddTool(undo);
+/// undoButton.Command = undo;
 /// format.Append(wrap);
 /// </code>
 /// </example>
@@ -121,7 +122,7 @@ public sealed class Command {
 		}
 	}
 
-	/// <summary>Says whether the command can be used now, or null when it always can. Menu items and tools for one that can't are disabled.</summary>
+	/// <summary>Says whether the command can be used now, or null when it always can. Menu items, tools, and buttons for one that can't are disabled.</summary>
 	public Func<bool>? CanExecute { get; init; }
 
 	/// <summary>Says whether the command is checked, or null for one that can't be. Running the command doesn't change it, so <c>execute</c> has to.</summary>

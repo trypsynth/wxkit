@@ -640,6 +640,7 @@ sealed class WxKit.BusyInfo : IDisposable
 class WxKit.Button : AnyButton
     Button(Window parent, string label = "", int id = -1, Point? position = null, Size? size = null, ButtonStyle style = ButtonStyle.None)
     ButtonStyle Style { get; set; }
+    Command? Command { get; set; }
     Window? SetDefault()
     bool IsAuthenticationNeeded { get; set; }
     event EventHandler<CommandEventArgs>? Click

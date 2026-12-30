@@ -80,6 +80,8 @@ A `Command` is something the user can do, defined once: a label with its shortcu
 
 A tool's label is the command's without the mnemonic, the shortcut, and the dots, and its tooltip adds the shortcut, as in "Save (Ctrl+S)", with macOS's symbols there. Its picture is the command's `Bitmap`, or for a standard id such as `StandardId.Save`, the art provider's. A command with neither is refused, since a tool needs one. wxWidgets has no way to change a tool's label once it's added, so setting `Label` later changes only the tooltip.
 
+`Button.Command` ties a button to a command, which gives it its label, without the shortcut, and enables it. The button keeps its own id, so a dialog's `StandardId.Ok` button can have any command.
+
 Nothing raises an event when `CanExecute` or `IsChecked` would answer differently. WxKit asks again when the event loop goes idle, through a callback from the shim's `wxApp::ProcessIdle` set when the first command is put on something, and when a menu opens, for that menu. They are asked before a command runs too, so one that can't be used never does, however it is chosen. They aren't asked as a command is added, since a frame often makes its menus before the controls the functions use. wxWidgets toggles a check item before its handler runs, so the item is set again after the command has.
 
 A command runs an `Action`, or a `Func<Task>`, which can't start again until its task ends. The command stays enabled meanwhile, since disabling a control that has the focus moves the focus. In C#, an `async` lambda or one that returns a task picks the second.
