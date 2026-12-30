@@ -42,3 +42,7 @@ WXK_FUNCTION(uint8_t) wxk_EvtHandler_Bind(wxk_EvtHandler* handler, int32_t event
 WXK_FUNCTION(void) wxk_CloseEvent_Veto(wxk_Event* event, uint8_t veto) noexcept {
 	wxk::Guard([&] { static_cast<wxCloseEvent*>(wxk::Unwrap(event))->Veto(veto != 0); });
 }
+
+WXK_FUNCTION(uint32_t) wxk_KeyEvent_GetUnicodeChar(wxk_Event* event) noexcept {
+	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<wxKeyEvent*>(wxk::Unwrap(event))->GetUnicodeChar().GetValue(); });
+}

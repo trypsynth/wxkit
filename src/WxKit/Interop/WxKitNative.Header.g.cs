@@ -174,6 +174,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void CloseEventVeto(WxkEvent* @event, byte veto);
 
+	[LibraryImport(Library, EntryPoint = "wxk_KeyEvent_GetUnicodeChar")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial uint KeyEventGetUnicodeChar(WxkEvent* @event);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DropFilesEvent_GetFiles")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkStringArray* DropFilesEventGetFiles(WxkEvent* @event);

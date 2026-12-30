@@ -277,6 +277,9 @@ WXK_FUNCTION(uint8_t) wxk_EvtHandler_Bind(wxk_EvtHandler* handler, int32_t event
 
 WXK_FUNCTION(void) wxk_CloseEvent_Veto(wxk_Event* event, uint8_t veto) WXK_NOEXCEPT;
 
+// A Unicode scalar value, or 0 for a key without a character.
+WXK_FUNCTION(uint32_t) wxk_KeyEvent_GetUnicodeChar(wxk_Event* event) WXK_NOEXCEPT;
+
 // Free with wxk_StringArray_Free.
 WXK_FUNCTION(wxk_StringArray*) wxk_DropFilesEvent_GetFiles(wxk_Event* event) WXK_NOEXCEPT;
 

@@ -3268,6 +3268,7 @@ class WxKit.KeyEventArgs : NativeEventArgs
     KeyCode KeyCode { get; }
     KeyModifiers Modifiers { get; }
     Point Position { get; }
+    Rune? Character { get; }
     bool HasAnyModifiers { get; }
     bool HasModifiers { get; }
     bool IsAutoRepeat { get; }

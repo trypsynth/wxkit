@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace WxKit.Tests;
 
 public class EventTests {
@@ -47,6 +49,22 @@ public class EventTests {
 		text.TextChanged -= second;
 		text.Value = "three";
 		Assert.Equal(["first", "second", "second"], calls);
+	});
+
+	[Fact]
+	public Task GivesTheCharacterTypedOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Types with window messages.");
+		ListBox list = new(frame, choices: ["one"]);
+		List<Rune?> typed = [];
+		list.CharTyped += (_, e) => typed.Add(e.Character);
+		foreach (char unit in "a\u00E9\U0001F389") Win32.TypeCharacter(list, unit);
+		Assert.Equal([new Rune('a'), new Rune(0xE9), new Rune(0x1F389)], typed);
+		List<Rune?> pressed = [];
+		list.KeyDown += (_, e) => pressed.Add(e.Character);
+		Win32.PressKey(list, 'A');
+		// VK_LEFT
+		Win32.PressKey(list, (char)0x25);
+		Assert.Equal([new Rune('A'), null], pressed);
 	});
 
 	[Fact]

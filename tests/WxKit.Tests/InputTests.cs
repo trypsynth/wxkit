@@ -29,8 +29,13 @@ public partial class InputTests {
 	public Task TypesIntoATextControl() => Gui.WithFrame(async frame => {
 		TextCtrl text = new(frame);
 		List<KeyCode> keys = [];
+		string typed = "";
 		text.KeyDown += (_, e) => {
 			keys.Add(e.KeyCode);
+			e.Skip();
+		};
+		text.CharTyped += (_, e) => {
+			typed += e.Character;
 			e.Skip();
 		};
 		await Activate(frame, text);
@@ -43,6 +48,7 @@ public partial class InputTests {
 			Assert.Fail($"The text control has \"{text.Value}\", after keys {string.Join(", ", keys)}.");
 		}
 		Assert.Equal((KeyCode)'H', keys[0]);
+		Assert.Equal("hello", typed, ignoreCase: true);
 	});
 
 	[Fact]
