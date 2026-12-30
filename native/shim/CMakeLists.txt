@@ -187,6 +187,13 @@ else()
 	target_link_libraries(wxkitnative PRIVATE wx::webview)
 endif()
 
+if(MSVC)
+	# Not the image libraries, zlib, or Scintilla: /O1 makes loading a PNG more than twice as slow.
+	foreach(target wxbase wxxml wxcore wxhtml wxxrc wxstc wxwebview wxkitnative_static wxkitnative)
+		target_compile_options(${target} PRIVATE $<$<CONFIG:Release>:/O1> $<$<CONFIG:Release>:/Ob1> $<$<CONFIG:Release>:/Gw>)
+	endforeach()
+endif()
+
 if(WIN32)
 	# wxMSW loads its cursors and bitmaps from the module it runs in.
 	target_sources(wxkitnative PRIVATE src/wxkit.rc)

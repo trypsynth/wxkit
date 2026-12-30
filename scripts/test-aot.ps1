@@ -7,7 +7,7 @@ $root = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot "test-helpers.ps1")
 Add-VisualStudioInstaller
 # In MB, about 1 more than Hello takes, to notice when every application links something only some use.
-$helloLimits = @{ "win-x64" = 7.6; "win-arm64" = 8.2; "linux-x64" = 9.8; "linux-arm64" = 9.4; "osx-arm64" = 6.7; "osx-x64" = 6.9 }
+$helloLimits = @{ "win-x64" = 6.9; "win-arm64" = 8.2; "linux-x64" = 9.8; "linux-arm64" = 9.4; "osx-arm64" = 6.7; "osx-x64" = 6.9 }
 $Samples = @($Samples -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 if ($Samples.Count -eq 0) {
 	$Samples = @(Get-ChildItem (Join-Path $root "samples/*/*/*.*proj") | ForEach-Object { "$($_.Directory.Parent.Name)/$($_.Directory.Name)" })
