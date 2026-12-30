@@ -55,8 +55,13 @@ internal static partial class Win32 {
 
 	// WM_KEYDOWN through the message queue, where wxWidgets gives a frame's accelerators a key before its window.
 	public static void PostKeyDown(Window window, int virtualKey) {
+		// A new thread starts with the modifiers the user is holding, which would make it another shortcut.
+		SetKeyboardState(new byte[256]);
 		if (PostMessage(window.NativeHandle, 0x0100, virtualKey, 1) == 0) throw new InvalidOperationException("PostMessage failed.");
 	}
+
+	[LibraryImport("user32.dll", EntryPoint = "SetKeyboardState")]
+	private static partial int SetKeyboardState(byte[] keys);
 
 	// WM_CHAR, as a typed character reaches the control.
 	public static void TypeCharacter(Window window, char character) => SendMessage(window.NativeHandle, 0x0102, character, 1);
