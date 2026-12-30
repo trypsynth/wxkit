@@ -1026,6 +1026,18 @@ class WxKit.ComboBox : Control, IItemContainer
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+sealed class WxKit.Command
+    Command(int standardId, Action execute)
+    Command(int standardId, Func<Task> execute)
+    Command(string label, Action execute)
+    Command(string label, Func<Task> execute)
+    Func<bool>? CanExecute { get; init; }
+    Func<bool>? IsChecked { get; init; }
+    bool IsRunning { get; }
+    int Id { get; }
+    string Help { get; set; }
+    string Label { get; set; }
+    void Execute()
 class WxKit.CommandEventArgs : NativeEventArgs
     bool IsChecked { get; }
     bool IsSelection { get; }
@@ -3628,9 +3640,11 @@ class WxKit.MemoryDC : DC
 sealed class WxKit.Menu : EvtHandler, IDisposable
     IReadOnlyList<MenuItem> Items { get; }
     Menu()
+    MenuItem Append(Command command)
     MenuItem Append(int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal)
     MenuItem AppendSeparator()
     MenuItem AppendSubMenu(Menu submenu, string text, string help = "")
+    MenuItem Insert(int position, Command command)
     MenuItem Insert(int position, int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal)
     MenuItem InsertSeparator(int position)
     MenuItem InsertSubMenu(int position, Menu submenu, string text, string help = "")

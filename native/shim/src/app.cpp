@@ -59,6 +59,7 @@ const struct AssertHandlerInstaller {
 
 wxk_AppRequestCallback requestCallback = nullptr;
 wxk_AppSessionCallback sessionCallback = nullptr;
+wxk_Callback idleCallback = nullptr;
 // wxWidgets turns macOS's window tabbing off at launch.
 bool automaticTabbing = false;
 
@@ -155,6 +156,11 @@ public:
 	int OnExit() override {
 		TakeCalls(false);
 		return wxApp::OnExit();
+	}
+
+	bool ProcessIdle() override {
+		if (idleCallback != nullptr) idleCallback(nullptr);
+		return wxApp::ProcessIdle();
 	}
 
 	wxLayoutDirection GetLayoutDirection() const override {
@@ -311,6 +317,11 @@ WXK_FUNCTION(void) wxk_App_SetRequestCallback(wxk_AppRequestCallback callback) n
 // Can't throw: storing a pointer.
 WXK_FUNCTION(void) wxk_App_SetSessionCallback(wxk_AppSessionCallback callback) noexcept {
 	sessionCallback = callback;
+}
+
+// Can't throw: storing a pointer.
+WXK_FUNCTION(void) wxk_App_SetIdleCallback(wxk_Callback callback) noexcept {
+	idleCallback = callback;
 }
 
 WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) noexcept {

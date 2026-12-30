@@ -1,6 +1,7 @@
 #include "shim.h"
 
 #include <wx/menu.h>
+#include <wx/stockitem.h>
 
 // What wxWindow::PopupMenu is showing, which no header declares.
 extern wxMenu* wxCurrentPopupMenu;
@@ -59,4 +60,8 @@ WXK_FUNCTION(void) wxk_MenuBar_SetAutoWindowMenu(uint8_t enable) noexcept {
 #else
 	(void)enable;
 #endif
+}
+
+WXK_FUNCTION(wxk_String*) wxk_StandardId_GetLabel(int32_t id) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [id] { return wxk::ToUtf16(wxIsStockID(id) ? wxGetStockLabel(id, wxSTOCK_WITH_MNEMONIC | wxSTOCK_WITH_ACCELERATOR) : wxString()); });
 }

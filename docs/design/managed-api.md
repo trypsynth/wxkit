@@ -74,6 +74,16 @@ A list box, choice, combo box, tree, or data view tree can keep any object with 
 
 A menu item's `Click` is bound on its menu, with its id. wxWidgets sends a menu event to the menu first, so the handler runs whether or not the menu is on a menu bar, and the sender is the `MenuItem`.
 
+## Commands
+
+A `Command` is something the user can do, defined once: a label with its shortcut, help, the code it runs, and two optional functions, `CanExecute` and `IsChecked`. `Menu.Append` and `Insert` take one and return an ordinary `MenuItem`. A command made with a `StandardId` has the platform's label and shortcut, and its items have that id. Any other command's `Id` is `StandardId.Any`, and wxWidgets gives each of its items an id of its own, so a command can be on any number of menus without using up ids.
+
+Nothing raises an event when `CanExecute` or `IsChecked` would answer differently. WxKit asks again when the event loop goes idle, through a callback from the shim's `wxApp::ProcessIdle` set when the first command is put on something, and when a menu opens, for that menu. They are asked before a command runs too, so one that can't be used never does, however it is chosen. They aren't asked as a command is added, since a frame often makes its menus before the controls the functions use. wxWidgets toggles a check item before its handler runs, so the item is set again after the command has.
+
+A command runs an `Action`, or a `Func<Task>`, which can't start again until its task ends. The command stays enabled meanwhile, since disabling a control that has the focus moves the focus. In C#, an `async` lambda or one that returns a task picks the second.
+
+The link between a command and an item goes when the item does, so a command can outlive its windows, such as one kept for the whole run and added to each context menu.
+
 ## Styled text
 
 `TextCtrl.SetStyle`, `GetStyle`, `DefaultStyle`, and `SetDefaultStyle` take a `TextStyle`, a record whose properties are each null for "leave it as it is", where wxWidgets' `wxTextAttr` keeps a flag for each attribute. It crosses to the shim as `wxk_TextStyle`, a struct with a bit for each field that is set, with the face name and the tab stops passed beside it. Indents and tabs are millimeters, which the shim gets in wxWidgets' tenths of one. Every port, and `wxTextAttr::Combine` and `Merge`, make a whole font of a style that has any part of one, taking the parts it lacks from a 10-point standard font, so making a word bold would change its face and size too. The shim fills in those parts first, from the control's default style or else its font, with `wxTextAttr::Apply`, which copies attribute by attribute. Only a multi-line control styles its text, and on Windows only a rich one, made with `TextCtrlStyle.Rich2`. There, `SetDefaultStyle` formats the mark that ends the last paragraph, whose format RichEdit gives text typed on an empty last line, and the insertion point when nothing is selected, rather than selecting the end of the text as wxWidgets does. macOS leaves out strikethrough, indents, and tabs, and gives colors back a few values off, converted between color spaces. On Windows, wxWidgets' `GetStyle` made the list of tab stops but never put it in the style, and truncated indents and tabs from twips, which `27496-msw-getstyle-tabs.patch` fixes.

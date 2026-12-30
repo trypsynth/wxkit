@@ -21,6 +21,15 @@ internal static partial class Win32 {
 
 	public static void ChooseMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, WmCommand, item.Id & 0xFFFF, 0);
 
+	// WM_INITMENUPOPUP, as Windows sends when a menu opens.
+	public static void OpenMenu(TopLevelWindow window, int position) => SendMessage(window.NativeHandle, 0x0117, GetSubMenu(GetMenu(window.NativeHandle), position), position);
+
+	[LibraryImport("user32.dll", EntryPoint = "GetMenu")]
+	private static partial nint GetMenu(nint window);
+
+	[LibraryImport("user32.dll", EntryPoint = "GetSubMenu")]
+	private static partial nint GetSubMenu(nint menu, int position);
+
 	// GWLP_HINSTANCE
 	public static nint ModuleOf(Window window) => GetWindowLongPtr(window.NativeHandle, -6);
 

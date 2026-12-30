@@ -160,6 +160,12 @@ WXK_FUNCTION(uint8_t) wxk_App_CallAfter(wxk_Callback callback, void* userdata) W
 
 WXK_FUNCTION(void) wxk_App_ExitMainLoop(void) WXK_NOEXCEPT;
 
+// Called with null each time the event loop goes idle, before wxWidgets sends its idle events.
+WXK_FUNCTION(void) wxk_App_SetIdleCallback(wxk_Callback callback) WXK_NOEXCEPT;
+
+// A standard id's menu label, with its mnemonic and shortcut, or empty for any other id.
+WXK_FUNCTION(wxk_String*) wxk_StandardId_GetLabel(int32_t id) WXK_NOEXCEPT;
+
 // Called on the failing thread. The callback frees the strings.
 typedef void (*wxk_AssertCallback)(wxk_String* file, int32_t line, wxk_String* function, wxk_String* condition, wxk_String* message);
 // Null sends failed assertions to the debug output.

@@ -22,6 +22,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AppExitMainLoop();
 
+	[LibraryImport(Library, EntryPoint = "wxk_App_SetIdleCallback")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppSetIdleCallback(delegate* unmanaged[Cdecl]<void*, void> callback);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StandardId_GetLabel")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* StandardIdGetLabel(int id);
+
 	[LibraryImport(Library, EntryPoint = "wxk_App_SetAssertCallback")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AppSetAssertCallback(delegate* unmanaged[Cdecl]<WxkString*, int, WxkString*, WxkString*, WxkString*, void> callback);

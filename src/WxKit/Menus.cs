@@ -13,6 +13,7 @@ public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 	private readonly Dictionary<nint, MenuItem> _items = [];
 	private bool _belongsToWindow;
 	private bool _isClosing;
+	private bool _refreshesCommands;
 
 	/// <summary>Creates an empty menu, to append items to.</summary>
 	public Menu() : base(Create()) {
@@ -37,6 +38,13 @@ public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 		}
 	}
 
+	/// <summary>
+	/// Adds an item for a command, with its label, shortcut, and help, which runs it, and which is
+	/// enabled and checked as the command says. It is a check item if the command has an
+	/// <see cref="Command.IsChecked"/>.
+	/// </summary>
+	public MenuItem Append(Command command) => Insert(ItemCount, command);
+
 	/// <summary>Adds a line between the items before it and those after it.</summary>
 	public MenuItem AppendSeparator() => Item(WxKitNative.MenuAppendSeparator(Native));
 
@@ -53,7 +61,8 @@ public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 
 	/// <summary>
 	/// Adds an item before the one at <paramref name="position"/>, or after the others when it is
-	/// <see cref="ItemCount"/>, as <see cref="Append"/> adds one after them. Wraps Insert.
+	/// <see cref="ItemCount"/>, as <see cref="Append(int, string, string, MenuItemKind)"/>
+	/// adds one after them. Wraps Insert.
 	/// </summary>
 	public MenuItem Insert(int position, int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal) {
 		ArgumentNullException.ThrowIfNull(text);
@@ -63,6 +72,32 @@ public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 		fixed (char* helpText = help) {
 			return Item(WxKitNative.MenuInsertSizeTIntStringStringMenuItemKind(Native, at, id, itemText, NativeString.Length(text), helpText, NativeString.Length(help), (int)kind));
 		}
+	}
+
+	/// <summary>
+	/// Adds an item for a command before the one at <paramref name="position"/>, or after the others
+	/// when it is <see cref="ItemCount"/>, as <see cref="Append(Command)"/> adds one after them.
+	/// </summary>
+	public MenuItem Insert(int position, Command command) {
+		ArgumentNullException.ThrowIfNull(command);
+		MenuItem item = Insert(position, command.Id, command.OwnLabel ?? string.Empty, command.Help, command.IsChecked is null ? MenuItemKind.Normal : MenuItemKind.Check);
+		item.Click += command.OnChosen;
+		CommandLinks.Add(new MenuItemLink(command, item));
+		// macOS shows About, Preferences, and Exit in its application menu as copies, which only UpdateUI reaches.
+		if (OperatingSystem.IsMacOS()) {
+			AddHandler(EventType.UpdateUI, item.Id, item.Id, (_, e) => {
+				if (!command.TryGetState(out bool isEnabled, out bool? isChecked)) return;
+				e.IsEnabled = isEnabled;
+				if (isChecked is bool check) e.IsChecked = check;
+			}, item);
+		}
+		if (_refreshesCommands) return item;
+		_refreshesCommands = true;
+		AddHandler(EventType.FrameMenuOpened, StandardId.Any, StandardId.Any, (_, e) => {
+			CommandLinks.Refresh(this);
+			e.Skip();
+		}, this);
+		return item;
 	}
 
 	/// <summary>Adds a line before the item at <paramref name="position"/>, or after the others when it is <see cref="ItemCount"/>. Wraps InsertSeparator.</summary>
@@ -83,7 +118,7 @@ public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 		}
 	}
 
-	/// <summary>Adds an item before the others, as <see cref="Insert"/> does at position 0.</summary>
+	/// <summary>Adds an item before the others, as <see cref="Insert(int, int, string, string, MenuItemKind)"/> does at position 0.</summary>
 	public MenuItem Prepend(int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal) => Insert(0, id, text, help, kind);
 
 	/// <summary>Adds a line before the other items.</summary>
@@ -132,7 +167,7 @@ public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 	/// <summary>How many items the menu has, separators and submenus included, but not the items of its submenus.</summary>
 	public int ItemCount => checked((int)WxKitNative.MenuGetMenuItemCount(Native));
 
-	/// <summary>The menu's items, in order, separators and submenus included, as <see cref="Append"/> returned them.</summary>
+	/// <summary>The menu's items, in order, separators and submenus included, as <see cref="Append(int, string, string, MenuItemKind)"/> returned them.</summary>
 	public IReadOnlyList<MenuItem> Items {
 		get {
 			WxkMenu* native = Native;
@@ -242,6 +277,8 @@ public sealed unsafe class MenuItem {
 	}
 
 	internal WxkMenuItem* LiveNative => Native;
+
+	internal bool IsLive => !_isFreed && !_menu.IsDisposed && WxKitNative.MenuHasItem(_menu.Native, _native, Id) != 0;
 
 	internal void MarkFreed() => _isFreed = true;
 
