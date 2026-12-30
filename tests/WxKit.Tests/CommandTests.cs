@@ -220,6 +220,77 @@ public class CommandTests {
 		Assert.Equal(["about", "exit"], ran);
 	});
 
+	[Theory]
+	[InlineData("&Save\tCtrl+S", "Save", "Ctrl+S")]
+	[InlineData("Save &As...", "Save As", "")]
+	[InlineData("Find\u2026\tCtrl+F", "Find", "Ctrl+F")]
+	[InlineData("\u4FDD\u5B58(&S)...\tCtrl+S", "\u4FDD\u5B58", "Ctrl+S")]
+	[InlineData("Cut && Paste", "Cut & Paste", "")]
+	[InlineData("Print (draft)", "Print (draft)", "")]
+	[InlineData("Odd&", "Odd", "")]
+	public void SplitsALabel(string label, string plain, string shortcut) {
+		Assert.Equal(plain, CommandLabel.Plain(label));
+		Assert.Equal(OperatingSystem.IsMacOS() ? CommandLabel.OnMac(shortcut) : shortcut, CommandLabel.Shortcut(label));
+	}
+
+	[Fact]
+	public void WritesShortcutsWithMacSymbols() {
+		Assert.Equal("\u21E7\u2318S", CommandLabel.OnMac("Shift+Ctrl+S"));
+		Assert.Equal("\u2303\u2325F5", CommandLabel.OnMac("RawCtrl+Alt+F5"));
+	}
+
+	[Fact]
+	public Task RunsFromAToolBar() => Gui.WithFrame(async frame => {
+		bool can = false;
+		bool bold = false;
+		int saves = 0;
+		using Bitmap picture = new(16, 16);
+		Command save = new(StandardId.Save, () => saves++) { Label = "&Save\tF8", Help = "Saves the file", CanExecute = () => can };
+		Command embolden = new("&Bold", () => bold = !bold) { Bitmap = picture, IsChecked = () => bold };
+		ToolBar toolBar = frame.CreateToolBar();
+		ToolBarTool last = toolBar.AddTool(embolden);
+		ToolBarTool first = toolBar.InsertTool(0, save);
+		Assert.True(toolBar.Realize());
+		Assert.Equal([first, last], toolBar.Tools);
+		Assert.Equal(StandardId.Save, first.Id);
+		Assert.Equal("Save", first.Label);
+		Assert.Equal("Save (F8)", first.ShortHelp);
+		Assert.Equal("Saves the file", first.LongHelp);
+		Assert.Equal(MenuItemKind.Check, last.Kind);
+		Assert.Equal("Bold", last.ShortHelp);
+		await Gui.WaitUntil(() => !first.IsEnabled);
+		can = true;
+		bold = true;
+		await Gui.WaitUntil(() => first.IsEnabled && last.IsToggled);
+		save.Label = "&Keep\tF8";
+		Assert.Equal("Keep (F8)", first.ShortHelp);
+		using Bitmap other = new(16, 16);
+		embolden.Bitmap = other;
+		save.Bitmap = picture;
+		save.Bitmap = null;
+		Assert.True(toolBar.DeleteTool(last.Id));
+		embolden.Label = "&Strong";
+		if (!OperatingSystem.IsWindows()) return;
+		Win32.Click(first);
+		Assert.Equal(1, saves);
+	});
+
+	[Fact]
+	public Task RefusesAToolWithNoPicture() => Gui.WithFrame(frame => {
+		ToolBar toolBar = frame.CreateToolBar();
+		Assert.Throws<ArgumentException>(() => toolBar.AddTool(new Command("&Go", () => { })));
+		Assert.Throws<ArgumentException>(() => toolBar.AddTool(new Command(StandardId.ZoomFit, () => { })));
+		Assert.Empty(toolBar.Tools);
+	});
+
+	[Fact]
+	public Task HasAPictureForStandardIds() => Gui.WithFrame(frame => {
+		ToolBar toolBar = frame.CreateToolBar();
+		int[] ids = [StandardId.New, StandardId.Open, StandardId.Save, StandardId.SaveAs, StandardId.Print, StandardId.Undo, StandardId.Redo, StandardId.Cut, StandardId.Copy, StandardId.Paste, StandardId.Delete, StandardId.Find, StandardId.Replace];
+		foreach (int id in ids) toolBar.AddTool(new Command(id, () => { }));
+		Assert.Equal(ids.Length, toolBar.Tools.Count);
+	});
+
 	private static void Show(Frame frame, Menu menu) {
 		MenuBar bar = new();
 		bar.Append(menu, "&Menu");

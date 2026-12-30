@@ -1027,6 +1027,7 @@ class WxKit.ComboBox : Control, IItemContainer
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 sealed class WxKit.Command
+    Bitmap? Bitmap { get; set; }
     Command(int standardId, Action execute)
     Command(int standardId, Func<Task> execute)
     Command(string label, Action execute)
@@ -9305,10 +9306,12 @@ class WxKit.ToolBar : Control
     ToolBarTool AddControl(Control control, string label = "")
     ToolBarTool AddSeparator()
     ToolBarTool AddStretchableSpace()
+    ToolBarTool AddTool(Command command)
     ToolBarTool AddTool(string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = -1)
     ToolBarTool InsertControl(int position, Control control, string label = "")
     ToolBarTool InsertSeparator(int position)
     ToolBarTool InsertStretchableSpace(int position)
+    ToolBarTool InsertTool(int position, Command command)
     ToolBarTool InsertTool(int position, string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = -1)
     ToolBarTool? FindById(int id)
     ToolBarTool? FindToolForPosition(Point point)

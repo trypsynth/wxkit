@@ -30,6 +30,63 @@ internal sealed class MenuItemLink(Command command, MenuItem item) : CommandLink
 	}
 }
 
+internal sealed class ToolLink(Command command, ToolBarTool tool) : CommandLink(command) {
+	private Bitmap? _bitmap = command.Bitmap;
+
+	public override bool IsLive => !tool.IsDisposed;
+
+	public override void Describe() {
+		tool.ShortHelp = ToolTipOf(Command);
+		tool.LongHelp = Command.Help;
+		if (_bitmap == Command.Bitmap) return;
+		_bitmap = Command.Bitmap;
+		using Bitmap? standard = _bitmap is null ? StandardBitmap(Command.Id) : null;
+		if ((_bitmap ?? standard) is Bitmap bitmap) tool.NormalBitmap = bitmap;
+	}
+
+	public override void SetState(bool isEnabled, bool? isChecked) {
+		if (tool.IsEnabled != isEnabled) tool.IsEnabled = isEnabled;
+		if (isChecked is bool check && tool.IsToggled != check) tool.IsToggled = check;
+	}
+
+	public static string LabelOf(Command command) => CommandLabel.Plain(command.Label);
+
+	public static string ToolTipOf(Command command) {
+		string label = LabelOf(command);
+		string shortcut = CommandLabel.Shortcut(command.Label);
+		return shortcut.Length > 0 ? $"{label} ({shortcut})" : label;
+	}
+
+	public static Bitmap? StandardBitmap(int id) => ArtOf(id) is ArtId art ? ArtProvider.GetBitmap(art, ArtClient.ToolBar) : null;
+
+	private static ArtId? ArtOf(int id) => id switch {
+		StandardId.New => ArtId.New,
+		StandardId.Open => ArtId.FileOpen,
+		StandardId.Save => ArtId.FileSave,
+		StandardId.SaveAs => ArtId.FileSaveAs,
+		StandardId.Print => ArtId.Print,
+		StandardId.Close => ArtId.Close,
+		StandardId.Exit => ArtId.Quit,
+		StandardId.Undo => ArtId.Undo,
+		StandardId.Redo => ArtId.Redo,
+		StandardId.Cut => ArtId.Cut,
+		StandardId.Copy => ArtId.Copy,
+		StandardId.Paste => ArtId.Paste,
+		StandardId.Delete => ArtId.Delete,
+		StandardId.Find => ArtId.Find,
+		StandardId.Replace => ArtId.FindAndReplace,
+		StandardId.Refresh => ArtId.Refresh,
+		StandardId.Stop => ArtId.Stop,
+		StandardId.Help => ArtId.Help,
+		StandardId.Backward => ArtId.GoBack,
+		StandardId.Forward => ArtId.GoForward,
+		StandardId.Up => ArtId.GoUp,
+		StandardId.Down => ArtId.GoDown,
+		StandardId.Home => ArtId.GoHome,
+		_ => null,
+	};
+}
+
 // Links die with their window or menu, not their command, which can outlive many of them.
 internal static unsafe class CommandLinks {
 	private static readonly List<CommandLink> Links = [];

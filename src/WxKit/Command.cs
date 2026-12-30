@@ -1,9 +1,9 @@
 namespace WxKit;
 
 /// <summary>
-/// Something the user can do, such as saving a file, defined once for every menu it is on. It has
-/// the label, the shortcut, and the help, says when it can be used and whether it is checked, and
-/// runs the same code from all of them.
+/// Something the user can do, such as saving a file, defined once for every menu and
+/// toolbar it is on. It has the label, the shortcut, and the help, says when it can be used and
+/// whether it is checked, and runs the same code from all of them.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -14,7 +14,7 @@ namespace WxKit;
 /// it works again.
 /// </para>
 /// <para>
-/// A command can be on any number of menus. Make it on any thread, but use it on the GUI thread.
+/// A command can be on any number of menus and toolbars. Make it on any thread, but use it on the GUI thread.
 /// </para>
 /// </remarks>
 /// <example>
@@ -22,6 +22,7 @@ namespace WxKit;
 /// Command undo = new(StandardId.Undo, () => text.Undo()) { CanExecute = () => text.CanUndo };
 /// Command wrap = new("&amp;Word Wrap\tCtrl+W", ToggleWrap) { IsChecked = () => wraps };
 /// edit.Append(undo);
+/// toolBar.AddTool(undo);
 /// format.Append(wrap);
 /// </code>
 /// </example>
@@ -30,6 +31,7 @@ public sealed class Command {
 	private readonly Func<Task>? _executeAsync;
 	private string? _label;
 	private string _help = string.Empty;
+	private Bitmap? _bitmap;
 	private bool _hasFailed;
 
 	/// <summary>Makes a command that runs <paramref name="execute"/>.</summary>
@@ -76,8 +78,8 @@ public sealed class Command {
 	}
 
 	/// <summary>
-	/// The command's <see cref="StandardId"/>, which its menu items have too, or
-	/// <see cref="StandardId.Any"/> when it was made with a label, and each item gets an id of its own.
+	/// The command's <see cref="StandardId"/>, which its menu items and tools have too, or
+	/// <see cref="StandardId.Any"/> when it was made with a label, and each gets an id of its own.
 	/// </summary>
 	public int Id { get; } = StandardId.Any;
 
@@ -107,7 +109,19 @@ public sealed class Command {
 		}
 	}
 
-	/// <summary>Says whether the command can be used now, or null when it always can. A menu item for one that can't is disabled.</summary>
+	/// <summary>
+	/// The picture on the command's toolbar buttons, or null for the platform's, which some standard
+	/// ids have, such as <see cref="StandardId.Save"/>. The application still owns it.
+	/// </summary>
+	public Bitmap? Bitmap {
+		get => _bitmap;
+		set {
+			_bitmap = value;
+			CommandLinks.Describe(this);
+		}
+	}
+
+	/// <summary>Says whether the command can be used now, or null when it always can. Menu items and tools for one that can't are disabled.</summary>
 	public Func<bool>? CanExecute { get; init; }
 
 	/// <summary>Says whether the command is checked, or null for one that can't be. Running the command doesn't change it, so <c>execute</c> has to.</summary>

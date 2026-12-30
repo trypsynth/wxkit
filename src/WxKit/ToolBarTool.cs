@@ -138,7 +138,7 @@ public unsafe partial class ToolBar {
 
 	/// <summary>
 	/// The tools, in order, separators and controls included, as they are now. Change them with
-	/// members such as <see cref="AddTool"/>. Wraps GetToolsCount, GetToolByPos, and GetToolPos.
+	/// members such as <see cref="AddTool(string, Bitmap, string, MenuItemKind, Bitmap?, string, int)"/>. Wraps GetToolsCount, GetToolByPos, and GetToolPos.
 	/// </summary>
 	public ReadOnlyCollection<ToolBarTool> Tools => _toolList ??= new(new IndexedList<ToolBarTool>(
 		() => ToolCount,
@@ -157,7 +157,7 @@ public unsafe partial class ToolBar {
 	/// <param name="id">The tool's id, such as a <see cref="StandardId"/> a menu item shares. When left out, wxWidgets picks one.</param>
 	public ToolBarTool AddTool(string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = StandardId.Any) => InsertTool(ToolCount, label, bitmap, shortHelp, kind, disabledBitmap, longHelp, id);
 
-	/// <summary>Adds a button at <paramref name="position"/>, as <see cref="AddTool"/> adds one after the others. Wraps InsertTool.</summary>
+	/// <summary>Adds a button at <paramref name="position"/>, as <see cref="AddTool(string, Bitmap, string, MenuItemKind, Bitmap?, string, int)"/> adds one after the others. Wraps InsertTool.</summary>
 	/// <param name="position">Where in <see cref="Tools"/> to add it.</param>
 	/// <param name="label">The button's text, which screen readers say, and which shows when the toolbar shows text.</param>
 	/// <param name="bitmap">The button's bitmap.</param>
@@ -179,6 +179,32 @@ public unsafe partial class ToolBar {
 			WxkToolBarTool* tool = WxKitNative.ToolBarInsertTool(Native, (nuint)position, id, labelText, NativeString.Length(label), bitmap.Native, disabledBitmap is null ? null : disabledBitmap.Native, (int)kind, shortHelpText, NativeString.Length(shortHelp), longHelpText, NativeString.Length(longHelp));
 			return ObjectRegistry.Created(ToolBarTool.Wrap(tool));
 		}
+	}
+
+	/// <summary>
+	/// Adds a button for a command after the other tools, which runs it, and which is enabled, and
+	/// down, as the command says. Its label is the command's without the mnemonic, the shortcut, and
+	/// the dots, and its tooltip is that with the shortcut. Call <see cref="Realize"/> once the tools
+	/// are added, to show them.
+	/// </summary>
+	/// <remarks>
+	/// It has the command's <see cref="Command.Bitmap"/>, or the platform's for a standard id that has
+	/// one, such as <see cref="StandardId.Save"/>. wxWidgets can't change a tool's label, so a new
+	/// <see cref="Command.Label"/> only changes its tooltip.
+	/// </remarks>
+	/// <exception cref="ArgumentException">The command has no bitmap, and the platform has none for its id.</exception>
+	public ToolBarTool AddTool(Command command) => InsertTool(ToolCount, command);
+
+	/// <summary>Adds a button for a command at <paramref name="position"/>, as <see cref="AddTool(Command)"/> adds one after the others.</summary>
+	/// <exception cref="ArgumentException">The command has no bitmap, and the platform has none for its id.</exception>
+	public ToolBarTool InsertTool(int position, Command command) {
+		ArgumentNullException.ThrowIfNull(command);
+		using Bitmap? standard = command.Bitmap is null ? ToolLink.StandardBitmap(command.Id) : null;
+		Bitmap bitmap = command.Bitmap ?? standard ?? throw new ArgumentException("The command has no Bitmap, and the platform has none for its id.", nameof(command));
+		ToolBarTool tool = InsertTool(position, ToolLink.LabelOf(command), bitmap, ToolLink.ToolTipOf(command), command.IsChecked is null ? MenuItemKind.Normal : MenuItemKind.Check, longHelp: command.Help, id: command.Id);
+		tool.Click += command.OnChosen;
+		CommandLinks.Add(new ToolLink(command, tool));
+		return tool;
 	}
 
 	private EventHandler<CommandEventArgs>? _toolClicked;
