@@ -6,10 +6,6 @@ namespace Editor;
 internal sealed class EditorFrame : Frame {
 	private const string AppName = "Editor";
 	private const string Wildcard = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
-	// Above the ids wxWidgets reserves.
-	private const int FindNextId = 6001;
-	private const int GoToLineId = 6002;
-	private const int WordWrapId = 6003;
 	private readonly FindReplaceData _findData = new(FindReplaceFlags.Down);
 	private TextCtrl _text;
 	private FindReplaceDialog? _findDialog;
@@ -27,7 +23,9 @@ internal sealed class EditorFrame : Frame {
 		MenuBar = CreateMenus();
 		CreateStatusBar();
 		Closing += OnClosing;
-		Bind(EventType.UpdateUI, OnUpdateUi);
+		Bind(EventType.UpdateUI, (_, e) => {
+			if (e.Id == _text.Id) UpdateStatus();
+		});
 		UpdateTitle();
 	}
 
@@ -63,74 +61,48 @@ internal sealed class EditorFrame : Frame {
 	}
 
 	private MenuBar CreateMenus() {
-		// With a standard id and no text, an item gets the platform's label and shortcut.
+		// A command with a standard id gets the platform's label and shortcut.
 		Menu file = new();
-		file.Append(StandardId.New).Click += async (_, _) => await NewAsync();
-		file.Append(StandardId.Open).Click += async (_, _) => await ChooseAndOpenAsync();
-		file.Append(StandardId.Save).Click += async (_, _) => await SaveAsync(saveAs: false);
-		file.Append(StandardId.SaveAs).Click += async (_, _) => await SaveAsync(saveAs: true);
+		file.Append(new Command(StandardId.New, NewAsync));
+		file.Append(new Command(StandardId.Open, ChooseAndOpenAsync));
+		file.Append(new Command(StandardId.Save, () => SaveAsync(saveAs: false)));
+		file.Append(new Command(StandardId.SaveAs, () => SaveAsync(saveAs: true)));
 		file.AppendSeparator();
-		file.Append(StandardId.PageSetup).Click += (_, _) => SetUpPage();
-		file.Append(StandardId.Preview).Click += (_, _) => PreviewPrint();
-		file.Append(StandardId.Print).Click += (_, _) => Print();
+		file.Append(new Command("Page Set&up...", SetUpPage));
+		file.Append(new Command(StandardId.Preview, PreviewPrint));
+		file.Append(new Command(StandardId.Print, Print));
 		file.AppendSeparator();
-		file.Append(StandardId.Exit).Click += (_, _) => Close();
+		file.Append(new Command(StandardId.Exit, () => Close()));
 		Menu edit = new();
-		edit.Append(StandardId.Undo).Click += (_, _) => _text.Undo();
-		edit.Append(StandardId.Redo).Click += (_, _) => _text.Redo();
+		edit.Append(new Command(StandardId.Undo, () => _text.Undo()) { CanExecute = () => _text.CanUndo });
+		edit.Append(new Command(StandardId.Redo, () => _text.Redo()) { CanExecute = () => _text.CanRedo });
 		edit.AppendSeparator();
-		edit.Append(StandardId.Cut).Click += (_, _) => _text.Cut();
-		edit.Append(StandardId.Copy).Click += (_, _) => _text.Copy();
-		edit.Append(StandardId.Paste).Click += (_, _) => _text.Paste();
-		edit.Append(StandardId.Delete).Click += (_, _) => DeleteSelection();
+		edit.Append(new Command(StandardId.Cut, () => _text.Cut()) { CanExecute = () => _text.CanCut });
+		edit.Append(new Command(StandardId.Copy, () => _text.Copy()) { CanExecute = () => _text.CanCopy });
+		edit.Append(new Command(StandardId.Paste, () => _text.Paste()) { CanExecute = () => _text.CanPaste });
+		edit.Append(new Command(StandardId.Delete, DeleteSelection) { CanExecute = () => _text.CanCut });
 		edit.AppendSeparator();
-		edit.Append(StandardId.Find).Click += (_, _) => ShowFindDialog(replace: false);
-		edit.Append(FindNextId, "Find &Next\tF3").Click += (_, _) => FindNext(_findData.FindString, _findData.Flags);
-		edit.Append(StandardId.Replace).Click += (_, _) => ShowFindDialog(replace: true);
-		edit.Append(GoToLineId, "&Go To Line...\tCtrl+G").Click += (_, _) => GoToLine();
+		edit.Append(new Command(StandardId.Find, () => ShowFindDialog(replace: false)));
+		edit.Append(new Command("Find &Next\tF3", () => FindNext(_findData.FindString, _findData.Flags)));
+		edit.Append(new Command(StandardId.Replace, () => ShowFindDialog(replace: true)));
+		edit.Append(new Command("&Go To Line...\tCtrl+G", GoToLine));
 		edit.AppendSeparator();
-		edit.Append(StandardId.SelectAll).Click += (_, _) => _text.SelectAll();
+		edit.Append(new Command(StandardId.SelectAll, () => _text.SelectAll()));
 		Menu format = new();
-		format.Append(WordWrapId, "&Word Wrap", kind: MenuItemKind.Check).Click += (_, _) => ToggleWordWrap();
-		format.Append(StandardId.SelectFont).Click += (_, _) => ChooseFont();
+		format.Append(new Command("&Word Wrap", ToggleWordWrap) { IsChecked = () => _wordWrap });
+		format.Append(new Command(StandardId.SelectFont, ChooseFont));
 		Menu help = new();
-		help.Append(StandardId.About).Click += (_, _) => AboutBox.Show(new AboutDialogInfo {
+		help.Append(new Command(StandardId.About, () => AboutBox.Show(new AboutDialogInfo {
 			Name = AppName,
 			Description = $"A text editor, as a WxKit sample, built with {Application.WxWidgetsVersion}.",
 			WebSite = new Uri("https://github.com/trypsynth/wxkit"),
-		}, this);
+		}, this)));
 		MenuBar bar = new();
 		bar.Append(file, "&File");
 		bar.Append(edit, "&Edit");
 		bar.Append(format, "F&ormat");
 		bar.Append(help, "&Help");
 		return bar;
-	}
-
-	private void OnUpdateUi(object? sender, UpdateUIEventArgs e) {
-		switch (e.Id) {
-			case StandardId.Undo:
-				e.IsEnabled = _text.CanUndo;
-				break;
-			case StandardId.Redo:
-				e.IsEnabled = _text.CanRedo;
-				break;
-			case StandardId.Cut or StandardId.Delete:
-				e.IsEnabled = _text.CanCut;
-				break;
-			case StandardId.Copy:
-				e.IsEnabled = _text.CanCopy;
-				break;
-			case StandardId.Paste:
-				e.IsEnabled = _text.CanPaste;
-				break;
-			case WordWrapId:
-				e.IsChecked = _wordWrap;
-				break;
-			default:
-				if (e.Id == _text.Id) UpdateStatus();
-				break;
-		}
 	}
 
 	private void UpdateStatus() {

@@ -10,10 +10,6 @@ open WxKit.FSharp
 module internal Commands =
     let [<Literal>] AppName = "Editor"
     let [<Literal>] Wildcard = "Text files (*.txt)|*.txt|All files (*.*)|*.*"
-    // Above the ids wxWidgets reserves.
-    let [<Literal>] FindNext = 6001
-    let [<Literal>] GoToLine = 6002
-    let [<Literal>] WordWrap = 6003
 
 open Commands
 
@@ -310,18 +306,6 @@ type EditorFrame() as this =
             )
         AboutBox.Show(info, this)
 
-    let onUpdateUi (e: UpdateUIEventArgs) =
-        match e.Id with
-        | StandardId.Undo -> e.IsEnabled <- text.CanUndo
-        | StandardId.Redo -> e.IsEnabled <- text.CanRedo
-        | StandardId.Cut
-        | StandardId.Delete -> e.IsEnabled <- text.CanCut
-        | StandardId.Copy -> e.IsEnabled <- text.CanCopy
-        | StandardId.Paste -> e.IsEnabled <- text.CanPaste
-        | WordWrap -> e.IsChecked <- wordWrap
-        | id when id = text.Id -> updateStatus ()
-        | _ -> ()
-
     // The handler can't wait for an async save, so it cancels and closes the window once confirmed.
     let onClosing (e: CloseEventArgs) =
         if e.CanCancel && text.IsModified then
@@ -334,45 +318,52 @@ type EditorFrame() as this =
                 })
 
     do
-        // With a standard id and no text, an item gets the platform's label and shortcut.
+        // A command with a standard id gets the platform's label and shortcut.
+        let add (menu: Menu) command = menu.Append(command: Command) |> ignore
+        let separate (menu: Menu) = menu.AppendSeparator() |> ignore
         let file = new Menu()
-        file.Append(StandardId.New).Click.Add(fun _ -> start newFile)
-        file.Append(StandardId.Open).Click.Add(fun _ -> start openChosen)
-        file.Append(StandardId.Save).Click.Add(fun _ -> start (fun () -> save false))
-        file.Append(StandardId.SaveAs).Click.Add(fun _ -> start (fun () -> save true))
-        file.AppendSeparator() |> ignore
-        file.Append(StandardId.PageSetup).Click.Add(fun _ -> setUpPage ())
-        file.Append(StandardId.Preview).Click.Add(fun _ -> preview ())
-        file.Append(StandardId.Print).Click.Add(fun _ -> print ())
-        file.AppendSeparator() |> ignore
-        file.Append(StandardId.Exit).Click.Add(fun _ -> this.Close() |> ignore)
+        add file (Command(StandardId.New, (fun () -> newFile () :> Task)))
+        add file (Command(StandardId.Open, (fun () -> openChosen () :> Task)))
+        add file (Command(StandardId.Save, (fun () -> save false :> Task)))
+        add file (Command(StandardId.SaveAs, (fun () -> save true :> Task)))
+        separate file
+        add file (Command("Page Set&up...", setUpPage))
+        add file (Command(StandardId.Preview, preview))
+        add file (Command(StandardId.Print, print))
+        separate file
+        add file (Command(StandardId.Exit, (fun () -> this.Close() |> ignore)))
         let edit = new Menu()
-        edit.Append(StandardId.Undo).Click.Add(fun _ -> text.Undo())
-        edit.Append(StandardId.Redo).Click.Add(fun _ -> text.Redo())
-        edit.AppendSeparator() |> ignore
-        edit.Append(StandardId.Cut).Click.Add(fun _ -> text.Cut())
-        edit.Append(StandardId.Copy).Click.Add(fun _ -> text.Copy())
-        edit.Append(StandardId.Paste).Click.Add(fun _ -> text.Paste())
-        edit.Append(StandardId.Delete).Click.Add(fun _ -> deleteSelection ())
-        edit.AppendSeparator() |> ignore
-        edit.Append(StandardId.Find).Click.Add(fun _ -> showFindDialog false)
-        edit.Append(FindNext, "Find &Next\tF3").Click.Add(fun _ -> findNext findData.FindString findData.Flags |> ignore)
-        edit.Append(StandardId.Replace).Click.Add(fun _ -> showFindDialog true)
-        edit.Append(GoToLine, "&Go To Line...\tCtrl+G").Click.Add(fun _ -> goToLine ())
-        edit.AppendSeparator() |> ignore
-        edit.Append(StandardId.SelectAll).Click.Add(fun _ -> text.SelectAll())
+        add edit (Command(StandardId.Undo, (fun () -> text.Undo()), CanExecute = (fun () -> text.CanUndo)))
+        add edit (Command(StandardId.Redo, (fun () -> text.Redo()), CanExecute = (fun () -> text.CanRedo)))
+        separate edit
+        add edit (Command(StandardId.Cut, (fun () -> text.Cut()), CanExecute = (fun () -> text.CanCut)))
+        add edit (Command(StandardId.Copy, (fun () -> text.Copy()), CanExecute = (fun () -> text.CanCopy)))
+        add edit (Command(StandardId.Paste, (fun () -> text.Paste()), CanExecute = (fun () -> text.CanPaste)))
+        add edit (Command(StandardId.Delete, deleteSelection, CanExecute = (fun () -> text.CanCut)))
+        separate edit
+        add edit (Command(StandardId.Find, (fun () -> showFindDialog false)))
+        add edit (Command("Find &Next\tF3", (fun () -> findNext findData.FindString findData.Flags |> ignore)))
+        add edit (Command(StandardId.Replace, (fun () -> showFindDialog true)))
+        add edit (Command("&Go To Line...\tCtrl+G", goToLine))
+        separate edit
+        add edit (Command(StandardId.SelectAll, (fun () -> text.SelectAll())))
         let format = new Menu()
-        format.Append(WordWrap, "&Word Wrap", kind = MenuItemKind.Check).Click.Add(fun _ -> toggleWordWrap ())
-        format.Append(StandardId.SelectFont).Click.Add(fun _ -> chooseFont ())
+        add format (Command("&Word Wrap", toggleWordWrap, IsChecked = (fun () -> wordWrap)))
+        add format (Command(StandardId.SelectFont, chooseFont))
         let help = new Menu()
-        help.Append(StandardId.About).Click.Add(fun _ -> about ())
+        add help (Command(StandardId.About, about))
         let bar = new MenuBar()
         for menu, title in [ file, "&File"; edit, "&Edit"; format, "F&ormat"; help, "&Help" ] do
             bar.Append(menu, title) |> ignore
         this.MenuBar <- bar
         this.CreateStatusBar() |> ignore
         this.Closing.Add onClosing
-        this.Bind(EventType.UpdateUI, fun _ e -> onUpdateUi e)
+        this.Bind(
+            EventType.UpdateUI,
+            fun _ (e: UpdateUIEventArgs) ->
+                if e.Id = text.Id then
+                    updateStatus ()
+        )
         dropped.Publish.Add(fun file -> start (fun () -> openDropped file))
         updateTitle ()
 
