@@ -104,6 +104,7 @@ set(WXK_SOURCES
 	src/jumplist.cpp
 	src/liveregion.cpp
 	src/menu.cpp
+	src/nativemessages.cpp
 	src/translations.cpp
 	src/completer.cpp
 	src/renderer.cpp

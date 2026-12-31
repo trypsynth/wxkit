@@ -2,18 +2,15 @@
 
 #ifdef __WXMSW__
 
-#include <windows.h>
-#include <commctrl.h>
+#include "nativemessages.h"
+
 #include <ole2.h>
 #include <uiautomation.h>
 
 #pragma comment(lib, "uiautomationcore.lib")
-#pragma comment(lib, "comctl32.lib")
 #pragma comment(lib, "oleaut32.lib")
 
 namespace {
-
-constexpr UINT_PTR SubclassId = 0x77786b6c;
 
 // Raising on UiaHostProviderFromHwnd's provider succeeds but reaches no client.
 class Announcer final : public IRawElementProviderSimple {
@@ -64,26 +61,36 @@ private:
 };
 
 // One provider per window, since UI Automation holds on to it across events.
-LRESULT CALLBACK SubclassProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR, DWORD_PTR data) {
-	auto* provider = reinterpret_cast<Announcer*>(data);
-	if (message == WM_GETOBJECT && static_cast<LONG>(lParam) == static_cast<LONG>(UiaRootObjectId)) return UiaReturnRawElementProvider(hwnd, wParam, lParam, provider);
-	if (message == WM_NCDESTROY) {
-		UiaReturnRawElementProvider(hwnd, 0, 0, nullptr);
-		RemoveWindowSubclass(hwnd, SubclassProc, SubclassId);
-		provider->Release();
-	}
-	return DefSubclassProc(hwnd, message, wParam, lParam);
-}
+class ProviderAnswer final : public wxk::OwnAnswer {
+public:
+	explicit ProviderAnswer(HWND hwnd) : _provider(new Announcer(hwnd)) {}
 
-Announcer* Provider(HWND hwnd) {
-	DWORD_PTR data = 0;
-	if (GetWindowSubclass(hwnd, SubclassProc, SubclassId, &data)) return reinterpret_cast<Announcer*>(data);
-	auto* provider = new Announcer(hwnd);
-	if (!SetWindowSubclass(hwnd, SubclassProc, SubclassId, reinterpret_cast<DWORD_PTR>(provider))) {
-		provider->Release();
-		return nullptr;
+	ProviderAnswer(const ProviderAnswer&) = delete;
+	ProviderAnswer& operator=(const ProviderAnswer&) = delete;
+
+	~ProviderAnswer() override { _provider->Release(); }
+
+	Announcer* Provider() const { return _provider; }
+
+	bool Answer(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, LRESULT& result) override {
+		if (message == WM_GETOBJECT && static_cast<LONG>(lParam) == static_cast<LONG>(UiaRootObjectId)) {
+			result = UiaReturnRawElementProvider(hwnd, wParam, lParam, _provider);
+			return true;
+		}
+		if (message == WM_NCDESTROY) UiaReturnRawElementProvider(hwnd, 0, 0, nullptr);
+		return false;
 	}
-	return provider;
+
+private:
+	Announcer* _provider;
+};
+
+// Null when the window can't have one. Only a live region's window has an answer of the shim's own.
+Announcer* Provider(wxWindow* window) {
+	if (auto* answer = static_cast<ProviderAnswer*>(wxk::GetOwnAnswer(window))) return answer->Provider();
+	auto answer = std::make_unique<ProviderAnswer>(static_cast<HWND>(window->GetHWND()));
+	Announcer* provider = answer->Provider();
+	return wxk::SetOwnAnswer(window, std::move(answer)) ? provider : nullptr;
 }
 
 NotificationProcessing Processing(int32_t priority) {
@@ -97,16 +104,12 @@ NotificationProcessing Processing(int32_t priority) {
 } // namespace
 
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Prepare(wxk_Window* window) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
-		HWND hwnd = static_cast<HWND>(wxk::Unwrap(window)->GetHWND());
-		return hwnd != nullptr && Provider(hwnd) != nullptr ? 1 : 0;
-	});
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return Provider(wxk::Unwrap(window)) != nullptr ? 1 : 0; });
 }
 
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window* window, const char16_t* message, size_t messageLength, int32_t priority) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
-		HWND hwnd = static_cast<HWND>(wxk::Unwrap(window)->GetHWND());
-		Announcer* provider = hwnd != nullptr ? Provider(hwnd) : nullptr;
+		Announcer* provider = Provider(wxk::Unwrap(window));
 		if (provider == nullptr || !UiaClientsAreListening()) return 0;
 		BSTR text = SysAllocStringLen(reinterpret_cast<const OLECHAR*>(message), static_cast<UINT>(messageLength));
 		BSTR activity = SysAllocString(L"");

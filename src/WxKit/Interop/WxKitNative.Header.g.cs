@@ -674,6 +674,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte LiveRegionAnnounce(WxkWindow* window, char* message, nuint messageLength, int priority);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Window_AddMessageHandler")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMessageHandler* WindowAddMessageHandler(WxkWindow* window, uint message, delegate* unmanaged[Cdecl]<void*, nint, nint, nint*, byte> callback, void* userdata, delegate* unmanaged[Cdecl]<void*, void> onFree);
+
+	[LibraryImport(Library, EntryPoint = "wxk_MessageHandler_Remove")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void MessageHandlerRemove(WxkMessageHandler* handler);
+
 	[LibraryImport(Library, EntryPoint = "wxk_AccessibilityInfo_Get")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte AccessibilityInfoGet(WxkWindow* window, int* role, uint* states, WxkString** name, WxkString** platformRole);

@@ -35,6 +35,8 @@ typedef struct wxk_Event wxk_Event;
 typedef struct wxk_ClassInfo wxk_ClassInfo;
 // The window it is given to owns it.
 typedef struct wxk_Accessible wxk_Accessible;
+// The window owns it, and its onFree says when it's gone.
+typedef struct wxk_MessageHandler wxk_MessageHandler;
 
 // length UTF-16 units follow in the same block. Free with wxk_String_Free.
 typedef struct wxk_String {
@@ -551,6 +553,15 @@ WXK_FUNCTION(wxk_Sizer*) wxk_Sizer_GetItemSizer(wxk_Sizer* sizer, size_t index) 
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Prepare(wxk_Window* window) WXK_NOEXCEPT;
 // priority 0, 1, or 2 is low, medium, or high.
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window* window, const char16_t* message, size_t messageLength, int32_t priority) WXK_NOEXCEPT;
+
+// Returns whether it handled the message, whose answer is then result.
+typedef uint8_t (*wxk_MessageCallback)(void* userdata, intptr_t wParam, intptr_t lParam, intptr_t* result);
+// Calls callback each time the window gets the message, before the control does and after the
+// message's earlier handlers. Returns null off Windows, or when the window can't be subclassed.
+// onFree(userdata) runs once the handler is removed or its window is gone, after the last call.
+WXK_FUNCTION(wxk_MessageHandler*) wxk_Window_AddMessageHandler(wxk_Window* window, uint32_t message, wxk_MessageCallback callback, void* userdata, wxk_Callback onFree) WXK_NOEXCEPT;
+// Not to be called after onFree. The handler isn't called again, even for a message being handled.
+WXK_FUNCTION(void) wxk_MessageHandler_Remove(wxk_MessageHandler* handler) WXK_NOEXCEPT;
 
 // role is a wxAccRole. states has bits 1 enabled, 2 focused, 4 checked.
 WXK_FUNCTION(uint8_t) wxk_AccessibilityInfo_Get(wxk_Window* window, int32_t* role, uint32_t* states, wxk_String** name, wxk_String** platformRole) WXK_NOEXCEPT;

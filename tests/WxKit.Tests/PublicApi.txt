@@ -3865,6 +3865,12 @@ class WxKit.NativeEventArgs : EventArgs
     long Timestamp { get; }
     void ResumePropagation(int propagationLevel)
     void Skip(bool skip = true)
+sealed class WxKit.NativeMessageEventArgs : EventArgs
+    bool Handled { get; set; }
+    int Message { get; }
+    nint LParam { get; }
+    nint Result { get; set; }
+    nint WParam { get; }
 abstract class WxKit.NativeObject : IDisposable
     bool IsDisposed { get; }
     void Dispose()
@@ -9898,6 +9904,7 @@ class WxKit.Window : EvtHandler
     DropTarget? DropTarget { get; set; }
     Font? Font { get; set; }
     HitTestResult HitTest(Point point)
+    IDisposable AddNativeMessageHandler(int message, EventHandler<NativeMessageEventArgs> handler)
     IReadOnlyList<Accelerator> Accelerators { get; set; }
     IReadOnlyList<Window> Children { get; }
     LayoutDirection LayoutDirection { get; set; }

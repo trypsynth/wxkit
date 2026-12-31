@@ -40,6 +40,12 @@ So that a call on a destroyed object throws `ObjectDisposedException` instead of
 
 For the virtual members a binding tweak lists, such as a virtual list control's `OnGetItemText`, the generator writes a director: a C++ class that derives from the wxWidgets class, overrides those members, and calls into .NET through callbacks it sets once. The constructor exports create the director instead of the class, with a userdata pointer, a GC handle that finds the managed object. `wxListCtrl`, `wxPrintout`, `wxAccessible`, and the data view models have directors. [Directors](directors.md) describes how they work, what their callbacks can take and give, and the classes that still override virtual members by hand, such as the validator and the drop target.
 
+## Window messages
+
+On Windows, `native/shim/src/nativemessages.cpp` subclasses a window, once, with `SetWindowSubclass`, when it first needs its messages. `wxk_Window_AddMessageHandler` adds a handler for one message, and the shim compares each message's number with the handlers' before it calls into .NET, so messages nobody asked for never leave C++. The shim's own answer to a window's messages, a `wxk::OwnAnswer`, comes after the application's handlers and before the control. The live region's UI Automation provider is the only one so far.
+
+The subclass and its handlers go at `WM_NCDESTROY`, or with the wxWindow when wxWidgets has recreated the native window: it puts the control's own window procedure back before it destroys the old window, which takes every subclass off, so a tracker node on the wxWindow frees what is left. As for an event, `onFree` releases a handler's userdata once, after the last possible call.
+
 ## Announcements
 
 `native/shim/src/liveregion.cpp` exports `wxk_LiveRegion_Prepare` and `wxk_LiveRegion_Announce`, which speak a message through screen readers with a priority of 0, 1, or 2, for low, medium, and high. It raises a UI Automation notification on Windows, posts `AXAnnouncementRequested` on macOS, and emits an ATK signal on Linux. Other ports get stubs that return 0. The announcements section of [Managed API](managed-api.md) describes each backend.
