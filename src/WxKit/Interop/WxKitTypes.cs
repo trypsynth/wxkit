@@ -147,6 +147,9 @@ internal struct WxkNumbers;
 /// <summary>A wxArrayString, freed with <see cref="WxKitNative.StringArrayFree"/>.</summary>
 internal struct WxkStringArray;
 
+/// <summary>A handler of a window's messages on Windows, which the window owns.</summary>
+internal struct WxkMessageHandler;
+
 /// <summary>A list of windows, freed with <see cref="WxKitNative.WindowListFree"/>.</summary>
 internal struct WxkWindowList;
 

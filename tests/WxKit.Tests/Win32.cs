@@ -10,6 +10,8 @@ internal static partial class Win32 {
 	[LibraryImport("user32.dll", EntryPoint = "EndMenu")]
 	private static partial int EndMenu();
 
+	public static nint Send(Window window, int message, nint wParam = 0, nint lParam = 0) => SendMessage(window.NativeHandle, (uint)message, wParam, lParam);
+
 	// BM_CLICK needs the active window, so this sends the BN_CLICKED a click makes instead.
 	public static void Click(Button button) => SendMessage(button.Parent!.NativeHandle, WmCommand, button.Id & 0xFFFF, button.NativeHandle);
 

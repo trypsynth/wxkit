@@ -342,6 +342,29 @@ A handler consumes its event, as in wxWidgets. Call `e.Skip()` to let wxWidgets 
 
 An exception can't unwind through wxWidgets, so WxKit catches every exception that an event handler, a posted action, an `await` continuation, or an override throws, and raises `Application.UnhandledException`. A handler of that event can set `Handled` on its `ApplicationExceptionEventArgs`, and the application keeps running. If nothing does, the event loop ends, and `Application.Run` rethrows the exception with its original stack trace. An exception from `OnInit`, or from the action given to `Run`, ends the application and is rethrown from `Run` directly.
 
+### Window messages on Windows
+
+`Window.AddNativeMessageHandler` calls a handler each time the window's `NativeHandle` gets a message, before the control does, for what neither wxWidgets nor WxKit offers, such as refusing the UI Automation provider a control gives in answer to `WM_GETOBJECT`. It's marked `SupportedOSPlatform("windows")`, and throws `PlatformNotSupportedException` elsewhere. It takes the message's number rather than being an event, so that the shim only calls into .NET for the messages asked for, and returns an `IDisposable` that removes the handler, on the GUI thread, however often and whenever it's disposed.
+
+```csharp
+const int WmGetObject = 0x003D;
+const int UiaRootObjectId = -25;
+text.AddNativeMessageHandler(WmGetObject, (_, e) => {
+	if ((int)e.LParam != UiaRootObjectId) return;
+	e.Handled = true;
+	e.Result = 0;
+});
+```
+
+- Handlers of a message run in the order they were added, until one sets `Handled`. The control then never sees the message, and its sender gets `Result`. They come before WxKit's own answer too, such as a `LiveRegion`'s. An `async` handler has to set both before its first `await`.
+- `WM_NCDESTROY` can be watched but not handled, since the control and the shim clean up then.
+- An exception goes to `Application.UnhandledException`, and the message goes on, to the next handler and then the control, as if the handler hadn't handled it.
+- A handler runs synchronously on the GUI thread, possibly inside another WxKit call, since Windows and the controls send messages of their own, and inside itself when it does something that sends the window the message it handles. So a handler added while a message is being handled runs from the next message on, nested ones included, and one removed meanwhile isn't called any more, for the messages already being handled too.
+- Only messages sent to `NativeHandle` are seen, so not those of a combo box's inner edit control, nor a key that wxWidgets takes from the message queue first, such as a menu item's shortcut.
+- A control that wxWidgets recreates, such as a `BitmapComboBox` given its first bitmap, loses its handlers, which don't get the old one's `WM_NCDESTROY` either. Add them again after such a change.
+
+`NativeMessageEventArgs` derives from `EventArgs` rather than `NativeEventArgs`, since there is no wxWidgets event behind it, so it has no `Skip`, and a message that no handler answers goes on by itself.
+
 ### Failed assertions
 
 wxWidgets checks how it is called, and a check that fails, such as for an index out of range, raises `Application.AssertFailed`, on the thread it failed on, with the file, line, function, condition, and message. wxWidgets then goes on as best it can, often by doing nothing. Unless a handler sets `Handled`, the failure is written to `Trace`, and an attached debugger breaks, so a mistake shows while you develop, and a user never sees a dialog for it.
